@@ -1,9 +1,9 @@
 package net.awyvrix.genetics.content.data;
 
 import net.awyvrix.genetics.Genetics;
-import net.awyvrix.genetics.content.samples.BloodSample;
-import net.awyvrix.genetics.content.samples.CellSample;
-import net.awyvrix.genetics.content.samples.MatrixSample;
+import net.awyvrix.genetics.content.data.samples.BloodSample;
+import net.awyvrix.genetics.content.data.samples.CellSample;
+import net.awyvrix.genetics.content.data.samples.MatrixSample;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
 import net.neoforged.neoforge.registries.DeferredHolder;

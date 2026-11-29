@@ -1,0 +1,178 @@
+{
+	"format_version": "1.9.0",
+	"credit": "Made with Blockbench by justAwyverns; JAW Open Asset License",
+	"render_type": "minecraft:translucent",
+	"texture_size": [32, 32],
+	"textures": {
+		"1": "genetics:block/tech/cloner",
+		"particle": "block/glass"
+	},
+	"elements": [
+		{
+			"name": "Sample",
+			"from": [8.64645, 4.14645, 6.5],
+			"to": [15.64645, 7.14645, 9.5],
+			"rotation": {"angle": 45, "axis": "z", "origin": [12.14645, 5.64645, 8]},
+			"faces": {
+				"north": {"uv": [13, 12.5, 14.5, 16], "rotation": 270, "texture": "#1"},
+				"east": {"uv": [14.5, 12.5, 13, 11], "texture": "#1"},
+				"south": {"uv": [14.5, 12.5, 16, 16], "rotation": 90, "texture": "#1"},
+				"west": {"uv": [16, 11, 14.5, 12.5], "rotation": 180, "texture": "#1"},
+				"up": {"uv": [11.5, 12.5, 13, 16], "rotation": 90, "texture": "#1"},
+				"down": {"uv": [10, 12.5, 11.5, 16], "rotation": 90, "texture": "#1"}
+			}
+		},
+		{
+			"name": "Material",
+			"from": [0.35355, 4.14645, 6.5],
+			"to": [7.35355, 7.14645, 9.5],
+			"rotation": {"angle": -45, "axis": "z", "origin": [3.85355, 5.64645, 8]},
+			"faces": {
+				"north": {"uv": [13, 12.5, 14.5, 16], "rotation": 90, "texture": "#1"},
+				"east": {"uv": [16, 11, 14.5, 12.5], "texture": "#1"},
+				"south": {"uv": [14.5, 12.5, 16, 16], "rotation": 270, "texture": "#1"},
+				"west": {"uv": [14.5, 12.5, 13, 11], "rotation": 180, "texture": "#1"},
+				"up": {"uv": [11.5, 12.5, 13, 16], "rotation": 270, "texture": "#1"},
+				"down": {"uv": [10, 12.5, 11.5, 16], "rotation": 270, "texture": "#1"}
+			}
+		},
+		{
+			"name": "Holder-left",
+			"from": [10, 7, 7],
+			"to": [11, 9, 9],
+			"rotation": {"angle": 0, "axis": "y", "origin": [10.5, 8, 8]},
+			"faces": {
+				"north": {"uv": [8, 11, 8.5, 12], "texture": "#1"},
+				"east": {"uv": [6, 11, 7, 12], "texture": "#1"},
+				"south": {"uv": [8.5, 11, 9, 12], "texture": "#1"},
+				"west": {"uv": [6, 11, 7, 12], "texture": "#1"},
+				"up": {"uv": [7, 11.5, 8, 12], "rotation": 90, "texture": "#1"},
+				"down": {"uv": [7, 11, 8, 11.5], "rotation": 270, "texture": "#1"}
+			}
+		},
+		{
+			"name": "Holder-right",
+			"from": [5, 7, 7],
+			"to": [6, 9, 9],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 4.5, 8]},
+			"faces": {
+				"north": {"uv": [8, 11, 8.5, 12], "texture": "#1"},
+				"east": {"uv": [6, 11, 7, 12], "texture": "#1"},
+				"south": {"uv": [8.5, 11, 9, 12], "texture": "#1"},
+				"west": {"uv": [6, 11, 7, 12], "texture": "#1"},
+				"up": {"uv": [7, 11.5, 8, 12], "rotation": 90, "texture": "#1"},
+				"down": {"uv": [7, 11, 8, 11.5], "rotation": 270, "texture": "#1"}
+			}
+		},
+		{
+			"name": "Upper",
+			"from": [4, 5, 4],
+			"to": [12, 7, 12],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 4.5, 8]},
+			"faces": {
+				"north": {"uv": [4, 3, 8, 4], "texture": "#1"},
+				"east": {"uv": [4, 0, 8, 1], "texture": "#1"},
+				"south": {"uv": [4, 1, 8, 2], "texture": "#1"},
+				"west": {"uv": [4, 2, 8, 3], "texture": "#1"},
+				"up": {"uv": [4, 4, 0, 0], "rotation": 90, "texture": "#1"},
+				"down": {"uv": [4, 4, 0, 8], "rotation": 270, "texture": "#1"}
+			}
+		},
+		{
+			"name": "Mid",
+			"from": [5, 2, 5],
+			"to": [11, 5, 11],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 4.5, 8]},
+			"faces": {
+				"north": {"uv": [0, 14.5, 3, 16], "texture": "#1"},
+				"east": {"uv": [0, 10, 3, 11.5], "texture": "#1"},
+				"south": {"uv": [0, 11.5, 3, 13], "texture": "#1"},
+				"west": {"uv": [0, 13, 3, 14.5], "texture": "#1"},
+				"up": {"uv": [11, 3, 8, 0], "rotation": 90, "texture": "#1"},
+				"down": {"uv": [6, 13, 3, 16], "rotation": 270, "texture": "#1"}
+			}
+		},
+		{
+			"name": "Lower",
+			"from": [4, 0, 4],
+			"to": [12, 2, 12],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 4.5, 8]},
+			"faces": {
+				"north": {"uv": [6, 15, 10, 16], "texture": "#1"},
+				"east": {"uv": [6, 12, 10, 13], "texture": "#1"},
+				"south": {"uv": [6, 13, 10, 14], "texture": "#1"},
+				"west": {"uv": [6, 14, 10, 15], "texture": "#1"},
+				"up": {"uv": [4, 8, 0, 4], "rotation": 90, "texture": "#1"},
+				"down": {"uv": [4, 4, 0, 8], "rotation": 270, "texture": "#1"}
+			}
+		}
+	],
+	"display": {
+		"thirdperson_righthand": {
+			"rotation": [75, 45, 0],
+			"translation": [0, 2.5, 3],
+			"scale": [0.375, 0.375, 0.375]
+		},
+		"thirdperson_lefthand": {
+			"rotation": [75, 45, 0],
+			"translation": [0, 2.5, 3],
+			"scale": [0.375, 0.375, 0.375]
+		},
+		"firstperson_righthand": {
+			"rotation": [0, 145, 0],
+			"translation": [0, 4, 0],
+			"scale": [0.4, 0.4, 0.4]
+		},
+		"firstperson_lefthand": {
+			"rotation": [0, 145, 0],
+			"translation": [0, 4, 0],
+			"scale": [0.4, 0.4, 0.4]
+		},
+		"ground": {
+			"translation": [0, 3, 0],
+			"scale": [0.4, 0.4, 0.4]
+		},
+		"gui": {
+			"rotation": [30, -135, 0],
+			"translation": [0, 3.25, 0],
+			"scale": [0.8, 0.8, 0.8]
+		},
+		"head": {
+			"translation": [0, 3, 0]
+		},
+		"fixed": {
+			"scale": [0.5, 0.5, 0.5]
+		}
+	},
+	"groups": [
+		{
+			"name": "MatrixContainers",
+			"origin": [12.14645, 5.64645, 8],
+			"scope": 0,
+			"color": 0,
+			"children": [0, 1]
+		},
+		{
+			"name": "Crystal",
+			"origin": [8, 4.5, 8],
+			"scope": 0,
+			"color": 0,
+			"children": [2, 3]
+		},
+		{
+			"name": "VoxelShapes",
+			"origin": [7, 6, 6],
+			"scope": 0,
+			"color": 0,
+			"children": [
+				{
+					"name": "Foundation",
+					"origin": [8, 4.5, 8],
+					"scope": 0,
+					"color": 0,
+					"children": [4, 5, 6]
+				}
+			]
+		}
+	]
+}

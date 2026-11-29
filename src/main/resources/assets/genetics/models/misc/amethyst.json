@@ -1,0 +1,24 @@
+{
+	"format_version": "1.9.0",
+	"credit": "Made with Blockbench by Awyvrix [JAW]; JAW Open Asset License",
+	"textures": {
+		"0": "genetics:misc/amethyst",
+		"particle": "genetics:misc/amethyst"
+	},
+	"elements": [
+		{
+			"name": "Crystal",
+			"from": [6, 0, 7.25],
+			"to": [10, 1.5, 8.75],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 0.75, 8]},
+			"faces": {
+				"north": {"uv": [0, 0, 5, 2], "texture": "#0"},
+				"east": {"uv": [5, 0, 7, 2], "texture": "#0"},
+				"south": {"uv": [0, 2, 5, 4], "texture": "#0"},
+				"west": {"uv": [5, 0, 7, 2], "texture": "#0"},
+				"up": {"uv": [5, 6, 0, 4], "texture": "#0"},
+				"down": {"uv": [5, 6, 0, 8], "texture": "#0"}
+			}
+		}
+	]
+}

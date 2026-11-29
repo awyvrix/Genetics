@@ -3,34 +3,58 @@ package net.awyvrix.genetics.content.data.custom;
 import com.mojang.serialization.Codec;
 
 import java.util.Arrays;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 public enum GeneType {
     FILLED,
+
+    // Natural
     SPEED,
     STRENGTH,
     REGENERATION,
     FIRE_RESISTANCE,
     NIGHT_VISION,
-    HASTE,
-    RESISTANCE,
-    SATURATION,
     WATER_BREATHING,
-    WITHER_RESISTANCE,
-    EXPLOSION_RESISTANCE,
     WATER_SPEED,
     JUMP_BOOST,
-    FLY,
     SLOW_FALLING,
-    ABSORPTION,
-    CONDUIT_POWER,
-    DOLPHINS_GRACE,
-    CAT,
-    FOX,
+    EXPLOSION_RESISTANCE,
+    KNOCKBACK_RESISTANCE,
+    POISON_RESISTANCE,
+
+    // Botanical
+    SATURATION,
+    COLD_RESISTANCE,
+    HEAT_RESISTANCE,
+    METABOLISM,
+    WATER_EFFICIENCY,
+    PHOTOSYNTHESIS,
+
+    // Hybrid
+    HASTE, RESISTANCE, ABSORPTION, CONDUIT_POWER,
+    DOLPHINS_GRACE, WITHER_RESISTANCE,
+    THERMAL_ADAPTATION, NUTRIENT_EFFICIENCY,
+    MOBILITY, IMPACT, FLY,
+
+    // Xenogene
+    CAT, FOX, DRAGON, WITHER,
+
+    // Parasite
     ASTRACHID,
-    ANTHRO,
-    DRAGON,
-    WITHER;
+
+    // Special
+    ANTHRO;
+
+    public final Set<String> allowedAlleles;
+
+    GeneType(Set<String> allowedAlleles) {
+        this.allowedAlleles = allowedAlleles;
+    }
+
+    GeneType() {
+        this.allowedAlleles = Set.of();
+    }
 
     public String getSerializedName() {
         return Arrays.stream(this.name().split("_"))

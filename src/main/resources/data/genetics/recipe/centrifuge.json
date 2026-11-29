@@ -3,7 +3,7 @@
   "pattern": [
     ".=.",
     "###",
-    "IAI"
+    "=A="
   ],
   "key": {
     ".": {
@@ -13,13 +13,10 @@
       "item": "minecraft:iron_ingot"
     },
     "#": {
-      "item": "minecraft:glass_bottle"
-    },
-    "I": {
-      "item": "minecraft:iron_nugget"
+      "item": "minecraft:glass_pane"
     },
     "A": {
-      "item": "modern_industrialization:motor"
+      "item": "minecraft:piston"
     }
   },
   "result": {

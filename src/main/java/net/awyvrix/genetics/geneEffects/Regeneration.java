@@ -1,34 +1,75 @@
 package net.awyvrix.genetics.geneEffects;
 
-import net.awyvrix.genetics.geneEffects.interfaces.GeneEffect;
-import net.minecraft.server.level.ServerPlayer;
+import net.awyvrix.genetics.content.data.custom.GeneValue;
+import net.awyvrix.genetics.geneEffects.interfaces.Gene;
+import net.minecraft.core.Holder;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.LivingEntity;
 
-public class Regeneration implements GeneEffect {
+import java.util.Map;
+import java.util.Set;
+
+import static net.awyvrix.genetics.util.EffectUtil.applyEffect;
+
+public class Regeneration implements Gene {
 
     @Override
-    public void apply(ServerPlayer player, int purity) {}
+    public void apply(LivingEntity entity, GeneValue gene) {}
 
     @Override
-    public void tick(ServerPlayer player, int purity) {
-        if (purity >= 85) player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 600, 1, true, false, false));
-        if (purity > 50) player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 600, 0, true, false, false));
-        if (purity < 50) player.addEffect(new MobEffectInstance(MobEffects.POISON, 600, 0, true, false, false));
+    public void tick(LivingEntity entity, GeneValue gene) {
+        addEffect(entity, gene.purity(), gene.getDominant());
     }
 
     @Override
-    public void remove(ServerPlayer player, int purity) {
-        player.removeEffect(MobEffects.REGENERATION);
+    public void remove(LivingEntity entity, GeneValue gene) {
+        entity.removeEffect(MobEffects.REGENERATION);
     }
 
     @Override
-    public boolean context(ServerPlayer player) {
-        MobEffectInstance instance = player.getEffect(MobEffects.REGENERATION);
-        MobEffectInstance instanceBad = player.getEffect(MobEffects.POISON);
+    public boolean context(LivingEntity entity) {
+        MobEffectInstance instance = entity.getEffect(MobEffects.REGENERATION);
+        MobEffectInstance instanceBad = entity.getEffect(MobEffects.HUNGER);
 
         if (instance != null) return instance.endsWithin(300);
         if (instanceBad != null) return instanceBad.endsWithin(300);
         return true;
+    }
+
+    @Override
+    public Map<String, Double> alleles() {
+        return Map.of(
+                "a", 60.0,
+                "b", 30.0,
+                "c", 8.0,
+                "d", 2.0
+        );
+    }
+
+    @Override
+    public Component description() {
+        return Component.translatable("gene.genetics.regeneration.description");
+    }
+
+    public void addEffect(LivingEntity entity, int purity, Set<String> type) {
+        Holder<MobEffect> defaultEffect = purity >= 35 ? MobEffects.REGENERATION : MobEffects.POISON;
+        int level = purity == 100 ? 1 : 0;
+
+        if (type.contains("a")) {
+            applyEffect(entity, defaultEffect, level-1);
+        }
+        if (type.contains("b")) {
+            if (entity.hurtTime > 0) applyEffect(entity, defaultEffect, level);
+        }
+        if (type.contains("c")) {
+            applyEffect(entity, defaultEffect, level+1);
+            applyEffect(entity, MobEffects.HUNGER, level);
+        }
+        if (type.contains("d")) {
+            applyEffect(entity, defaultEffect, level+1);
+        }
     }
 }

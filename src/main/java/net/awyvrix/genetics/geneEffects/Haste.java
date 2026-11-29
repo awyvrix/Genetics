@@ -1,34 +1,62 @@
 package net.awyvrix.genetics.geneEffects;
 
-import net.awyvrix.genetics.geneEffects.interfaces.GeneEffect;
-import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffects;
+import net.awyvrix.genetics.Genetics;
+import net.awyvrix.genetics.content.data.custom.GeneValue;
+import net.awyvrix.genetics.geneEffects.interfaces.Gene;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 
-public class Haste implements GeneEffect {
+import java.util.Map;
+
+import static net.awyvrix.genetics.util.AttributeUtil.setModifier;
+
+public class Haste implements Gene {
+    private static final ResourceLocation MINING_EFFICIENCY = ResourceLocation.fromNamespaceAndPath(Genetics.MOD_ID, "burning_time");
 
     @Override
-    public void apply(ServerPlayer player, int purity) {}
+    public void apply(LivingEntity entity, GeneValue gene) {
+        double spd = (double) gene.purity() / 25;
 
-    @Override
-    public void tick(ServerPlayer player, int purity) {
-        if (purity >= 100) player.addEffect(new MobEffectInstance(MobEffects.DIG_SPEED, 600, 1, true, false, false));
-        if (purity > 85) player.addEffect(new MobEffectInstance(MobEffects.DIG_SPEED, 600, 0, true, false, false));
-        if (purity < 50) player.addEffect(new MobEffectInstance(MobEffects.DIG_SLOWDOWN, 600, 0, true, false, false));
+        if (gene.expressesAllele("a")) {
+            setModifier(entity, Attributes.MINING_EFFICIENCY, MINING_EFFICIENCY, spd * 0.7);
+        }
+        if (gene.expressesAllele("b")) {
+            setModifier(entity, Attributes.MINING_EFFICIENCY, MINING_EFFICIENCY, spd);
+        }
+        if (gene.expressesAllele("c")) {
+            setModifier(entity, Attributes.MINING_EFFICIENCY, MINING_EFFICIENCY, spd * 1.3);
+        }
     }
 
     @Override
-    public void remove(ServerPlayer player, int purity) {
-        player.removeEffect(MobEffects.DIG_SPEED);
+    public void tick(LivingEntity entity, GeneValue gene) {
     }
 
     @Override
-    public boolean context(ServerPlayer player) {
-        MobEffectInstance instance = player.getEffect(MobEffects.DIG_SPEED);
-        MobEffectInstance instanceBad = player.getEffect(MobEffects.DIG_SLOWDOWN);
+    public void remove(LivingEntity entity, GeneValue gene) {
+        if (gene.expressesAllele("a")) {
+            setModifier(entity, Attributes.MINING_EFFICIENCY, MINING_EFFICIENCY, false);
+        }
+        if (gene.expressesAllele("b")) {
+            setModifier(entity, Attributes.MINING_EFFICIENCY, MINING_EFFICIENCY, false);
+        }
+        if (gene.expressesAllele("c")) {
+            setModifier(entity, Attributes.MINING_EFFICIENCY, MINING_EFFICIENCY, false);
+        }
+    }
 
-        if (instance != null) return instance.endsWithin(300);
-        if (instanceBad != null) return instanceBad.endsWithin(300);
-        return true;
+    @Override
+    public boolean context(LivingEntity entity) {
+        return false;
+    }
+
+    @Override
+    public Map<String, Double> alleles() {
+        return Map.of(
+                "a", 65.0,
+                "b", 25.0,
+                "c", 10.0
+        );
     }
 }

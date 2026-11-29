@@ -1,47 +1,53 @@
 package net.awyvrix.genetics.geneEffects;
 
-import net.awyvrix.genetics.geneEffects.interfaces.GeneEffect;
-import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffects;
+import net.awyvrix.genetics.Genetics;
+import net.awyvrix.genetics.content.data.custom.GeneValue;
+import net.awyvrix.genetics.geneEffects.interfaces.Gene;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 
-public class WaterSpeed implements GeneEffect {
+import java.util.Map;
+
+import static net.awyvrix.genetics.util.AttributeUtil.setModifier;
+import static net.awyvrix.genetics.util.MathUtil.mapValue;
+
+public class WaterSpeed implements Gene {
+    private static final ResourceLocation WATER_MOVEMENT_EFFICIENCY = ResourceLocation.fromNamespaceAndPath(Genetics.MOD_ID, "water_movement_efficiency");
 
     @Override
-    public void apply(ServerPlayer player, int purity) {
-        if (purity >= 60) {
-            var attribute = player.getAttribute(Attributes.SUBMERGED_MINING_SPEED);
-            if (attribute != null) attribute.setBaseValue(attribute.getValue() + 0.4);
-        }
-        if (purity >= 80) {
-            var attribute = player.getAttribute(Attributes.SUBMERGED_MINING_SPEED);
-            if (attribute != null) attribute.setBaseValue(attribute.getValue() + 0.4);
-        }
+    public void apply(LivingEntity entity, GeneValue gene) {
+        double max = gene.expressesAllele("a") ? 0.7 : 1.0;
+        double spd = mapValue(0, max, gene.purity());
+
+        setModifier(entity, Attributes.WATER_MOVEMENT_EFFICIENCY, WATER_MOVEMENT_EFFICIENCY, spd);
     }
 
     @Override
-    public void tick(ServerPlayer player, int purity) {
-        if (purity < 30) player.addEffect(new MobEffectInstance(MobEffects.POISON, 600, 0, true, false, false));
+    public void tick(LivingEntity entity, GeneValue gene) {
     }
 
     @Override
-    public void remove(ServerPlayer player, int purity) {
-        if (purity >= 60) {
-            var attribute = player.getAttribute(Attributes.SUBMERGED_MINING_SPEED);
-            if (attribute != null) attribute.setBaseValue(attribute.getValue() - 0.8);
-        }
-        if (purity >= 80) {
-            var attribute = player.getAttribute(Attributes.SUBMERGED_MINING_SPEED);
-            if (attribute != null) attribute.setBaseValue(attribute.getValue() - 0.4);
-        }
+    public void remove(LivingEntity entity, GeneValue gene) {
+        setModifier(entity, Attributes.WATER_MOVEMENT_EFFICIENCY, WATER_MOVEMENT_EFFICIENCY, false);
     }
 
     @Override
-    public boolean context(ServerPlayer player) {
-        MobEffectInstance instance = player.getEffect(MobEffects.POISON);
+    public boolean context(LivingEntity entity) {
+        return false;
+    }
 
-        if (instance != null) return instance.endsWithin(300);
-        return true;
+    @Override
+    public Map<String, Double> alleles() {
+        return Map.of(
+                "a", 80.0,
+                "b", 20.0
+        );
+    }
+
+    @Override
+    public Component description() {
+        return Component.translatable("gene.genetics.water_speed.description");
     }
 }

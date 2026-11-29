@@ -1,34 +1,79 @@
 package net.awyvrix.genetics.geneEffects;
 
-import net.awyvrix.genetics.geneEffects.interfaces.GeneEffect;
-import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffects;
+import net.awyvrix.genetics.Genetics;
+import net.awyvrix.genetics.content.data.custom.GeneValue;
+import net.awyvrix.genetics.geneEffects.interfaces.Gene;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 
-public class Speed implements GeneEffect {
+import java.util.Map;
+
+import static net.awyvrix.genetics.util.AttributeUtil.setModifier;
+
+public class Speed implements Gene {
+    private static final ResourceLocation MOVEMENT_SPEED = ResourceLocation.fromNamespaceAndPath(Genetics.MOD_ID, "movement_speed");
+    private static final ResourceLocation MOVEMENT_EFFICIENCY = ResourceLocation.fromNamespaceAndPath(Genetics.MOD_ID, "movement_efficiency");
 
     @Override
-    public void apply(ServerPlayer player, int purity) {}
+    public void apply(LivingEntity entity, GeneValue gene) {
+        double spd = (double) gene.purity() / 200;
+        double efc = (double) gene.purity() / 100;
 
-    @Override
-    public void tick(ServerPlayer player, int purity) {
-        if (purity >= 100) player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 600, 1, true, false, false));
-        if (purity >= 65) player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 600, 0, true, false, false));
-        if (purity < 35) player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 600, 0, true, false, false));
+        if (gene.expressesAllele("a")) {
+            setModifier(entity, Attributes.MOVEMENT_SPEED, MOVEMENT_SPEED, spd * 0.7);
+        }
+        if (gene.expressesAllele("b")) {
+            setModifier(entity, Attributes.MOVEMENT_SPEED, MOVEMENT_SPEED, spd);
+        }
+        if (gene.expressesAllele("c")) {
+            setModifier(entity, Attributes.MOVEMENT_SPEED, MOVEMENT_SPEED, spd * 1.3);
+        }
+        if (gene.expressesAllele("d")) {
+            setModifier(entity, Attributes.MOVEMENT_SPEED, MOVEMENT_SPEED, spd * 1.3);
+            setModifier(entity, Attributes.MOVEMENT_EFFICIENCY, MOVEMENT_EFFICIENCY, efc);
+        }
     }
 
     @Override
-    public void remove(ServerPlayer player, int purity) {
-        player.removeEffect(MobEffects.MOVEMENT_SPEED);
+    public void tick(LivingEntity entity, GeneValue gene) {
     }
 
     @Override
-    public boolean context(ServerPlayer player) {
-        MobEffectInstance instance = player.getEffect(MobEffects.MOVEMENT_SPEED);
-        MobEffectInstance instanceBad = player.getEffect(MobEffects.MOVEMENT_SLOWDOWN);
+    public void remove(LivingEntity entity, GeneValue gene) {
+        if (gene.expressesAllele("a")) {
+            setModifier(entity, Attributes.MOVEMENT_SPEED, MOVEMENT_SPEED, false);
+        }
+        if (gene.expressesAllele("b")) {
+            setModifier(entity, Attributes.MOVEMENT_SPEED, MOVEMENT_SPEED, false);
+        }
+        if (gene.expressesAllele("c")) {
+            setModifier(entity, Attributes.MOVEMENT_SPEED, MOVEMENT_SPEED, false);
+        }
+        if (gene.expressesAllele("d")) {
+            setModifier(entity, Attributes.MOVEMENT_SPEED, MOVEMENT_SPEED, false);
+            setModifier(entity, Attributes.MOVEMENT_EFFICIENCY, MOVEMENT_EFFICIENCY, false);
+        }
+    }
 
-        if (instance != null) return instance.endsWithin(300);
-        if (instanceBad != null) return instanceBad.endsWithin(300);
-        return true;
+    @Override
+    public boolean context(LivingEntity entity) {
+        return false;
+    }
+
+    @Override
+    public Map<String, Double> alleles() {
+        return Map.of(
+                "a", 60.0,
+                "b", 30.0,
+                "c", 8.0,
+                "d", 2.0
+        );
+    }
+
+    @Override
+    public Component description() {
+        return Component.translatable("gene.genetics.speed.description");
     }
 }

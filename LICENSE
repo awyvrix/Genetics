@@ -1,21 +1,72 @@
-MIT License
+JAW CLOSED CODE LICENSE
 
-Copyright (c) 2026 classicAkk
+Copyright (c) 2026 Awyvrix
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+of this software and associated documentation files (the "Software"), to use
+the Software as a library or dependency in their own projects, subject to the
+conditions below.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+1. LIBRARY USE
+The Software may be used, linked, referenced, or included as a dependency in
+other software projects without obtaining additional permission.
 
+Use of the Software as a library does not grant any right to copy, reproduce,
+modify, fork, merge, or distribute the source code of the Software itself.
+
+2. SOURCE CODE USE
+The source code is made available for inspection, study, debugging,
+modification for private purposes, and other lawful purposes.
+
+No permission is granted to create or distribute a fork, modified version,
+derivative version, or substantially copied version of the Software.
+
+3. FORKING AND DERIVATIVE WORKS
+Creating, maintaining, publishing, distributing, or otherwise making available
+a fork or derivative work based on the Software requires explicit prior written
+permission from the copyright holder.
+
+Such permission is granted on an individual basis and may specify additional
+conditions.
+
+Permission to create or maintain a fork or derivative work may be revoked by
+the copyright holder at any time, at their sole discretion.
+
+Upon revocation, the recipient must cease further distribution and publication
+of the affected fork or derivative work, except where continued use is
+expressly permitted by the copyright holder.
+
+4. REDISTRIBUTION
+Redistribution of the original source code, substantial portions of the source
+code, or modified versions of the source code is prohibited without explicit
+permission from the copyright holder.
+
+Redistributing compiled binaries that use the Software as a library is
+permitted, provided that such redistribution does not include the source code
+of the Software beyond what is already publicly available and does not imply
+ownership of the Software.
+
+5. COPYRIGHT
+The copyright and license notices contained in the Software must not be removed
+or altered.
+
+This license does not transfer ownership or copyright of the Software.
+
+6. TERMINATION
+Any permission granted under this license is limited to the rights explicitly
+stated herein.
+
+Permission to use the Software as a library is not affected by the revocation
+of permission granted for a fork or derivative work, unless explicitly stated
+otherwise by the copyright holder.
+
+Any unauthorized copying, distribution, forking, or creation of derivative
+works constitutes a violation of this license.
+
+7. DISCLAIMER
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
 FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
 AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+LIABILITY ARISING FROM, OUT OF, OR IN CONNECTION WITH THE SOFTWARE OR THE USE
+OR OTHER DEALINGS IN THE SOFTWARE.

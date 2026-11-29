@@ -1,30 +1,40 @@
 package net.awyvrix.genetics.geneEffects;
 
-import net.awyvrix.genetics.geneEffects.interfaces.GeneEffect;
-import net.minecraft.server.level.ServerPlayer;
+import net.awyvrix.genetics.content.data.custom.GeneValue;
+import net.awyvrix.genetics.geneEffects.interfaces.Gene;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.LivingEntity;
 
-public class SlowFalling implements GeneEffect {
+import static net.awyvrix.genetics.util.EffectUtil.applyEffect;
+
+public class SlowFalling implements Gene {
 
     @Override
-    public void apply(ServerPlayer player, int purity) {}
+    public void apply(LivingEntity entity, GeneValue gene) {}
 
     @Override
-    public void tick(ServerPlayer player, int purity) {
-        if (purity >= 50) player.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 600, 0, true, false, false));
+    public void tick(LivingEntity entity, GeneValue gene) {
+        applyEffect(entity, MobEffects.SLOW_FALLING, 0, gene.purity() >= 60);
+        applyEffect(entity, MobEffects.SLOW_FALLING, 1, gene.purity() >= 100);
     }
 
     @Override
-    public void remove(ServerPlayer player, int purity) {
-        player.removeEffect(MobEffects.SLOW_FALLING);
+    public void remove(LivingEntity entity, GeneValue gene) {
+        entity.removeEffect(MobEffects.NIGHT_VISION);
     }
 
     @Override
-    public boolean context(ServerPlayer player) {
-        MobEffectInstance instance = player.getEffect(MobEffects.SLOW_FALLING);
+    public boolean context(LivingEntity entity) {
+        MobEffectInstance instance = entity.getEffect(MobEffects.NIGHT_VISION);
 
         if (instance != null) return instance.endsWithin(300);
         return true;
+    }
+
+    @Override
+    public Component description() {
+        return Component.translatable("gene.genetics.slow_falling.description");
     }
 }

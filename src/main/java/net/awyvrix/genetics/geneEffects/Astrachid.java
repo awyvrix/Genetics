@@ -1,49 +1,65 @@
 package net.awyvrix.genetics.geneEffects;
 
-import net.awyvrix.genetics.content.data.custom.GeneType;
 import net.awyvrix.genetics.content.data.ModDataAttachments;
-import net.awyvrix.genetics.content.data.custom.PlayerData;
-import net.awyvrix.genetics.geneEffects.interfaces.GeneEffect;
+import net.awyvrix.genetics.content.data.custom.GeneState;
+import net.awyvrix.genetics.content.data.custom.GeneType;
+import net.awyvrix.genetics.content.data.custom.GeneValue;
+import net.awyvrix.genetics.content.data.custom.GeneticsData;
+import net.awyvrix.genetics.geneEffects.interfaces.Gene;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.LivingEntity;
 
 import java.util.HashMap;
 import java.util.Map;
 
-public class Astrachid implements GeneEffect {
+public class Astrachid implements Gene {
 
     @Override
-    public void apply(ServerPlayer player, int purity) {}
+    public void apply(LivingEntity entity, GeneValue gene) {}
 
     @Override
-    public void tick(ServerPlayer player, int purity) {
-        PlayerData data = player.getData(ModDataAttachments.PLAYER_DATA);
-        Map<GeneType, Integer> dna = new HashMap<>(data.dna());
-        Map<GeneType, Boolean> applied = new HashMap<>(data.applied());
-
+    public void tick(LivingEntity entity, GeneValue gene) {
+        GeneticsData data = entity.getData(ModDataAttachments.GENETICS_DATA);
+        Map<GeneType, GeneState> dna = new HashMap<>(data.dna());
         dna.remove(GeneType.ASTRACHID);
-        applied.remove(GeneType.ASTRACHID);
 
-        player.setData(ModDataAttachments.PLAYER_DATA, new PlayerData(dna, applied));
-        player.addEffect(new MobEffectInstance(MobEffects.WITHER, 6000, 9, true, false, false));
-        player.addEffect(new MobEffectInstance(MobEffects.POISON, 6000, 9, true, false, false));
-        player.addEffect(new MobEffectInstance(MobEffects.HARM, 6000, 0, true, false, false));
-        player.displayClientMessage(Component.literal("Ты не достоен принять Высшую Сущность").withStyle(ChatFormatting.RED), false);
+        entity.setData(ModDataAttachments.GENETICS_DATA, new GeneticsData(dna));
+        entity.addEffect(new MobEffectInstance(MobEffects.WITHER, 6000, 9, true, false, false));
+        entity.addEffect(new MobEffectInstance(MobEffects.POISON, 6000, 9, true, false, false));
+        entity.addEffect(new MobEffectInstance(MobEffects.HARM, 6000, 0, true, false, false));
+
+        if (!(entity instanceof ServerPlayer player)) return;
+        player.displayClientMessage(Component.translatable("gene.genetics.astrachid.message").withStyle(ChatFormatting.RED), true);
     }
 
     @Override
-    public void remove(ServerPlayer player, int purity) {}
+    public void remove(LivingEntity entity, GeneValue gene) {
+        if (!(entity instanceof ServerPlayer player)) return;
+        player.displayClientMessage(Component.translatable("gene.genetics.astrachid.chat_message").withStyle(ChatFormatting.RED), false);
+    }
 
     @Override
-    public boolean context(ServerPlayer player) {
-        MobEffectInstance instance = player.getEffect(MobEffects.ABSORPTION);
-        MobEffectInstance instanceBad = player.getEffect(MobEffects.WEAKNESS);
+    public Map<String, Double> alleles() {
+        return Map.of(
+                "x", 10.0,
+                "k", 10.0,
+                "j", 10.0,
+                "i", 10.0,
+                "q", 10.0,
+                "w", 10.0,
+                "r", 10.0,
+                "v", 10.0,
+                "z", 10.0,
+                "t", 10.0
+        );
+    }
 
-        if (instance != null) return instance.endsWithin(300);
-        if (instanceBad != null) return instanceBad.endsWithin(300);
-        return true;
+    @Override
+    public Component description() {
+        return Component.translatable("gene.genetics.astrachid.description");
     }
 }

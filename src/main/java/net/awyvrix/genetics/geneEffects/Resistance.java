@@ -1,44 +1,101 @@
 package net.awyvrix.genetics.geneEffects;
 
-import net.awyvrix.genetics.geneEffects.interfaces.GeneEffect;
-import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffects;
+import net.awyvrix.genetics.Genetics;
+import net.awyvrix.genetics.content.data.custom.GeneValue;
+import net.awyvrix.genetics.geneEffects.interfaces.Gene;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 
-public class Resistance implements GeneEffect {
+import java.util.Map;
+
+import static net.awyvrix.genetics.util.AttributeUtil.setModifier;
+import static net.awyvrix.genetics.util.MathUtil.mapValue;
+
+public class Resistance implements Gene {
+    private static final ResourceLocation ARMOR = ResourceLocation.fromNamespaceAndPath(Genetics.MOD_ID, "armor");
+    private static final ResourceLocation ARMOR_TOUGHNESS = ResourceLocation.fromNamespaceAndPath(Genetics.MOD_ID, "armor_toughness");
+    private static final ResourceLocation KNOCKBACK_RESISTANCE = ResourceLocation.fromNamespaceAndPath(Genetics.MOD_ID, "knockback_resistance");
 
     @Override
-    public void apply(ServerPlayer player, int purity) {
-        var attribute = player.getAttribute(Attributes.ARMOR);
+    public void apply(LivingEntity entity, GeneValue gene) {
+        double arm = mapValue(0, 8, gene.purity());
+        double tgh = mapValue(0, 3, gene.purity());
+        double kcb = mapValue(0, 20, gene.purity());
 
-        if (attribute == null) return;
-        if (purity >= 75) attribute.setBaseValue(attribute.getValue() + 1);
-        if (purity >= 50 && purity < 75) attribute.setBaseValue(attribute.getValue() + 0.5);
-        if (purity < 50) attribute.setBaseValue(attribute.getValue() - 2);
+        if (gene.expressesAllele("a")) {
+            setModifier(entity, Attributes.ARMOR, ARMOR, arm);
+        }
+        if (gene.expressesAllele("b")) {
+            setModifier(entity, Attributes.ARMOR_TOUGHNESS, ARMOR_TOUGHNESS, tgh);
+        }
+        if (gene.expressesAllele("c")) {
+            setModifier(entity, Attributes.KNOCKBACK_RESISTANCE, KNOCKBACK_RESISTANCE, kcb);
+        }
+        if (gene.expressesAllele("d")) {
+            setModifier(entity, Attributes.ARMOR_TOUGHNESS, ARMOR_TOUGHNESS, tgh);
+            setModifier(entity, Attributes.KNOCKBACK_RESISTANCE, KNOCKBACK_RESISTANCE, kcb);
+        }
+        if (gene.expressesAllele("e")) {
+            setModifier(entity, Attributes.ARMOR, ARMOR, arm);
+            setModifier(entity, Attributes.KNOCKBACK_RESISTANCE, KNOCKBACK_RESISTANCE, kcb);
+        }
+        if (gene.expressesAllele("f")) {
+            setModifier(entity, Attributes.ARMOR, ARMOR, arm);
+            setModifier(entity, Attributes.ARMOR_TOUGHNESS, ARMOR_TOUGHNESS, tgh);
+            setModifier(entity, Attributes.KNOCKBACK_RESISTANCE, KNOCKBACK_RESISTANCE, kcb);
+        }
     }
 
     @Override
-    public void tick(ServerPlayer player, int purity) {
-        if (purity >= 100) player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 600, 1, true, false, false));
-        if (purity >= 75) player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 600, 0, true, false, false));
+    public void tick(LivingEntity entity, GeneValue gene) {}
+
+    @Override
+    public void remove(LivingEntity entity, GeneValue gene) {
+        if (gene.expressesAllele("a")) {
+            setModifier(entity, Attributes.ARMOR, ARMOR, false);
+        }
+        if (gene.expressesAllele("b")) {
+            setModifier(entity, Attributes.ARMOR_TOUGHNESS, ARMOR_TOUGHNESS, false);
+        }
+        if (gene.expressesAllele("c")) {
+            setModifier(entity, Attributes.KNOCKBACK_RESISTANCE, KNOCKBACK_RESISTANCE, false);
+        }
+        if (gene.expressesAllele("d")) {
+            setModifier(entity, Attributes.ARMOR_TOUGHNESS, ARMOR_TOUGHNESS, false);
+            setModifier(entity, Attributes.KNOCKBACK_RESISTANCE, KNOCKBACK_RESISTANCE, false);
+        }
+        if (gene.expressesAllele("e")) {
+            setModifier(entity, Attributes.ARMOR, ARMOR, false);
+            setModifier(entity, Attributes.KNOCKBACK_RESISTANCE, KNOCKBACK_RESISTANCE, false);
+        }
+        if (gene.expressesAllele("f")) {
+            setModifier(entity, Attributes.ARMOR, ARMOR, false);
+            setModifier(entity, Attributes.ARMOR_TOUGHNESS, ARMOR_TOUGHNESS, false);
+            setModifier(entity, Attributes.KNOCKBACK_RESISTANCE, KNOCKBACK_RESISTANCE, false);
+        }
     }
 
     @Override
-    public void remove(ServerPlayer player, int purity) {
-        var attribute = player.getAttribute(Attributes.BURNING_TIME);
-
-        if (attribute == null) return;
-        if (purity >= 75) attribute.setBaseValue(attribute.getValue() - 1);
-        if (purity >= 50 && purity < 75) attribute.setBaseValue(attribute.getValue() - 0.5);
-        if (purity < 50) attribute.setBaseValue(attribute.getValue() + 2);
+    public boolean context(LivingEntity entity) {
+        return false;
     }
 
     @Override
-    public boolean context(ServerPlayer player) {
-        MobEffectInstance instance = player.getEffect(MobEffects.FIRE_RESISTANCE);
+    public Map<String, Double> alleles() {
+        return Map.of(
+                "a", 57.0,
+                "b", 25.0,
+                "c", 12.0,
+                "d", 4.0,
+                "e", 1.7,
+                "f", 0.3
+        );
+    }
 
-        if (instance != null) return instance.endsWithin(300);
-        return true;
+    @Override
+    public Component description() {
+        return Component.translatable("gene.genetics.resistance.description");
     }
 }

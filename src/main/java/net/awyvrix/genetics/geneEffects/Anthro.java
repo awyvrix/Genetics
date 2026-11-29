@@ -1,63 +1,84 @@
 package net.awyvrix.genetics.geneEffects;
 
-import net.awyvrix.genetics.geneEffects.interfaces.GeneEffect;
-import net.minecraft.server.level.ServerPlayer;
+import net.awyvrix.genetics.Genetics;
+import net.awyvrix.genetics.content.data.ModDataAttachments;
+import net.awyvrix.genetics.content.data.custom.GeneType;
+import net.awyvrix.genetics.content.data.custom.GeneValue;
+import net.awyvrix.genetics.content.data.custom.GeneticsData;
+import net.awyvrix.genetics.geneEffects.interfaces.Gene;
+import net.minecraft.core.Holder;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.neoforged.bus.api.Event;
+import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
+import net.neoforged.neoforge.event.entity.living.LivingEvent;
+import net.neoforged.neoforge.event.entity.living.LivingFallEvent;
 
-import static net.awyvrix.genetics.registry.EffectRegistry.anthros;
+import static net.awyvrix.genetics.util.AttributeUtil.setModifier;
+import static net.awyvrix.genetics.util.EffectUtil.applyEffect;
 
-public class Anthro implements GeneEffect {
+public class Anthro implements Gene {
+    private static final ResourceLocation MAX_HP = ResourceLocation.fromNamespaceAndPath(Genetics.MOD_ID, "max_hp");
+    private static final ResourceLocation ATTACK_DAMAGE = ResourceLocation.fromNamespaceAndPath(Genetics.MOD_ID, "attack_damage");
+    private static final ResourceLocation MOVEMENT_SPEED = ResourceLocation.fromNamespaceAndPath(Genetics.MOD_ID, "movement_speed");
+    private static final ResourceLocation SNEAKING_SPEED = ResourceLocation.fromNamespaceAndPath(Genetics.MOD_ID, "sneaking_speed");
 
     @Override
-    public void apply(ServerPlayer player, int purity) {
-        if (purity >= 100) {
-            var maxHp = player.getAttribute(Attributes.MAX_HEALTH);
-            var maxDmg = player.getAttribute(Attributes.ATTACK_DAMAGE);
-            var maxSpeed = player.getAttribute(Attributes.MOVEMENT_SPEED);
-            var sneakSpeed = player.getAttribute(Attributes.SNEAKING_SPEED);
-
-            if (maxHp != null) maxHp.setBaseValue(maxHp.getValue() + 20.0);
-            if (maxDmg != null) maxDmg.setBaseValue(maxDmg.getValue() + 3.0);
-            if (maxSpeed != null) maxSpeed.setBaseValue(maxSpeed.getValue() + 0.08);
-            if (sneakSpeed != null) sneakSpeed.setBaseValue(sneakSpeed.getValue() + 0.2);
+    public void apply(LivingEntity entity, GeneValue gene) {
+        if (gene.purity() >= 100) {
+            setModifier(entity, Attributes.MAX_HEALTH, MAX_HP, 20);
+            setModifier(entity, Attributes.ATTACK_DAMAGE, ATTACK_DAMAGE, 3);
+            setModifier(entity, Attributes.MOVEMENT_SPEED, MOVEMENT_SPEED, 0.08);
+            setModifier(entity, Attributes.SNEAKING_SPEED, SNEAKING_SPEED, 0.2);
         }
     }
 
     @Override
-    public void tick(ServerPlayer player, int purity) {
-        if (purity >= 100) {
-            player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 600, 1, true, false, false));
-            player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 600, 0, true, false, false));
-            if (!anthros.contains(player.getUUID())) anthros.add(player.getUUID());
-        }
-        if (purity < 100) player.addEffect(new MobEffectInstance(MobEffects.POISON, 600, 0, true, false, false));
+    public void tick(LivingEntity entity, GeneValue gene) {
+        Holder<MobEffect> defaultEffect = gene.purity() == 100 ? MobEffects.REGENERATION : MobEffects.POISON;
+        applyEffect(entity, defaultEffect, 0);
     }
 
     @Override
-    public void remove(ServerPlayer player, int purity) {
-        if (purity >= 100) {
-            var maxHp = player.getAttribute(Attributes.MAX_HEALTH);
-            var maxDmg = player.getAttribute(Attributes.ATTACK_DAMAGE);
-            var maxSpeed = player.getAttribute(Attributes.MOVEMENT_SPEED);
-            var sneakSpeed = player.getAttribute(Attributes.SNEAKING_SPEED);
-
-            if (maxHp != null) maxHp.setBaseValue(maxHp.getValue() - 20.0);
-            if (maxDmg != null) maxDmg.setBaseValue(maxDmg.getValue() - 3.0);
-            if (maxSpeed != null) maxSpeed.setBaseValue(maxSpeed.getValue() - 0.08);
-            if (sneakSpeed != null) sneakSpeed.setBaseValue(sneakSpeed.getValue() - 0.2);
-            anthros.remove(player.getUUID());
+    public void remove(LivingEntity entity, GeneValue gene) {
+        if (gene.purity() >= 100) {
+            setModifier(entity, Attributes.MAX_HEALTH, MAX_HP, false);
+            setModifier(entity, Attributes.ATTACK_DAMAGE, ATTACK_DAMAGE, false);
+            setModifier(entity, Attributes.MOVEMENT_SPEED, MOVEMENT_SPEED, false);
+            setModifier(entity, Attributes.SNEAKING_SPEED, SNEAKING_SPEED, false);
         }
     }
 
     @Override
-    public boolean context(ServerPlayer player) {
-        MobEffectInstance instance = player.getEffect(MobEffects.REGENERATION);
-        MobEffectInstance instance2 = player.getEffect(MobEffects.DAMAGE_RESISTANCE);
+    public boolean context(LivingEntity entity) {
+        MobEffectInstance instance = entity.getEffect(MobEffects.REGENERATION);
+        MobEffectInstance instance2 = entity.getEffect(MobEffects.DAMAGE_RESISTANCE);
 
         if (instance != null) return instance.endsWithin(300);
         if (instance2 != null) return instance2.endsWithin(300);
         return true;
+    }
+
+    @Override
+    public void event(Event event) {
+        if (!(event instanceof LivingEvent ev)) return;
+        GeneticsData data = ev.getEntity().getData(ModDataAttachments.GENETICS_DATA);
+
+        if (!data.contains(GeneType.ANTHRO, 100)) return;
+        if (event instanceof LivingFallEvent e) {
+            e.setCanceled(true);
+        } else if (event instanceof LivingDamageEvent.Post e) {
+            if (data.contains(GeneType.ANTHRO, 100) && e.getNewDamage() > 5) applyEffect(e.getEntity(), MobEffects.REGENERATION, 3, 1);
+        }
+    }
+
+    @Override
+    public Component description() {
+        return Component.translatable("gene.genetics.anthro.description");
     }
 }

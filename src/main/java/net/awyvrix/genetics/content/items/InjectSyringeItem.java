@@ -1,31 +1,13 @@
 package net.awyvrix.genetics.content.items;
 
-import net.awyvrix.genetics.content.data.*;
-import net.awyvrix.genetics.content.data.custom.GeneType;
-import net.awyvrix.genetics.content.data.custom.GeneValue;
-import net.awyvrix.genetics.content.data.custom.PlayerData;
-import net.awyvrix.genetics.content.inits.ModItems;
-import net.awyvrix.genetics.content.samples.MatrixSample;
-import net.minecraft.ChatFormatting;
-import net.minecraft.network.chat.Component;
-import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResult;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.item.context.UseOnContext;
-
-import java.util.*;
-
-import static net.awyvrix.genetics.Genetics.genesManager;
 
 public class InjectSyringeItem extends Item {
     public InjectSyringeItem(Properties properties) {
         super(properties);
     }
 
+    /*
     @Override
     public InteractionResult useOn(UseOnContext context) {
         if (context.getLevel().isClientSide()) return InteractionResult.SUCCESS;
@@ -78,30 +60,12 @@ public class InjectSyringeItem extends Item {
 
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltipComponents, TooltipFlag tooltipFlag) {
-        if (stack.has(ModDataComponents.MATRIX_SAMPLE)) {
-            MatrixSample sample = stack.get(ModDataComponents.MATRIX_SAMPLE);
-
-            if (sample != null) format(tooltipComponents, sample);;
-        }
+        if (!stack.has(ModDataComponents.MATRIX_SAMPLE)) return;
+        MatrixSample sample = stack.get(ModDataComponents.MATRIX_SAMPLE);
+        formatGenes(tooltipComponents, sample.genes());
 
         super.appendHoverText(stack, context, tooltipComponents, tooltipFlag);
     }
 
-    public static void format(List<Component> tooltipComponents, MatrixSample sample) {
-        for (int i = 0; i < sample.genes().size(); i++) {
-            GeneValue gene = sample.genes().get(i);
-            String type = gene.type().getSerializedName();
-
-            tooltipComponents.add(
-                    Component.literal("Gene: ").withStyle(ChatFormatting.GOLD)
-                            .append(Component.literal(String.valueOf(i + 1)).withStyle(ChatFormatting.AQUA))
-                            .append(Component.literal(" | ").withStyle(ChatFormatting.GOLD))
-                            .append(Component.literal(type).withStyle(ChatFormatting.GREEN))
-            );
-            tooltipComponents.add(
-                    Component.literal("          Purity: ").withStyle(ChatFormatting.GOLD)
-                            .append(Component.literal(gene.purity() + "%").withStyle(ChatFormatting.AQUA))
-            );
-        }
-    }
+     */
 }

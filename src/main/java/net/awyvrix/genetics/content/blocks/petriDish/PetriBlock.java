@@ -1,8 +1,8 @@
 package net.awyvrix.genetics.content.blocks.petriDish;
 
 import net.awyvrix.genetics.content.data.ModDataComponents;
+import net.awyvrix.genetics.content.data.samples.CellSample;
 import net.awyvrix.genetics.content.inits.ModItems;
-import net.awyvrix.genetics.content.samples.CellSample;
 import net.awyvrix.genetics.util.TickableBE;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
