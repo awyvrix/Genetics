@@ -5,12 +5,7 @@
   "item.genetics.cell": "Cell",
 
   "block.genetics.petri_dish": "Petri Dish",
-  "block.genetics.gen_plant": "Gen Plant Seeds",
   "block.genetics.centrifuge": "Centrifuge",
-<<<<<<< Updated upstream
-  "block.genetics.cloner": "DNA-Cloner"
-}
-=======
   "block.genetics.cloner": "DNA-Cloner",
   "block.genetics.sequencer": "DNA-Sequencer",
   "block.genetics.incubator": "Incubator",
@@ -51,4 +46,3 @@
   "gene.genetics.speed.description": "Default effects:\n  {100} - Movement Speed II;\\n\\\n(65 - 100) - Movement Speed I;\\n\\\n(0 - 35) - Movement Slowdown I;\\n\\\n\\n\\\nModifiers:\\n\\\nAllele:\\n\\\nA - Decreases effect level by 1;\\n\\\nB - Applies Hunger;\\n\\\nC - Increases effect level by 1 + applies Hunger;\\n\\\nD - Increases effect level by 1;",
   "gene.genetics.astrachid.description": "Effects:\\n\\\n{x-y} - UNKNOWN;\\n\\\nWARNING:\\n\\\nCauses lethal rejection"
 }
->>>>>>> Stashed changes

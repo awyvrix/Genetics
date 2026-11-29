@@ -10,11 +10,7 @@
       "item": "minecraft:glass_pane"
     },
     "#": {
-<<<<<<< Updated upstream
-      "item": "minecraft:silicon_wafer"
-=======
       "item": "minecraft:diamond"
->>>>>>> Stashed changes
     },
     "I": {
       "item": "minecraft:redstone_comparator"

@@ -1,6 +1,5 @@
 package net.awyvrix.genetics.content.events;
 
-
 import net.awyvrix.genetics.Genetics;
 import net.awyvrix.genetics.content.data.ModDataAttachments;
 import net.awyvrix.genetics.content.data.ModDataComponents;

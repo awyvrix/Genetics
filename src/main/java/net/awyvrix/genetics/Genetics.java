@@ -1,11 +1,8 @@
 package net.awyvrix.genetics;
 
 import com.mojang.logging.LogUtils;
-<<<<<<< Updated upstream
-=======
 import net.awyvrix.genetics.client.particles.ModParticles;
 import net.awyvrix.genetics.content.ModCreativeTabs;
->>>>>>> Stashed changes
 import net.awyvrix.genetics.content.commands.ModCommands;
 import net.awyvrix.genetics.content.data.ModDataAttachments;
 import net.awyvrix.genetics.content.data.ModDataComponents;
@@ -33,13 +30,6 @@ public class Genetics {
     public static final GenesRegistry genesRegistry = new GenesRegistry();
 
     public Genetics(IEventBus modEventBus, ModContainer modContainer) {
-<<<<<<< Updated upstream
-        modEventBus.addListener(this::commonSetup);
-
-        ModBlocks.register(modEventBus);
-        ModItems.register(modEventBus);
-        ModBlockEntities.register(modEventBus);
-=======
         ModCreativeTabs.register(modEventBus);
         ModBlocks.register(modEventBus);
         ModItems.register(modEventBus);
@@ -50,7 +40,6 @@ public class Genetics {
         modEventBus.addListener(NetworkHandler::register);
         NeoForge.EVENT_BUS.addListener(SyncManager::onChunkSent);
 
->>>>>>> Stashed changes
         ModDataComponents.COMPONENTS.register(modEventBus);
         ModDataAttachments.ATTACHMENTS.register(modEventBus);
 
