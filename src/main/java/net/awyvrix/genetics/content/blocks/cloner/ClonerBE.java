@@ -4,6 +4,7 @@ import net.awyvrix.genetics.Genetics;
 import net.awyvrix.genetics.content.blocks.incubator.IncubatorBlock;
 import net.awyvrix.genetics.content.inits.ModBlockEntities;
 import net.awyvrix.genetics.content.inits.ModItems;
+import net.awyvrix.genetics.content.sounds.ModSounds;
 import net.awyvrix.genetics.util.VisualUtil;
 import net.awyvrix.immersive.basic.Elements;
 import net.awyvrix.immersive.basic.SingleItemStorage;
@@ -88,13 +89,13 @@ public class ClonerBE extends BlockEntity implements ImmersiveLayoutProvider {
 
         if (crystal == null || sample == null || material == null) return;
         if (crystal.isEmpty() || sample.isEmpty() || material.isEmpty()) {
-            VisualUtil.playSound(level, worldPosition, SoundEvents.VAULT_CLOSE_SHUTTER);
+            VisualUtil.playSound(level, worldPosition, ModSounds.FAIL.get());
             return;
         }
         sample.set(material.get());
         crystal.clear();
         update();
-        VisualUtil.playSound(level, worldPosition, SoundEvents.VAULT_DEACTIVATE);
+        VisualUtil.playSound(level, worldPosition, ModSounds.ENTER.get());
         VisualUtil.spawnParticles(level, worldPosition, ParticleTypes.WAX_OFF);
     }
 

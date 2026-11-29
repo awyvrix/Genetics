@@ -138,7 +138,10 @@ public final class ModEvents {
                     BloodSample blood = entity.getData(ModDataAttachments.GENETICS_DATA)
                             .convertToBlood(100, 25, gameTime);
                     syringe.set(ModDataComponents.BLOOD_SAMPLE, blood);
-                } else syringe.set(ModDataComponents.BLOOD_SAMPLE, new BloodSample(100, 25, gameTime));
+                    
+                } else if (sample != null)
+                    syringe.set(ModDataComponents.BLOOD_SAMPLE, new BloodSample(100, Math.max(20, sample.freezeTime()), gameTime));
+                else syringe.set(ModDataComponents.BLOOD_SAMPLE, new BloodSample(100, 20, gameTime));
 
                 player.setItemInHand(InteractionHand.MAIN_HAND, syringe);
                 player.getCooldowns().addCooldown(ModItems.SYRINGE.get(), 20);

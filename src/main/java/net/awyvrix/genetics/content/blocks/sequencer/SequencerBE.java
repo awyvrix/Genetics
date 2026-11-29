@@ -7,6 +7,7 @@ import net.awyvrix.genetics.content.data.samples.BloodSample;
 import net.awyvrix.genetics.content.data.samples.MatrixSample;
 import net.awyvrix.genetics.content.inits.ModBlockEntities;
 import net.awyvrix.genetics.content.inits.ModItems;
+import net.awyvrix.genetics.content.sounds.ModSounds;
 import net.awyvrix.genetics.util.TickableBE;
 import net.awyvrix.genetics.util.VisualUtil;
 import net.awyvrix.immersive.BloodSampleStorage;
@@ -124,7 +125,7 @@ public class SequencerBE extends BlockEntity implements ImmersiveLayoutProvider 
 
         if (crystal == null || matrix == null) return;
         if (crystal.isEmpty()) {
-            VisualUtil.playSound(level, worldPosition, SoundEvents.VAULT_CLOSE_SHUTTER);
+            VisualUtil.playSound(level, worldPosition, ModSounds.FAIL.get());
             return;
         }
         int count = 0;
@@ -147,7 +148,7 @@ public class SequencerBE extends BlockEntity implements ImmersiveLayoutProvider 
             storage.set(sample);
         }
         if (count == 0 || !matrix.isEmpty()) {
-            VisualUtil.playSound(level, worldPosition, SoundEvents.VAULT_CLOSE_SHUTTER);
+            VisualUtil.playSound(level, worldPosition, ModSounds.FAIL.get());
             return;
         }
         MatrixSample newMatrix = new MatrixSample(genes, totalHealth / count);
@@ -158,7 +159,7 @@ public class SequencerBE extends BlockEntity implements ImmersiveLayoutProvider 
         matrix.set(stack);
         crystal.clear();
 
-        VisualUtil.playSound(level, worldPosition, SoundEvents.VAULT_DEACTIVATE);
+        VisualUtil.playSound(level, worldPosition, ModSounds.ENTER.get());
         VisualUtil.spawnParticles(level, worldPosition, ParticleTypes.WAX_OFF);
         update();
     }
@@ -170,7 +171,7 @@ public class SequencerBE extends BlockEntity implements ImmersiveLayoutProvider 
 
         if (crystal == null || matrix == null) return;
         if (matrix.isEmpty()) {
-            VisualUtil.playSound(level, worldPosition, SoundEvents.VAULT_CLOSE_SHUTTER);
+            VisualUtil.playSound(level, worldPosition, ModSounds.FAIL.get());
             return;
         }
         MatrixSample matrixSample = matrix.get().get(ModDataComponents.MATRIX_SAMPLE);
@@ -189,7 +190,7 @@ public class SequencerBE extends BlockEntity implements ImmersiveLayoutProvider 
             matrix.set(stack);
         }
 
-        VisualUtil.playSound(level, worldPosition, SoundEvents.VAULT_DEACTIVATE);
+        VisualUtil.playSound(level, worldPosition, ModSounds.ENTER.get());
         VisualUtil.spawnParticles(level, worldPosition, ParticleTypes.WAX_OFF);
         update();
     }

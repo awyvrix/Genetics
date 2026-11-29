@@ -13,7 +13,7 @@
       "item": "minecraft:diamond"
     },
     "I": {
-      "item": "minecraft:redstone_comparator"
+      "item": "minecraft:comparator"
     },
     "A": {
       "item": "minecraft:crafter"

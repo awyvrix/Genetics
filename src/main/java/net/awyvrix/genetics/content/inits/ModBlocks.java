@@ -24,32 +24,32 @@ public class ModBlocks {
 
     public static final DeferredBlock<Block> PETRI_DISH = registerBlock("petri_dish",
             () -> new PetriBlock(BlockBehaviour.Properties.of()
-                    .sound(SoundType.GLASS).noOcclusion().strength(1)
+                    .sound(SoundType.GLASS).noOcclusion().strength(0.5f)
             ), true);
 
     public static final DeferredBlock<Block> CENTRIFUGE = registerBlock("centrifuge",
             () -> new CentrifugeBlock(BlockBehaviour.Properties.of()
-                    .sound(SoundType.METAL).noOcclusion().strength(1)
-            ), true);
+                    .sound(SoundType.METAL).noOcclusion().strength(0.5f)
+            ), false);
 
     public static final DeferredBlock<Block> INCUBATOR = registerBlock("incubator",
             () -> new IncubatorBlock(BlockBehaviour.Properties.of()
-                    .sound(SoundType.METAL).noOcclusion().strength(1)
-            ), true);
+                    .sound(SoundType.METAL).noOcclusion().strength(0.5f)
+            ), false);
 
     public static final DeferredBlock<Block> CLONER = registerBlock("cloner",
             () -> new ClonerBlock(BlockBehaviour.Properties.of()
-                    .sound(SoundType.METAL).noOcclusion().strength(1)
-            ), true);
+                    .sound(SoundType.METAL).noOcclusion().strength(0.5f)
+            ), false);
 
     public static final DeferredBlock<Block> SEQUENCER = registerBlock("sequencer",
             () -> new SequencerBlock(BlockBehaviour.Properties.of()
-                    .sound(SoundType.METAL).noOcclusion().strength(1)
-            ), true);
+                    .sound(SoundType.METAL).noOcclusion().strength(0.5f)
+            ), false);
 
     public static final DeferredBlock<Block> BLOOD_HOLDER = registerBlock("blood_holder",
             () -> new BloodHolderBlock(BlockBehaviour.Properties.of()
-                    .sound(SoundType.METAL).noOcclusion().strength(1)
+                    .sound(SoundType.METAL).noOcclusion().strength(0.5f)
             ), false);
 
     private static <T extends Block> DeferredBlock<T> registerBlock(String name, Supplier<T> block, boolean blockItem) {

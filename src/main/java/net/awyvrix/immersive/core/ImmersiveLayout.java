@@ -1,6 +1,7 @@
 package net.awyvrix.immersive.core;
 
 import net.awyvrix.immersive.elements.SlotElement;
+import net.awyvrix.immersive.storage.Data;
 import net.awyvrix.immersive.storage.PersistentData;
 import net.awyvrix.immersive.storage.Storage;
 import net.awyvrix.immersive.storage.SyncableData;
@@ -41,6 +42,15 @@ public final class ImmersiveLayout {
 
     public static Builder builder() {
         return new Builder();
+    }
+
+    public boolean isCompletelyEmpty() {
+        for (Element element : elements.values()) {
+            if (element instanceof SlotElement<?> e) {
+                if (!e.storage().isEmpty()) return false;
+            }
+        }
+        return true;
     }
 
     @SuppressWarnings("unchecked")

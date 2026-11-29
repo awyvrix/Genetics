@@ -9,6 +9,7 @@ import net.awyvrix.genetics.content.data.ModDataComponents;
 import net.awyvrix.genetics.content.data.custom.GeneType;
 import net.awyvrix.genetics.content.events.GenesRegistryModifyEvent;
 import net.awyvrix.genetics.content.inits.*;
+import net.awyvrix.genetics.content.sounds.ModSounds;
 import net.awyvrix.genetics.registry.GenesManager;
 import net.awyvrix.genetics.registry.GenesRegistry;
 import net.awyvrix.genetics.registry.MergeRegistry;
@@ -36,6 +37,7 @@ public class Genetics {
         ModBlockEntities.register(modEventBus);
         ModParticles.register(modEventBus);
         ModGenes.registerVanilla();
+        ModSounds.register(modEventBus);
 
         modEventBus.addListener(NetworkHandler::register);
         NeoForge.EVENT_BUS.addListener(SyncManager::onChunkSent);
@@ -57,6 +59,6 @@ public class Genetics {
     }
 
     private void modifyModGenes(GenesRegistryModifyEvent event) {
-        event.removeGeneType(GeneType.METABOLISM);
+        //event.removeGeneType(GeneType.METABOLISM);
     }
 }

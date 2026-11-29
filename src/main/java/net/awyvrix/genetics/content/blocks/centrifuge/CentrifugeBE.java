@@ -4,6 +4,7 @@ import net.awyvrix.genetics.content.blocks.incubator.IncubatorBlock;
 import net.awyvrix.genetics.content.data.samples.BloodSample;
 import net.awyvrix.genetics.content.inits.ModBlockEntities;
 import net.awyvrix.genetics.content.inits.ModBlocks;
+import net.awyvrix.genetics.content.sounds.ModSounds;
 import net.awyvrix.genetics.util.TickableBE;
 import net.awyvrix.genetics.util.VisualUtil;
 import net.awyvrix.immersive.BloodSampleStorage;
@@ -113,7 +114,7 @@ public class CentrifugeBE extends BlockEntity implements ImmersiveLayoutProvider
 
         if (material == null) return;
         if (material.isEmpty()) {
-            VisualUtil.playSound(level, worldPosition, SoundEvents.VAULT_CLOSE_SHUTTER);
+            VisualUtil.playSound(level, worldPosition, ModSounds.FAIL.get());
             return;
         }
         BloodSample sample = material.get();
@@ -128,7 +129,7 @@ public class CentrifugeBE extends BlockEntity implements ImmersiveLayoutProvider
             material.set(sample);
         }
         update();
-        VisualUtil.playSound(level, worldPosition, SoundEvents.VAULT_DEACTIVATE);
+        VisualUtil.playSound(level, worldPosition, ModSounds.ENTER.get());
         VisualUtil.spawnParticles(level, worldPosition, ParticleTypes.WAX_OFF);
     }
 

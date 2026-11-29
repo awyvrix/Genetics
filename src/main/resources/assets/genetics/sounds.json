@@ -1,0 +1,26 @@
+{
+    "ui.click": {
+        "category": "blocks",
+        "sounds": [
+            "genetics:click"
+        ]
+    },
+    "ui.enter": {
+        "category": "blocks",
+        "sounds": [
+            "genetics:enter"
+        ]
+    },
+    "ui.fail": {
+        "category": "blocks",
+        "sounds": [
+            "genetics:fail"
+        ]
+    },
+    "ui.success": {
+        "category": "blocks",
+        "sounds": [
+            "genetics:success"
+        ]
+    }
+}

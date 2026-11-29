@@ -4,10 +4,7 @@ import net.awyvrix.genetics.Genetics;
 import net.awyvrix.genetics.content.blocks.bloodHolder.BloodHolderBI;
 import net.awyvrix.genetics.content.data.ModDataComponents;
 import net.awyvrix.genetics.content.data.samples.BloodSample;
-import net.awyvrix.genetics.content.items.CellItem;
-import net.awyvrix.genetics.content.items.InjectSyringeItem;
-import net.awyvrix.genetics.content.items.MatrixItem;
-import net.awyvrix.genetics.content.items.SyringeItem;
+import net.awyvrix.genetics.content.items.*;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.neoforged.bus.api.IEventBus;
@@ -45,6 +42,22 @@ public class ModItems {
 
     public static final DeferredItem<BlockItem> BLOOD_HOLDER_ITEM = ITEMS.register("blood_holder",
             () -> new BloodHolderBI(ModBlocks.BLOOD_HOLDER.get(), new Item.Properties().stacksTo(1))
+    );
+
+    public static final DeferredItem<BlockItem> SEQUENCER_ITEM = ITEMS.register("sequencer",
+            () -> new SavableContentBI(ModBlocks.SEQUENCER.get(), new Item.Properties().stacksTo(1))
+    );
+
+    public static final DeferredItem<BlockItem> CLONER_ITEM = ITEMS.register("cloner",
+            () -> new SavableContentBI(ModBlocks.CLONER.get(), new Item.Properties().stacksTo(1))
+    );
+
+    public static final DeferredItem<BlockItem> INCUBATOR_ITEM = ITEMS.register("incubator",
+            () -> new SavableContentBI(ModBlocks.INCUBATOR.get(), new Item.Properties().stacksTo(1))
+    );
+
+    public static final DeferredItem<BlockItem> CENTRIFUGE_ITEM = ITEMS.register("centrifuge",
+            () -> new SavableContentBI(ModBlocks.CENTRIFUGE.get(), new Item.Properties().stacksTo(1))
     );
 
     public static void register(IEventBus eventBus) {

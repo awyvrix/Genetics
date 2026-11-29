@@ -1,12 +1,14 @@
 package net.awyvrix.genetics.content.blocks.sequencer;
 
 import net.awyvrix.genetics.client.BlackOutline;
+import net.awyvrix.genetics.content.blocks.bloodHolder.BloodHolderBE;
 import net.awyvrix.genetics.util.TickableBE;
 import net.awyvrix.immersive.core.InteractionContext;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -21,6 +23,8 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.BooleanOp;
 import net.minecraft.world.phys.shapes.CollisionContext;
@@ -29,6 +33,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.NotNull;
 
 import javax.annotation.Nullable;
+import java.util.List;
 import java.util.stream.Stream;
 
 import static net.awyvrix.genetics.util.MathUtil.rotateShape;
@@ -73,6 +78,31 @@ public class SequencerBlock extends Block implements EntityBlock, BlackOutline {
         if (!(level.getBlockEntity(pos) instanceof SequencerBE sequencerBE)) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (hand.equals(InteractionHand.OFF_HAND)) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         return sequencerBE.interact(new InteractionContext(level, pos, player, hand, stack, hitResult));
+    }
+
+    @Override
+    protected List<ItemStack> getDrops(BlockState state, LootParams.Builder params) {
+        ItemStack dropStack = new ItemStack(this);
+        BlockEntity be = params.getOptionalParameter(LootContextParams.BLOCK_ENTITY);
+
+        if (be != null) be.saveToItem(dropStack, params.getLevel().registryAccess());
+        return List.of(dropStack);
+    }
+
+    @Override
+    public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
+        BlockEntity be = level.getBlockEntity(pos);
+        if (!level.isClientSide() && player.isCreative() && be instanceof SequencerBE holder) {
+            if (!holder.layout().isCompletelyEmpty()) {
+                ItemStack dropStack = new ItemStack(this);
+                be.saveToItem(dropStack, level.registryAccess());
+
+                ItemEntity itemEntity = new ItemEntity(level, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, dropStack);
+                itemEntity.setDefaultPickUpDelay();
+                level.addFreshEntity(itemEntity);
+            }
+        }
+        return super.playerWillDestroy(level, pos, state, player);
     }
 
     @Override

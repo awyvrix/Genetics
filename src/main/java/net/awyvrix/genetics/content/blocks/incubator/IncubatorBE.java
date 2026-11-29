@@ -10,12 +10,15 @@ import net.awyvrix.genetics.content.processing.GeneBreeding;
 import net.awyvrix.genetics.content.processing.incubation.Incubation;
 import net.awyvrix.genetics.content.processing.incubation.IncubationConditions;
 import net.awyvrix.genetics.content.processing.incubation.IncubationPrimalValue;
+import net.awyvrix.genetics.content.sounds.ModSounds;
 import net.awyvrix.genetics.geneEffects.interfaces.Gene;
 import net.awyvrix.genetics.util.MathUtil;
 import net.awyvrix.genetics.util.TickableBE;
+import net.awyvrix.genetics.util.VisualUtil;
 import net.awyvrix.immersive.basic.Elements;
 import net.awyvrix.immersive.core.Element;
 import net.awyvrix.immersive.core.ImmersiveLayout;
+import net.awyvrix.immersive.core.ImmersiveLayoutProvider;
 import net.awyvrix.immersive.core.InteractionContext;
 import net.awyvrix.immersive.elements.ButtonElement;
 import net.awyvrix.immersive.geometry.HitRegion;
@@ -41,7 +44,7 @@ import net.neoforged.neoforge.items.ItemStackHandler;
 import javax.annotation.Nullable;
 import java.util.*;
 
-public class IncubatorBE extends BlockEntity implements TickableBE {
+public class IncubatorBE extends BlockEntity implements TickableBE, ImmersiveLayoutProvider {
     private final Map<Direction, BlockPos> chambers = new HashMap<>();
 
     private final List<MatrixSample> incubationResult = new ArrayList<>();
@@ -87,11 +90,8 @@ public class IncubatorBE extends BlockEntity implements TickableBE {
             .build();
 
     private int changeValue(int v, int d, int min, int max) {
-        if (v+d < min || v+d > max) {
-            if (level != null) level.playSound(null, worldPosition, SoundEvents.VAULT_CLOSE_SHUTTER, SoundSource.BLOCKS, 0.3f, 1f);
-            return v;
-        }
-        if (level != null) level.playSound(null, worldPosition, SoundEvents.VAULT_OPEN_SHUTTER, SoundSource.BLOCKS, 0.3f, 1f);
+        if (v+d < min || v+d > max) d = 0;
+        VisualUtil.playSound(level, worldPosition, ModSounds.CLICK.get());
         return v+d;
     }
 
@@ -390,6 +390,11 @@ public class IncubatorBE extends BlockEntity implements TickableBE {
         update();
 
  */
+    }
+
+    @Override
+    public ImmersiveLayout layout() {
+        return layout;
     }
 
     private static final class IncubationBatch {
