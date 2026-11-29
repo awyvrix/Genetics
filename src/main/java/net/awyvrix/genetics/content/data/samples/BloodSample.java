@@ -19,6 +19,13 @@ public record BloodSample(List<GeneValue> genes, Health health) {
         ))), new Health(100, 0, -1));
     }
 
+    public BloodSample(int freshness, int freezeTime, long tick) {
+        this(List.of(new GeneValue(GeneType.FILLED, 0, new AllelePair(
+                new Allele("a", false),
+                new Allele("a", false)
+        ))), new Health(freshness, freezeTime, tick));
+    }
+
     public BloodSample(GeneValue gene, int health, int freezeTime) {
         this(List.of(gene), new Health(health, freezeTime, -1));
     }

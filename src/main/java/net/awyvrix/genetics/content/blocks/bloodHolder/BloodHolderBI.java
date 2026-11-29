@@ -79,7 +79,7 @@ public class BloodHolderBI extends BlockItem {
         for (String key : sampleKeys) {
             Tag sampleTag = tag.get(key);
             BloodSample.CODEC.parse(ops, sampleTag).result().ifPresent(sample -> {
-                BloodSample preview = sample.update(currentTick);
+                BloodSample preview = sample.update(currentTick-10);
 
                 String slotNum = key.replace("genetics:sample", "");
                 tooltipComponents.add(Component.translatable("block.genetics.blood_holder.slot").withStyle(ChatFormatting.GOLD)

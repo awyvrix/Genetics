@@ -21,7 +21,7 @@ public class GuiUtil {
 
 
                 Allele first = gene.allele().first();
-                Allele second = gene.allele().first();
+                Allele second = gene.allele().second();
                 String f = first.isDominant() ? first.type().toUpperCase() : first.type();
                 String s = second.isDominant() ? second.type().toUpperCase() : second.type();
 

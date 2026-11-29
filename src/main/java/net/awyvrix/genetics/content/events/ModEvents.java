@@ -32,21 +32,34 @@ import java.util.*;
 @EventBusSubscriber(modid = Genetics.MOD_ID)
 public final class ModEvents {
     private static String rollAllele(RandomSource random, Gene gene) {
-        Map<Double, String> alleles = new HashMap<>();
-        int a = random.nextInt(0, 100);
+        Map<String, Double> alleles = gene.alleles();
+        double totalWeight = 0.0;
 
-        for (String allele : gene.alleles().keySet()) {
-            alleles.put(gene.alleles().get(allele), allele);
+        for (double weight : alleles.values()) {
+            if (weight > 0) {
+                totalWeight += weight;
+            }
         }
 
-        String allele = "";
-        while (allele.isEmpty()) {
-            if (a > 100) a = random.nextInt(0, 100);
-            if (alleles.containsKey((double) a)) allele = alleles.get((double) a);
-            else a++;
+        if (totalWeight <= 0.0) {
+            List<String> keys = new ArrayList<>(alleles.keySet());
+            return keys.get(random.nextInt(keys.size()));
         }
-        return allele;
+
+        double roll = random.nextDouble() * totalWeight;
+
+        for (Map.Entry<String, Double> entry : alleles.entrySet()) {
+            double weight = entry.getValue();
+
+            if (weight <= 0) continue;
+            roll -= weight;
+
+            if (roll <= 0.0) return entry.getKey();
+        }
+
+        return alleles.keySet().iterator().next();
     }
+
 
     @SubscribeEvent
     public static void onFinalizeSpawn(FinalizeSpawnEvent event) {
@@ -58,7 +71,7 @@ public final class ModEvents {
 
         if (types == null) return;
         if (spawnType == MobSpawnType.BREEDING && mob.hasData(ModDataAttachments.GENETICS_DATA)) return;
-        int n = random.nextIntBetweenInclusive(0, types.size());
+        int n = random.nextIntBetweenInclusive(1, types.size());
         List<GeneType> copy = new ArrayList<>(types);
         Util.shuffle(copy, random);
         List<GeneType> r = copy.subList(0, n);
@@ -87,8 +100,8 @@ public final class ModEvents {
         GeneticsData geneA = parentA.getData(ModDataAttachments.GENETICS_DATA);
         GeneticsData geneB = parentB.getData(ModDataAttachments.GENETICS_DATA);
 
-        List<GeneState> genesA = geneA.dna().values().stream().toList();
-        List<GeneState> genesB = geneB.dna().values().stream().toList();
+        List<GeneState> genesA = new ArrayList<>(geneA.dna().values());
+        List<GeneState> genesB = new ArrayList<>(geneB.dna().values());
         Util.shuffle(genesA, random);
         Util.shuffle(genesB, random);
         Map<GeneType, GeneState> dna = new HashMap<>();
@@ -108,23 +121,27 @@ public final class ModEvents {
     @SubscribeEvent
     public static void onEntityInteract(PlayerInteractEvent.EntityInteract event) {
         if (event.getHand() != InteractionHand.MAIN_HAND) return;
+        if (!(event.getTarget() instanceof LivingEntity entity)) return;
+        if (event.getLevel().isClientSide()) return;
         Player player = event.getEntity();
 
-        if (!(event.getTarget() instanceof LivingEntity entity)) return;
         if (!player.isShiftKeyDown() || player.getCooldowns().isOnCooldown(ModItems.SYRINGE.get())) return;
         ItemStack stack = event.getItemStack();
 
         if (stack.is(ModItems.SYRINGE)) {
             BloodSample sample = stack.get(ModDataComponents.BLOOD_SAMPLE);
             ItemStack syringe = new ItemStack(ModItems.SYRINGE.get());
+            long gameTime = player.level().getGameTime();
 
             if (sample == null || sample.isEmpty()) {
                 if (entity.hasData(ModDataAttachments.GENETICS_DATA)) {
                     BloodSample blood = entity.getData(ModDataAttachments.GENETICS_DATA)
-                            .convertToBlood(100, 25, player.level().getGameTime());
+                            .convertToBlood(100, 25, gameTime);
                     syringe.set(ModDataComponents.BLOOD_SAMPLE, blood);
-                } else syringe.set(ModDataComponents.BLOOD_SAMPLE, new BloodSample());
-            }
+                } else syringe.set(ModDataComponents.BLOOD_SAMPLE, new BloodSample(100, 25, gameTime));
+
+                player.setItemInHand(InteractionHand.MAIN_HAND, syringe);
+                player.getCooldowns().addCooldown(ModItems.SYRINGE.get(), 20);
 
             /*
             if (entity instanceof ServerPlayer targetPlayer) {
@@ -135,9 +152,7 @@ public final class ModEvents {
                 }
             }
              */
-
-            player.setItemInHand(InteractionHand.MAIN_HAND, syringe);
-            player.getCooldowns().addCooldown(ModItems.SYRINGE.get(), 20);
+            }
             event.setCanceled(true);
             event.setCancellationResult(InteractionResult.SUCCESS);
         }
