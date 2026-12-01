@@ -1,7 +1,6 @@
 package net.awyvrix.genetics.content.blocks.incubator;
 
 import net.awyvrix.genetics.client.BlackOutline;
-import net.awyvrix.genetics.content.blocks.bloodHolder.BloodHolderBE;
 import net.awyvrix.genetics.util.TickableBE;
 import net.awyvrix.immersive.core.InteractionContext;
 import net.minecraft.core.BlockPos;
@@ -71,8 +70,10 @@ public class IncubatorBlock extends Block implements EntityBlock, BlackOutline {
     @Override
     public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
         BlockEntity be = level.getBlockEntity(pos);
-        if (!level.isClientSide() && player.isCreative() && be instanceof IncubatorBE holder) {
-            if (!holder.layout().isCompletelyEmpty()) {
+        if (!level.isClientSide() && be instanceof IncubatorBE custom) {
+            custom.removeAllChambers();
+
+            if (player.isCreative() && !custom.layout().isCompletelyEmpty()) {
                 ItemStack dropStack = new ItemStack(this);
                 be.saveToItem(dropStack, level.registryAccess());
 

@@ -22,13 +22,28 @@ public final class GeneticsItemProperties {
                 ResourceLocation.fromNamespaceAndPath(Genetics.MOD_ID, "freeze"),
                 (stack, level, entity, seed) -> {
                     BloodSample sample = stack.get(ModDataComponents.BLOOD_SAMPLE);
-                    if (sample == null) return 0.0f;
 
+                    if (sample == null) return 0.0f;
                     int freeze = (level != null)
                             ? sample.update(level.getGameTime()).freezeTime()
                             : sample.freezeTime();
 
                     return Math.clamp(freeze / 100.0f, 0.0f, 1.0f);
+                }
+        );
+
+        ItemProperties.register(
+                ModItems.SYRINGE.get(),
+                ResourceLocation.fromNamespaceAndPath(Genetics.MOD_ID, "fresh"),
+                (stack, level, entity, seed) -> {
+                    BloodSample sample = stack.get(ModDataComponents.BLOOD_SAMPLE);
+
+                    if (sample == null) return 0.0f;
+                    int fresh = (level != null)
+                            ? sample.update(level.getGameTime()).freshness()
+                            : sample.freshness();
+
+                    return Math.clamp(fresh / 100.0f, 0.0f, 1.0f);
                 }
         );
     }

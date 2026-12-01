@@ -7,6 +7,7 @@ import net.awyvrix.genetics.Genetics;
 import net.awyvrix.genetics.content.inits.ModBlocks;
 import net.awyvrix.genetics.content.processing.incubation.IncubationConditions;
 import net.awyvrix.genetics.util.MathUtil;
+import net.awyvrix.immersive.basic.SingleItemStorage;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
@@ -24,7 +25,6 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.client.model.data.ModelData;
 import net.neoforged.neoforge.client.model.renderable.BakedModelRenderable;
 import net.neoforged.neoforge.client.model.renderable.ITextureRenderTypeLookup;
-import net.neoforged.neoforge.items.ItemStackHandler;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -57,19 +57,19 @@ public class IncubatorRenderer implements BlockEntityRenderer<IncubatorBE> {
             renderModel(MathUtil.rotateVec3(new Vec3(0, 2, -6.5), direction, 0, 0, 0), poseStack, bufferSource, packedLight, packedOverlay, partialTick);
         }
         IncubationConditions conditions = blockEntity.targetIncubationConditions();
-        ItemStackHandler inventory = blockEntity.getInventory();
         Level level = blockEntity.getLevel();
 
         if (level == null) return;
         if (!level.getBlockState(blockEntity.getBlockPos()).is(ModBlocks.INCUBATOR)) return;
         BlockPos pos = blockEntity.getBlockPos();
         Direction direction = level.getBlockState(pos).getValue(IncubatorBlock.FACING);
+        int k = 0;
 
-        for (int slot = 0; slot < inventory.getSlots(); slot++) {
-            ItemStack stack = inventory.getStackInSlot(slot);
+        for (SingleItemStorage storage : blockEntity.layout().getStorages(SingleItemStorage.class)) {
+            ItemStack stack = storage.get();
 
             if (stack.isEmpty()) continue;
-            renderItem(items.get(slot), stack, slot, poseStack, bufferSource, packedLight, packedOverlay, partialTick, level);
+            renderItem(items.get(k), stack, k++, poseStack, bufferSource, packedLight, packedOverlay, partialTick, level);
         }
         renderDisplay(poseStack, bufferSource, packedLight, packedOverlay, direction, (float) conditions.temp(), (float) conditions.hv(), (float) conditions.ph());
     }
@@ -109,8 +109,8 @@ public class IncubatorRenderer implements BlockEntityRenderer<IncubatorBE> {
     private void renderDisplay(PoseStack poseStack, MultiBufferSource buffer, int packedLight, int packedOverlay,
                                Direction direction, float temperature, float hv, float ph) {
         renderDisplayElement(poseStack, buffer, packedLight, packedOverlay, direction, 0, 0, temperature, true);
-        renderDisplayElement(poseStack, buffer, packedLight, packedOverlay, direction, 2, -5, hv, false);
-        renderDisplayElement(poseStack, buffer, packedLight, packedOverlay, direction, 4, -10, ph, false);
+        renderDisplayElement(poseStack, buffer, packedLight, packedOverlay, direction, 2, -5, ph, false);
+        renderDisplayElement(poseStack, buffer, packedLight, packedOverlay, direction, 4, -10, hv, false);
     }
 
     private void renderDisplayElement(PoseStack poseStack, MultiBufferSource buffer, int packedLight, int packedOverlay,

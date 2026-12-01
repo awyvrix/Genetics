@@ -1,8 +1,6 @@
 package net.awyvrix.genetics.content.blocks.centrifuge;
 
 import net.awyvrix.genetics.client.BlackOutline;
-import net.awyvrix.genetics.content.blocks.bloodHolder.BloodHolderBE;
-import net.awyvrix.genetics.util.TickableBE;
 import net.awyvrix.immersive.core.InteractionContext;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -18,8 +16,6 @@ import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.level.block.entity.BlockEntityTicker;
-import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
@@ -30,7 +26,6 @@ import net.minecraft.world.phys.shapes.BooleanOp;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import org.jetbrains.annotations.NotNull;
 
 import javax.annotation.Nullable;
 import java.util.List;
@@ -80,8 +75,8 @@ public class CentrifugeBlock extends Block implements EntityBlock, BlackOutline 
     @Override
     public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
         BlockEntity be = level.getBlockEntity(pos);
-        if (!level.isClientSide() && player.isCreative() && be instanceof CentrifugeBE holder) {
-            if (!holder.layout().isCompletelyEmpty()) {
+        if (!level.isClientSide() && player.isCreative() && be instanceof CentrifugeBE custom) {
+            if (!custom.layout().isCompletelyEmpty()) {
                 ItemStack dropStack = new ItemStack(this);
                 be.saveToItem(dropStack, level.registryAccess());
 

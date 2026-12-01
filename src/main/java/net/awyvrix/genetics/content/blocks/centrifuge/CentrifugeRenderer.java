@@ -4,12 +4,10 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.awyvrix.genetics.Genetics;
 import net.awyvrix.genetics.content.blocks.cloner.ClonerBlock;
-import net.awyvrix.genetics.content.blocks.cloner.ClonerRenderer;
 import net.awyvrix.genetics.content.data.samples.BloodSample;
 import net.awyvrix.genetics.content.inits.ModBlocks;
 import net.awyvrix.genetics.util.MathUtil;
 import net.awyvrix.immersive.BloodSampleStorage;
-import net.awyvrix.immersive.basic.SingleItemStorage;
 import net.awyvrix.immersive.elements.SlotElement;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -24,10 +22,6 @@ import net.neoforged.neoforge.client.model.data.ModelData;
 import net.neoforged.neoforge.client.model.renderable.BakedModelRenderable;
 import net.neoforged.neoforge.client.model.renderable.ITextureRenderTypeLookup;
 
-import java.util.ArrayList;
-import java.util.List;
-
-import static net.awyvrix.genetics.util.ImmersiveUtil.getId;
 import static net.awyvrix.genetics.util.MathUtil.voxelsToPos;
 
 public class CentrifugeRenderer implements BlockEntityRenderer<CentrifugeBE> {

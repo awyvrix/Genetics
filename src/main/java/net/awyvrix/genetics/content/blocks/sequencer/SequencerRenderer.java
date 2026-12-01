@@ -3,13 +3,11 @@ package net.awyvrix.genetics.content.blocks.sequencer;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.awyvrix.genetics.Genetics;
-import net.awyvrix.genetics.content.blocks.cloner.ClonerBE;
 import net.awyvrix.genetics.content.blocks.cloner.ClonerBlock;
 import net.awyvrix.genetics.content.data.samples.BloodSample;
 import net.awyvrix.genetics.content.inits.ModBlocks;
 import net.awyvrix.genetics.util.MathUtil;
 import net.awyvrix.immersive.BloodSampleStorage;
-import net.awyvrix.immersive.basic.SingleItemStorage;
 import net.awyvrix.immersive.elements.SlotElement;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -20,14 +18,10 @@ import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.client.model.data.ModelData;
 import net.neoforged.neoforge.client.model.renderable.BakedModelRenderable;
 import net.neoforged.neoforge.client.model.renderable.ITextureRenderTypeLookup;
-
-import java.util.HashMap;
-import java.util.Map;
 
 import static net.awyvrix.genetics.util.ImmersiveUtil.getId;
 import static net.awyvrix.genetics.util.MathUtil.voxelsToPos;

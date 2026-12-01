@@ -1,7 +1,6 @@
 package net.awyvrix.genetics.content.blocks.cloner;
 
 import net.awyvrix.genetics.client.BlackOutline;
-import net.awyvrix.genetics.content.blocks.bloodHolder.BloodHolderBE;
 import net.awyvrix.immersive.core.InteractionContext;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -76,8 +75,8 @@ public class ClonerBlock extends Block implements EntityBlock, BlackOutline {
     @Override
     public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
         BlockEntity be = level.getBlockEntity(pos);
-        if (!level.isClientSide() && player.isCreative() && be instanceof ClonerBE holder) {
-            if (!holder.layout().isCompletelyEmpty()) {
+        if (!level.isClientSide() && player.isCreative() && be instanceof ClonerBE custom) {
+            if (!custom.layout().isCompletelyEmpty()) {
                 ItemStack dropStack = new ItemStack(this);
                 be.saveToItem(dropStack, level.registryAccess());
 

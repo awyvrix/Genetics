@@ -17,4 +17,9 @@ public class VisualUtil {
         if (!(level instanceof ServerLevel serverLevel)) return;
         serverLevel.playSound(null, pos, soundEvent, SoundSource.BLOCKS, 0.6f, 1.0f);
     }
+
+    public static void playSound(Level level, BlockPos pos, SoundEvent soundEvent, float volume, float pitch) {
+        if (!(level instanceof ServerLevel serverLevel)) return;
+        serverLevel.playSound(null, pos, soundEvent, SoundSource.BLOCKS, volume, pitch);
+    }
 }

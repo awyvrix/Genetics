@@ -12,6 +12,7 @@ import javax.annotation.Nullable;
 import java.util.Comparator;
 import java.util.List;
 
+import static net.awyvrix.genetics.Genetics.LOGGER;
 import static net.awyvrix.genetics.util.MathUtil.mapValue;
 
 public final class DefaultGeneIncubation implements Incubation {
@@ -22,14 +23,16 @@ public final class DefaultGeneIncubation implements Incubation {
     private double stability = 1.0;
     private double health = 100.0;
 
+    private final IncubationDirection direction;
     private final IncubationPrimalValue primalValue;
-    private int purity;
+    private double purity;
     private final int startingPurity;
     private final double primal;
     private AllelePair allele;
     private boolean mutateFirst;
     private boolean mutateSecond;
 
+    private final int targetProgress = 3600;
     private double progress;
     private boolean isDead;
 
@@ -45,6 +48,7 @@ public final class DefaultGeneIncubation implements Incubation {
         startingPurity = value.purity();
         purity = value.purity();
         allele = value.allele();
+        direction = geneEffect.direction();
 
         firstAlleleValue = geneEffect.alleles().get(allele.first().type());
         secondAlleleValue = geneEffect.alleles().get(allele.second().type());
@@ -52,15 +56,18 @@ public final class DefaultGeneIncubation implements Incubation {
         determineActiveAlleles();
         int min = primalValue.equals(IncubationPrimalValue.TEMP) ? -10 : 0;
         int max = 10;
-        primal = geneEffect.direction().equals(IncubationDirection.INCREASE) ? mapValue(min, max, startingPurity) : -mapValue(min, max, startingPurity);
+        primal = direction.equals(IncubationDirection.INCREASE) ? mapValue(min, max, startingPurity) : -mapValue(min, max, startingPurity);
     }
+
+    int tick = 0;
 
     @Nullable
     @Override
     public GeneValue tick(IncubationConditions conditions) {
-        if (isDead || progress >= 100) return null;
+        if (isDead || progress >= targetProgress) return null;
+        tick++;
         double aggressiveness = calculateAggressiveness(conditions);
-        double speed = 1 - mapValue(0, 1, aggressiveness, 30);
+        double speed = 1 - mapValue(0, 1, aggressiveness, 30) * (1-stability);
         progress += speed;
 
         calculateHealth(aggressiveness);
@@ -68,34 +75,51 @@ public final class DefaultGeneIncubation implements Incubation {
         calculateAlleles(conditions, aggressiveness);
         calculateStability();
 
+        if (tick % 10 == 0) LOGGER.info("p={} | hp={} | st={} | prt={} | agr={} | [temp={}, ph={}, hv={}], all=[{}, type={}, prf=[{}; {}]]",
+                (int) progress, (int) health, formatValue(stability), formatValue(purity), formatValue(aggressiveness),
+                formatValue(conditions.temp()), formatValue(conditions.ph()), formatValue(conditions.hv()), formatValue(allele), gene.type()
+        , formatValue(firstAlleleValue), formatValue(secondAlleleValue));
+
         if (health <= 0) isDead = true;
-        if (progress >= 100 || isDead) return finish();
+        if (progress >= targetProgress || isDead) return finish();
         return null;
     }
 
+    private double formatValue(double value) {
+        return Math.round(value*10)/10.0;
+    }
+
+    private String formatValue(AllelePair value) {
+        String n = value.first().isDominant() ? value.first().type().toUpperCase() : value.first().type().toLowerCase();
+        n+= "; ";
+        n += value.second().isDominant() ? value.second().type().toUpperCase() : value.second().type().toLowerCase();
+        return n;
+    }
+
     public GeneValue finish() {
-        if (isDead) return new GeneValue(GeneType.FILLED, 0, null);
+        if (isDead) return new GeneValue(GeneType.FILLED, 0, new AllelePair(new Allele("a", false), new Allele("a", false)));
 
         processAlleles();
-        return new GeneValue(gene.type(), (int) Math.floor(purity * stability), allele);
+        return new GeneValue(gene.type(), (int) Math.floor(purity * formatValue(stability)), allele);
     }
 
     private double calculateAggressiveness(IncubationConditions conditions) {
-        IncubationConditions ideal = geneEffect.incubationConditions();
+        IncubationConditions ideal = geneEffect.incubationConditions().mapPrimalValue(primalValue, direction, startingPurity);
         double dTemperature = Math.abs(conditions.temp() - ideal.temp());
         double dPh = Math.abs(conditions.ph() - ideal.ph());
         double dHv = Math.abs(conditions.hv() - ideal.hv());
 
-        return conditions.update(dTemperature, dPh, dHv).mapPrimalValue(primalValue, startingPurity).summary();
+        return new IncubationConditions(dTemperature, dPh, dHv).summary();
     }
 
     private void calculateHealth(double aggressiveness) {
-        health += 1 - mapValue(0, 3, aggressiveness, 30);
+        health += 1 - (mapValue(0, 1.5, aggressiveness, 10));
         health = Math.min(health, 100);
     }
 
     private void calculatePurity(double aggressiveness) {
-        purity += (int) (1 - mapValue(0, 1, aggressiveness, 30));
+        purity += ((1 - mapValue(0, 2, aggressiveness, 20))/targetProgress*40)*stability;
+        purity = Math.clamp(purity, -10, 100);
     }
 
     private void calculateStability() {
@@ -106,15 +130,15 @@ public final class DefaultGeneIncubation implements Incubation {
     }
 
     private void calculateAlleles(IncubationConditions conditions, double aggressiveness) {
-        if (mutateFirst) firstAlleleValue = mutate(conditions, firstAlleleValue, aggressiveness);
-        if (mutateSecond) secondAlleleValue = mutate(conditions, secondAlleleValue, aggressiveness);
+        if (mutateFirst) firstAlleleValue = Math.clamp(mutate(conditions, firstAlleleValue, aggressiveness), -50, 150);
+        if (mutateSecond) secondAlleleValue = Math.clamp(mutate(conditions, secondAlleleValue, aggressiveness), -50, 150);
     }
 
     private double mutate(IncubationConditions conditions, double allele, double aggressiveness) {
         double delta = conditions.getPrimalValue(primalValue) - primal;
         double mutation = Math.clamp(delta / 10, -1.0, 1.0);
 
-        if (random.nextInt() < 35 - mapValue(0, 10, aggressiveness, 30)) return allele;
+        if (random.nextIntBetweenInclusive(0, 100) < 35 - mapValue(0, 10, aggressiveness, 30)) return allele;
         return allele + mutation;
     }
 
@@ -141,26 +165,23 @@ public final class DefaultGeneIncubation implements Incubation {
     }
 
     private double calculateAlleleStability(double value) {
-        List<Double> values = geneEffect.alleles().values().stream().sorted().toList();
+        List<Double> values = geneEffect.alleles().values().stream().distinct().sorted().toList();
 
         if (values.size() < 2) return 1.0;
-        double stability = 1.0;
+        double min = values.get(0), max = values.get(values.size() - 1);
+
+        if (value < min) return Math.max(0, 1 - (min - value) / (values.get(1) - min) * 0.7);
+        if (value > max) return Math.max(0, 1 - (value - max) / (max - values.get(values.size() - 2)) * 0.7);
 
         for (int i = 0; i < values.size() - 1; i++) {
-            double low = values.get(i);
-            double high = values.get(i + 1);
+            double low = values.get(i), high = values.get(i + 1);
 
             if (value < low || value > high) continue;
             double midpoint = (low + high) / 2.0;
-            double distance = Math.abs(value - midpoint);
-            double halfRange = (high - low) / 2.0;
-
-            double normalized = distance / halfRange;
-            stability = 0.3 + 0.7 * normalized;
-            break;
+            double normalized = Math.abs(value - midpoint) / ((high - low) / 2.0);
+            return 0.3 + 0.7 * normalized;
         }
-
-        return Math.clamp(stability, 0.3, 1.0);
+        return 1.0;
     }
 
     private void processAlleles() {

@@ -135,12 +135,14 @@ public final class ModEvents {
 
             if (sample == null || sample.isEmpty()) {
                 if (entity.hasData(ModDataAttachments.GENETICS_DATA)) {
-                    BloodSample blood = entity.getData(ModDataAttachments.GENETICS_DATA)
-                            .convertToBlood(100, 25, gameTime);
-                    syringe.set(ModDataComponents.BLOOD_SAMPLE, blood);
+                    BloodSample blood = entity.getData(ModDataAttachments.GENETICS_DATA).convertToBlood(100, 25, gameTime);
 
-                } else if (sample != null)
-                    syringe.set(ModDataComponents.BLOOD_SAMPLE, new BloodSample(100, Math.max(20, sample.freezeTime()), gameTime));
+                    if (blood.isEmpty()) {
+                        if (sample != null) syringe.set(ModDataComponents.BLOOD_SAMPLE, new BloodSample(100, Math.max(20, sample.freezeTime()), gameTime));
+                        else syringe.set(ModDataComponents.BLOOD_SAMPLE, new BloodSample(100, 20, gameTime));
+                    } else syringe.set(ModDataComponents.BLOOD_SAMPLE, blood);
+
+                } else if (sample != null) syringe.set(ModDataComponents.BLOOD_SAMPLE, new BloodSample(100, Math.max(20, sample.freezeTime()), gameTime));
                 else syringe.set(ModDataComponents.BLOOD_SAMPLE, new BloodSample(100, 20, gameTime));
 
                 player.setItemInHand(InteractionHand.MAIN_HAND, syringe);

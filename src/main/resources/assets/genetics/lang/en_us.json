@@ -16,6 +16,9 @@
   "block.genetics.blood_holder.slot": "Slot",
   "block.genetics.blood_holder.freshness": "Slot",
 
+  "block.incubator.press_to_abort": "Press to abort processing",
+  "block.incubator.abort": "Incubation aborted",
+
   "generic.press_shift": "[Shift] for additional info",
   "generic.content_saved": "Content Saved",
 

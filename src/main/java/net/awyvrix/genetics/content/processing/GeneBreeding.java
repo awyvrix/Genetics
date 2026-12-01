@@ -21,12 +21,14 @@ public final class GeneBreeding {
     public static List<MatrixSample> multiBreed(List<MatrixSample> rawGenes, RandomSource random) {
         List<MatrixSample> genes = new ArrayList<>(rawGenes);
 
+        //System.out.println("Candidates size: " + genes.size() + " | Items: " + genes);
+
         if (genes.size() < 2 || genes.size() > 8) return null;
         List<MatrixSample> result = new ArrayList<>();
 
-        for (int i = genes.size() / 2; i > 0; i--) {
+        while (!genes.isEmpty()) {
             MatrixSample child = breed(genes.removeFirst(), genes.removeFirst(), random);
-            result.add(child);
+            if (child != null) result.add(child);
             /*
             for (int j = 0; j < rollQuantity(random); j++) {
                 result.add(child);
@@ -39,13 +41,17 @@ public final class GeneBreeding {
 
     @Nullable
     public static MatrixSample breed(MatrixSample a, MatrixSample b, RandomSource random) {
+        System.out.println("a: " + a + " b:" + b);
         if (a.isEmpty() || b.isEmpty()) return null;
-        if (a.size() != b.size()) return null;
-        List<GeneValue> result = new ArrayList<>(a.size());
+        int maxSize = Math.max(a.size(), b.size());
+        List<GeneValue> result = new ArrayList<>(maxSize);
 
-        for (int i = 0; i < a.size(); i++) {
-            result.add(breed(a.gene(i), b.gene(i), random));
+        for (int i = 0; i < maxSize; i++) {
+            GeneValue geneA = i < a.size() ? a.gene(i) : null;
+            GeneValue geneB = i < b.size() ? b.gene(i) : null;
+            result.add(breed(geneA, geneB, random));
         }
+
 
         return new MatrixSample(result, (a.stability() + b.stability()) / 2);
     }
@@ -55,7 +61,7 @@ public final class GeneBreeding {
         if (b == null) return a;
 
         GeneType type = breedGenes(a, b, random);
-        int purity = breedPurity(a.purity(), b.purity(), random);
+        int purity = Math.clamp(breedPurity(a.purity(), b.purity(), random), -10, 100);
         AllelePair allele = breedAlleles(a, b, type, random);
 
         return new GeneValue(type, purity, allele);

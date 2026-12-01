@@ -25,11 +25,11 @@ public class SingleItemTransfer implements TransferHandler<ItemStack> {
     public boolean canExtract(InteractionContext ctx, Storage<ItemStack> storage) {
         ItemStack stack = ctx.stack();
 
-        if (!stack.isEmpty()) {
-            if (!stack.getItem().equals(storage.get().getItem())) return false;
-            if (stack.getMaxStackSize() == stack.getCount()) return false;
-        }
         if (storage.isEmpty()) return false;
+        if (!stack.isEmpty()) {
+            if (stack.getCount() >= stack.getMaxStackSize()) return false;
+            if (!ItemStack.isSameItemSameComponents(stack, storage.get())) return false;
+        }
         return true;
     }
 

@@ -8,7 +8,6 @@ import net.awyvrix.genetics.content.data.samples.MatrixSample;
 import net.awyvrix.genetics.content.inits.ModBlockEntities;
 import net.awyvrix.genetics.content.inits.ModItems;
 import net.awyvrix.genetics.content.sounds.ModSounds;
-import net.awyvrix.genetics.util.TickableBE;
 import net.awyvrix.genetics.util.VisualUtil;
 import net.awyvrix.immersive.BloodSampleStorage;
 import net.awyvrix.immersive.BloodSampleTransfer;
@@ -31,7 +30,6 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -124,7 +122,7 @@ public class SequencerBE extends BlockEntity implements ImmersiveLayoutProvider 
         SingleItemStorage matrix = layout.getStorage(getId("matrix"), SingleItemStorage.class);
 
         if (crystal == null || matrix == null) return;
-        if (crystal.isEmpty()) {
+        if (crystal.isEmpty() || !matrix.isEmpty()) {
             VisualUtil.playSound(level, worldPosition, ModSounds.FAIL.get());
             return;
         }
@@ -147,7 +145,7 @@ public class SequencerBE extends BlockEntity implements ImmersiveLayoutProvider 
             }
             storage.set(sample);
         }
-        if (count == 0 || !matrix.isEmpty()) {
+        if (count == 0) {
             VisualUtil.playSound(level, worldPosition, ModSounds.FAIL.get());
             return;
         }
@@ -179,7 +177,10 @@ public class SequencerBE extends BlockEntity implements ImmersiveLayoutProvider 
         if (!matrix.get().has(ModDataComponents.MATRIX_SAMPLE)) return;
         for (BloodSampleStorage storage : layout.getStorages(BloodSampleStorage.class)) {
             if (!storage.isEmpty()) continue;
-            storage.set(new BloodSample(matrixSample.getLast(), matrixSample.stability(), 35));
+            GeneValue value = matrixSample.getLast();
+
+            if (value == null) break;
+            storage.set(new BloodSample(matrixSample.getLast(), matrixSample.stability(), 20));
             matrixSample = matrixSample.removeLast();
         }
         if (!matrix.isEmpty()) {

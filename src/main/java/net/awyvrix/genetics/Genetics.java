@@ -6,7 +6,6 @@ import net.awyvrix.genetics.content.ModCreativeTabs;
 import net.awyvrix.genetics.content.commands.ModCommands;
 import net.awyvrix.genetics.content.data.ModDataAttachments;
 import net.awyvrix.genetics.content.data.ModDataComponents;
-import net.awyvrix.genetics.content.data.custom.GeneType;
 import net.awyvrix.genetics.content.events.GenesRegistryModifyEvent;
 import net.awyvrix.genetics.content.inits.*;
 import net.awyvrix.genetics.content.sounds.ModSounds;

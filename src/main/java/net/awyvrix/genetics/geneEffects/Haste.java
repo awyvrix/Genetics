@@ -2,6 +2,7 @@ package net.awyvrix.genetics.geneEffects;
 
 import net.awyvrix.genetics.Genetics;
 import net.awyvrix.genetics.content.data.custom.GeneValue;
+import net.awyvrix.genetics.content.processing.incubation.IncubationConditions;
 import net.awyvrix.genetics.geneEffects.interfaces.Gene;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
@@ -58,5 +59,10 @@ public class Haste implements Gene {
                 "b", 25.0,
                 "c", 10.0
         );
+    }
+
+    @Override
+    public IncubationConditions incubationConditions() {
+        return new IncubationConditions(7, 4, 1);
     }
 }

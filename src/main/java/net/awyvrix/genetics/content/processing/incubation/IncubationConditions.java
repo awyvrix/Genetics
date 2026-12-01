@@ -21,15 +21,23 @@ public record IncubationConditions(double temp, double ph, double hv) {
         return this;
     }
 
-    public IncubationConditions mapPrimalValue(IncubationPrimalValue value, int purity) {
-        if (value.equals(IncubationPrimalValue.TEMP)) return new IncubationConditions(mapValue(-10, 10, purity), ph, hv);
-        if (value.equals(IncubationPrimalValue.PH)) return new IncubationConditions(temp, mapValue(0, 10, purity), hv);
-        if (value.equals(IncubationPrimalValue.HV)) return new IncubationConditions(temp, ph, mapValue(0, 10, purity));
+    public IncubationConditions addPrimalValue(IncubationPrimalValue value, double v) {
+        if (value.equals(IncubationPrimalValue.TEMP)) return new IncubationConditions(temp+v, ph, hv);
+        if (value.equals(IncubationPrimalValue.PH)) return new IncubationConditions(temp, ph+v, hv);
+        if (value.equals(IncubationPrimalValue.HV)) return new IncubationConditions(temp, ph, hv+v);
+        return this;
+    }
+
+    public IncubationConditions mapPrimalValue(IncubationPrimalValue value, IncubationDirection direction, int purity) {
+        double val = direction.equals(IncubationDirection.INCREASE) ? mapValue(0, 10, purity) : -mapValue(0, 10, purity);
+        if (value.equals(IncubationPrimalValue.TEMP)) return new IncubationConditions(val, ph, hv);
+        if (value.equals(IncubationPrimalValue.PH)) return new IncubationConditions(temp, val, hv);
+        if (value.equals(IncubationPrimalValue.HV)) return new IncubationConditions(temp, ph, val);
         return this;
     }
 
     public double summary() {
-        return Math.abs(temp)  + Math.abs(ph) + Math.abs(hv);
+        return Math.abs(temp) + Math.abs(ph) + Math.abs(hv);
     }
 
     public double getPrimalValue(IncubationPrimalValue value) {

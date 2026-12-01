@@ -40,10 +40,7 @@ public record MatrixSample(List<GeneValue> genes, int stability) {
     }
 
     public GeneValue getLast() {
-        if (genes.isEmpty()) {
-            throw new IllegalStateException("Cannot remove gene from empty MatrixSample");
-        }
-
+        if (genes.isEmpty()) return null;
         return genes.getLast();
     }
 

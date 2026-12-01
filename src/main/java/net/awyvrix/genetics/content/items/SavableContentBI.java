@@ -57,16 +57,20 @@ public class SavableContentBI extends BlockItem {
         if (beData == null || context.level() == null) return;
         CompoundTag tag = beData.getUnsafe();
 
-        List<String> sampleKeys = tag.getAllKeys().stream()
-                .filter(key -> key.startsWith("genetics:sample"))
-                .sorted()
-                .toList();
-
-        if (!sampleKeys.isEmpty()) tooltipComponents.add(Component.translatable("generic.content_saved").withStyle(ChatFormatting.GREEN));
+        if (!checkEmpty(tag, "genetics:sample") || !checkEmpty(tag, "genetics:matrix") || !checkEmpty(tag, "genetics:crystal"))
+            tooltipComponents.add(Component.translatable("generic.content_saved").withStyle(ChatFormatting.GREEN));
     }
 
     @Override
     public boolean shouldCauseReequipAnimation(ItemStack oldStack, ItemStack newStack, boolean slotChanged) {
         return slotChanged || !ItemStack.isSameItem(oldStack, newStack);
+    }
+
+    private boolean checkEmpty(CompoundTag tag, String id) {
+        List<String> sampleKeys = tag.getAllKeys().stream()
+                .filter(key -> key.startsWith(id))
+                .sorted()
+                .toList();
+        return sampleKeys.isEmpty();
     }
 }

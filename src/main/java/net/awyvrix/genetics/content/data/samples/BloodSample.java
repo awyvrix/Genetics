@@ -4,23 +4,23 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.awyvrix.genetics.content.data.custom.*;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.network.RegistryFriendlyByteBuf;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public record BloodSample(List<GeneValue> genes, Health health) {
     public BloodSample() {
-        this(List.of(new GeneValue(GeneType.FILLED, 0, new AllelePair(
+        this(List.of(new GeneValue(GeneType.FILLED, 1, new AllelePair(
                 new Allele("a", false),
                 new Allele("a", false)
         ))), new Health(100, 0, -1));
     }
 
     public BloodSample(int freshness, int freezeTime, long tick) {
-        this(List.of(new GeneValue(GeneType.FILLED, 0, new AllelePair(
+        this(List.of(new GeneValue(GeneType.FILLED, 1, new AllelePair(
                 new Allele("a", false),
                 new Allele("a", false)
         ))), new Health(freshness, freezeTime, tick));

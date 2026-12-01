@@ -1,11 +1,8 @@
 package net.awyvrix.genetics.content.blocks.bloodHolder;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.math.Axis;
 import net.awyvrix.genetics.Genetics;
-import net.awyvrix.genetics.client.BlackOutline;
 import net.awyvrix.genetics.content.data.samples.BloodSample;
-import net.awyvrix.genetics.util.MathUtil;
 import net.awyvrix.immersive.BloodSampleStorage;
 import net.awyvrix.immersive.elements.SlotElement;
 import net.minecraft.client.Minecraft;
@@ -14,19 +11,12 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.resources.model.ModelResourceLocation;
-import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
-import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.neoforge.client.model.data.ModelData;
 import net.neoforged.neoforge.client.model.renderable.BakedModelRenderable;
 import net.neoforged.neoforge.client.model.renderable.ITextureRenderTypeLookup;
 
-import java.util.ArrayList;
-import java.util.List;
-
-import static net.awyvrix.genetics.util.MathUtil.rotateShape;
 import static net.awyvrix.genetics.util.MathUtil.voxelsToPos;
 
 public class BloodHolderRenderer implements BlockEntityRenderer<BloodHolderBE> {

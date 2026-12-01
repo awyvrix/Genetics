@@ -1,7 +1,7 @@
 package net.awyvrix.immersive.core;
 
 import net.awyvrix.immersive.elements.SlotElement;
-import net.awyvrix.immersive.storage.Data;
+import net.awyvrix.immersive.geometry.HitRegion;
 import net.awyvrix.immersive.storage.PersistentData;
 import net.awyvrix.immersive.storage.Storage;
 import net.awyvrix.immersive.storage.SyncableData;
@@ -10,6 +10,7 @@ import net.minecraft.resources.ResourceLocation;
 import java.util.*;
 
 public final class ImmersiveLayout {
+    public static final Set<HitRegion> hitRegions = new HashSet<>();
     private final Map<ResourceLocation, Element> elements;
     private final Map<ResourceLocation, PersistentData<?>> elementData;
     private final Map<ResourceLocation, SyncableData<?>> syncableData;

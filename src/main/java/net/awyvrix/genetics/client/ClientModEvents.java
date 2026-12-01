@@ -6,22 +6,26 @@ import net.awyvrix.genetics.Genetics;
 import net.awyvrix.genetics.client.particles.ChamberBubble;
 import net.awyvrix.genetics.client.particles.ModParticles;
 import net.awyvrix.genetics.content.blocks.bloodHolder.BloodHolderRenderer;
-import net.awyvrix.genetics.content.blocks.centrifuge.CentrifugeBlock;
 import net.awyvrix.genetics.content.blocks.centrifuge.CentrifugeRenderer;
 import net.awyvrix.genetics.content.blocks.cloner.ClonerRenderer;
 import net.awyvrix.genetics.content.blocks.incubator.IncubatorRenderer;
 import net.awyvrix.genetics.content.blocks.sequencer.SequencerRenderer;
+import net.awyvrix.genetics.content.data.ModDataComponents;
+import net.awyvrix.genetics.content.data.samples.BloodSample;
 import net.awyvrix.genetics.content.inits.ModBlockEntities;
+import net.awyvrix.genetics.content.inits.ModItems;
 import net.awyvrix.genetics.content.renderer.EarsModel;
 import net.awyvrix.genetics.content.renderer.PlayerLayer;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.LevelRenderer;
+import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.player.PlayerRenderer;
 import net.minecraft.client.resources.PlayerSkin;
 import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.FastColor;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
@@ -29,10 +33,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.EntityRenderersEvent;
-import net.neoforged.neoforge.client.event.ModelEvent;
-import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
-import net.neoforged.neoforge.client.event.RenderHighlightEvent;
+import net.neoforged.neoforge.client.event.*;
 
 import static net.awyvrix.genetics.Genetics.MOD_ID;
 
@@ -125,5 +126,33 @@ public class ClientModEvents {
                     .setColor(0.0F, 0.0F, 0.0F, 1.0F)
                     .setNormal(pose, dx, dy, dz);
         });
+    }
+
+    private static final int[] BLOOD_COLORS = {
+            0xFFD91414, 0xFFB81111, 0xFF990E0E, 0xFF7D0D0D, 0xFF630D0C,
+            0xFF4F0E0C, 0xFF3D0E0B, 0xFF2E0D0A, 0xFF1F0A08, 0xFF120605
+    };
+
+    @SubscribeEvent
+    public static void registerItemColors(RegisterColorHandlersEvent.Item event) {
+        event.register((stack, tintIndex) -> {
+            if (tintIndex == 1) {
+                float freshnessStage = getBloodStage(stack);
+                return FastColor.ARGB32.lerp(freshnessStage, 0xFFD91414, 0xFF120605);
+            }
+            return -1;
+        }, ModItems.SYRINGE.get());
+    }
+
+    private static float getBloodStage(ItemStack stack) {
+        BloodSample sample = stack.get(ModDataComponents.BLOOD_SAMPLE);
+        ClientLevel level = Minecraft.getInstance().level;
+
+        if (sample == null) return 0;
+        int fresh = (level != null)
+                ? sample.update(level.getGameTime()).freshness()
+                : sample.freshness();
+
+        return 1 - Math.clamp(fresh / 100.0f, 0.0f, 1.0f);
     }
 }

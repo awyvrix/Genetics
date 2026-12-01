@@ -1,6 +1,5 @@
 package net.awyvrix.genetics.content.blocks.cloner;
 
-import net.awyvrix.genetics.Genetics;
 import net.awyvrix.genetics.content.blocks.incubator.IncubatorBlock;
 import net.awyvrix.genetics.content.inits.ModBlockEntities;
 import net.awyvrix.genetics.content.inits.ModItems;
@@ -25,8 +24,6 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -92,7 +89,7 @@ public class ClonerBE extends BlockEntity implements ImmersiveLayoutProvider {
             VisualUtil.playSound(level, worldPosition, ModSounds.FAIL.get());
             return;
         }
-        sample.set(material.get());
+        material.set(sample.get());
         crystal.clear();
         update();
         VisualUtil.playSound(level, worldPosition, ModSounds.ENTER.get());
