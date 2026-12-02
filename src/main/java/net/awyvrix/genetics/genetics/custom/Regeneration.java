@@ -1,7 +1,7 @@
-package net.awyvrix.genetics.geneEffects;
+package net.awyvrix.genetics.genetics.custom;
 
 import net.awyvrix.genetics.data.custom.GeneValue;
-import net.awyvrix.genetics.geneEffects.interfaces.Gene;
+import net.awyvrix.genetics.genetics.Gene;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.effect.MobEffect;

@@ -6,7 +6,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "genetics:petri_dish"
+          "name": "genetics:sequencer"
         }
       ]
     }

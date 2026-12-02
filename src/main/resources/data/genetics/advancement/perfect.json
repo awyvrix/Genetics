@@ -1,0 +1,26 @@
+{
+  "parent": "genetics:modifiable",
+  "display": {
+    "icon": {
+      "id": "genetics:inject_syringe"
+    },
+    "title": {
+      "translate": "advancements.genetics.perfect.title"
+    },
+    "description": {
+      "translate": "advancements.genetics.perfect.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "did_custom_action": {
+      "trigger": "genetics:flag",
+      "conditions": {
+        "flag": "perfect"
+      }
+    }
+  }
+}

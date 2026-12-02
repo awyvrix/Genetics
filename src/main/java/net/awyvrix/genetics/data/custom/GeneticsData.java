@@ -3,13 +3,14 @@ package net.awyvrix.genetics.data.custom;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.awyvrix.genetics.data.samples.BloodSample;
+import net.awyvrix.genetics.data.samples.MatrixSample;
 
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public record GeneticsData(Map<GeneType, GeneState> dna) {
+public record GeneticsData(Map<GeneType, GeneEntry> dna) {
     public GeneticsData {
         dna = new HashMap<>(dna);
     }
@@ -30,16 +31,37 @@ public record GeneticsData(Map<GeneType, GeneState> dna) {
     public BloodSample convertToBlood(int freshness, int freezeTime, long tick) {
         List<GeneValue> genes = new ArrayList<>();
 
-        for (GeneState state : dna.values()) {
+        for (GeneEntry state : dna.values()) {
             genes.add(state.gene());
         }
         return new BloodSample(genes, new Health(freshness, freezeTime, tick));
     }
 
+    public GeneticsData injectMatrix(MatrixSample sample) {
+        Map<GeneType, GeneEntry> dna = new HashMap<>(dna());
+
+        for (GeneValue gene : sample.genes()) {
+            GeneType type = gene.type();
+            if (gene.purity() < 0) {
+                if (!dna.containsKey(type)) continue;
+                dna.put(type, new GeneEntry(gene, GeneState.REMOVING));
+            }
+            else dna.put(type, new GeneEntry(gene, GeneState.PENDING));
+        }
+        return new GeneticsData(dna);
+    }
+
+    public GeneticsData removeGene(GeneType type) {
+        if (!dna.containsKey(type)) return this;
+        Map<GeneType, GeneEntry> dna = new HashMap<>(this.dna);
+        dna.put(type, new GeneEntry(dna.get(type).gene(), GeneState.REMOVING));
+        return new GeneticsData(dna);
+    }
+
     public static final Codec<GeneticsData> CODEC =
             RecordCodecBuilder.create(instance ->
                     instance.group(
-                            Codec.unboundedMap(GeneType.CODEC, GeneState.CODEC).fieldOf("dna").forGetter(GeneticsData::dna)
+                            Codec.unboundedMap(GeneType.CODEC, GeneEntry.CODEC).fieldOf("dna").forGetter(GeneticsData::dna)
                     ).apply(instance, GeneticsData::new)
             );
 }

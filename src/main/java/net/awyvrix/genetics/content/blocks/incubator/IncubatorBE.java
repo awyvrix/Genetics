@@ -14,7 +14,7 @@ import net.awyvrix.genetics.content.sounds.ModSounds;
 import net.awyvrix.genetics.data.ModDataComponents;
 import net.awyvrix.genetics.data.custom.GeneValue;
 import net.awyvrix.genetics.data.samples.MatrixSample;
-import net.awyvrix.genetics.geneEffects.interfaces.Gene;
+import net.awyvrix.genetics.genetics.Gene;
 import net.awyvrix.genetics.util.MathUtil;
 import net.awyvrix.genetics.util.TickableBE;
 import net.awyvrix.genetics.util.VisualUtil;

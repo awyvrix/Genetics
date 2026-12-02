@@ -2,7 +2,7 @@ package net.awyvrix.genetics.registry;
 
 import net.awyvrix.genetics.content.processing.incubation.IncubationConditions;
 import net.awyvrix.genetics.data.custom.GeneType;
-import net.awyvrix.genetics.geneEffects.interfaces.Gene;
+import net.awyvrix.genetics.genetics.Gene;
 import net.neoforged.bus.api.Event;
 
 import java.util.*;

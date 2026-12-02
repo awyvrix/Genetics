@@ -1,0 +1,26 @@
+{
+  "parent": "genetics:get_gene",
+  "display": {
+    "icon": {
+      "id": "genetics:inject_syringe"
+    },
+    "title": {
+      "translate": "advancements.genetics.modifiable.title"
+    },
+    "description": {
+      "translate": "advancements.genetics.modifiable.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "did_custom_action": {
+      "trigger": "genetics:flag",
+      "conditions": {
+        "flag": "inject"
+      }
+    }
+  }
+}

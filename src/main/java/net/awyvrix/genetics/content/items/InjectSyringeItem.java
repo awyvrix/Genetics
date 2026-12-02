@@ -1,9 +1,10 @@
 package net.awyvrix.genetics.content.items;
 
 import net.awyvrix.genetics.content.inits.ModItems;
+import net.awyvrix.genetics.content.inits.ModTriggers;
 import net.awyvrix.genetics.data.ModDataAttachments;
 import net.awyvrix.genetics.data.ModDataComponents;
-import net.awyvrix.genetics.data.custom.GeneState;
+import net.awyvrix.genetics.data.custom.GeneEntry;
 import net.awyvrix.genetics.data.custom.GeneType;
 import net.awyvrix.genetics.data.custom.GeneValue;
 import net.awyvrix.genetics.data.custom.GeneticsData;
@@ -19,7 +20,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.context.UseOnContext;
 
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -43,15 +43,16 @@ public class InjectSyringeItem extends Item {
         player.getCooldowns().addCooldown(ModItems.INJECT_SYRINGE.get(), 120);
 
         if (sample == null) return InteractionResult.SUCCESS;
-        GeneticsData data = player.getData(ModDataAttachments.GENETICS_DATA);
-        Map<GeneType, GeneState> dna = new HashMap<>(data.dna());
+        Map<GeneType, GeneEntry> dna = player.getData(ModDataAttachments.GENETICS_DATA).dna();
+        GeneticsData data = player.getData(ModDataAttachments.GENETICS_DATA).injectMatrix(sample);
 
         for (GeneValue gene : sample.genes()) {
-            if (gene.purity() < 0) dna.remove(gene.type());
-            else dna.put(gene.type(), new GeneState(gene, false));
+            if (gene.purity() < 0 && dna.containsKey(gene.type())) ModTriggers.FLAG.get().trigger(serverPlayer, "reverse");
+            if (gene.purity() >= 100) ModTriggers.FLAG.get().trigger(serverPlayer, "perfect");
         }
 
-        player.setData(ModDataAttachments.GENETICS_DATA, new GeneticsData(dna));
+        ModTriggers.FLAG.get().trigger(serverPlayer, "inject");
+        player.setData(ModDataAttachments.GENETICS_DATA, data);
         return InteractionResult.SUCCESS;
     }
 

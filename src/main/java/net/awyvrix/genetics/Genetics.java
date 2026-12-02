@@ -10,7 +10,7 @@ import net.awyvrix.genetics.content.inits.*;
 import net.awyvrix.genetics.content.sounds.ModSounds;
 import net.awyvrix.genetics.data.ModDataAttachments;
 import net.awyvrix.genetics.data.ModDataComponents;
-import net.awyvrix.genetics.registry.GenesManager;
+import net.awyvrix.genetics.genetics.GenesManager;
 import net.awyvrix.genetics.registry.GenesRegistry;
 import net.awyvrix.genetics.registry.MergeRegistry;
 import net.awyvrix.immersive.management.SyncManager;
@@ -18,6 +18,7 @@ import net.awyvrix.immersive.networking.NetworkHandler;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import org.slf4j.Logger;
@@ -52,6 +53,7 @@ public class Genetics {
 
         modEventBus.addListener(this::onCommonSetup);
         modEventBus.addListener(this::modifyModGenes);
+        modContainer.registerConfig(ModConfig.Type.COMMON, GeneticsConfig.SPEC);
     }
 
     private void onCommonSetup(FMLCommonSetupEvent event) {

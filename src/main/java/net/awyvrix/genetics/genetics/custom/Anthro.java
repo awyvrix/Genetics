@@ -1,11 +1,12 @@
-package net.awyvrix.genetics.geneEffects;
+package net.awyvrix.genetics.genetics.custom;
 
 import net.awyvrix.genetics.Genetics;
 import net.awyvrix.genetics.data.ModDataAttachments;
 import net.awyvrix.genetics.data.custom.GeneType;
 import net.awyvrix.genetics.data.custom.GeneValue;
 import net.awyvrix.genetics.data.custom.GeneticsData;
-import net.awyvrix.genetics.geneEffects.interfaces.Gene;
+import net.awyvrix.genetics.genetics.Gene;
+import net.awyvrix.genetics.genetics.GeneticsContext;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -30,8 +31,9 @@ public class Anthro implements Gene {
     private static final ResourceLocation SNEAKING_SPEED = ResourceLocation.fromNamespaceAndPath(Genetics.MOD_ID, "sneaking_speed");
 
     @Override
-    public void apply(LivingEntity entity, GeneValue gene) {
-        if (gene.purity() >= 100) {
+    public void apply(GeneticsContext ctx) {
+        LivingEntity entity = ctx.entity();
+        if (ctx.purity() >= 100) {
             setModifier(entity, Attributes.MAX_HEALTH, MAX_HP, 20);
             setModifier(entity, Attributes.ATTACK_DAMAGE, ATTACK_DAMAGE, 3);
             setModifier(entity, Attributes.MOVEMENT_SPEED, MOVEMENT_SPEED, 0.08);
@@ -40,14 +42,16 @@ public class Anthro implements Gene {
     }
 
     @Override
-    public void tick(Level level, LivingEntity entity, GeneValue gene) {
-        Holder<MobEffect> defaultEffect = gene.purity() == 100 ? MobEffects.REGENERATION : MobEffects.POISON;
+    public void tick(GeneticsContext ctx) {
+        LivingEntity entity = ctx.entity();
+        Holder<MobEffect> defaultEffect = ctx.purity() == 100 ? MobEffects.REGENERATION : MobEffects.POISON;
         applyEffect(entity, defaultEffect, 0);
     }
 
     @Override
-    public void remove(LivingEntity entity, GeneValue gene) {
-        if (gene.purity() >= 100) {
+    public void remove(GeneticsContext ctx) {
+        LivingEntity entity = ctx.entity();
+        if (ctx.purity() >= 100) {
             setModifier(entity, Attributes.MAX_HEALTH, MAX_HP, false);
             setModifier(entity, Attributes.ATTACK_DAMAGE, ATTACK_DAMAGE, false);
             setModifier(entity, Attributes.MOVEMENT_SPEED, MOVEMENT_SPEED, false);

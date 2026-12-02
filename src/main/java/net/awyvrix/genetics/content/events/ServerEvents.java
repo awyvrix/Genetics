@@ -1,6 +1,5 @@
 package net.awyvrix.genetics.content.events;
 
-import net.awyvrix.genetics.geneEffects.interfaces.Gene;
 import net.minecraft.server.level.ServerLevel;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -20,11 +19,6 @@ public final class ServerEvents {
             for (ServerLevel level : event.getServer().getAllLevels()) {
                 genesManager.tick(level);
                 tick = 0;
-            }
-        }
-        for (ServerLevel level : event.getServer().getAllLevels()) {
-            for (Gene gene : genesRegistry.keySet()) {
-                gene.minecraftTick(level);
             }
         }
     }

@@ -91,6 +91,17 @@
   "advancements.genetics.trash_vs_garbage.title": "Trash Vs Garbage",
   "advancements.genetics.trash_vs_garbage.description": "Breed to DNA-Matrix with 0% purity each",
 
+  "advancements.genetics.modifiable.title": "Modifiable",
+  "advancements.genetics.modifiable.description": "Inject a Gene",
+
+  "advancements.genetics.biologically_perfict.title": "Biologically Perfect",
+  "advancements.genetics.biologically_perfict.description": "Inject a Gene with 100% purity",
+
+  "advancements.genetics.reverser.title": "Reverser",
+  "advancements.genetics.reverser.description": "Remove a Gene from your organism by injecting same Gene with negative purity",
+
+  "advancements.genetics.lab_rat.title": "Lab Rat",
+  "advancements.genetics.lab_rat.description": "Inject a Gene into a silverfish",
 
 "gene.genetics.speed.description": "Default effects:\n  {100} - Movement Speed II;\\n\\\n(65 - 100) - Movement Speed I;\\n\\\n(0 - 35) - Movement Slowdown I;\\n\\\n\\n\\\nModifiers:\\n\\\nAllele:\\n\\\nA - Decreases effect level by 1;\\n\\\nB - Applies Hunger;\\n\\\nC - Increases effect level by 1 + applies Hunger;\\n\\\nD - Increases effect level by 1;",
   "gene.genetics.astrachid.description": "Effects:\\n\\\n{x-y} - UNKNOWN;\\n\\\nWARNING:\\n\\\nCauses lethal rejection"

@@ -1,12 +1,12 @@
-package net.awyvrix.genetics.geneEffects;
+package net.awyvrix.genetics.genetics.custom;
 
 import net.awyvrix.genetics.content.sounds.ModSounds;
 import net.awyvrix.genetics.data.ModDataAttachments;
-import net.awyvrix.genetics.data.custom.GeneState;
+import net.awyvrix.genetics.data.custom.GeneEntry;
 import net.awyvrix.genetics.data.custom.GeneType;
 import net.awyvrix.genetics.data.custom.GeneValue;
 import net.awyvrix.genetics.data.custom.GeneticsData;
-import net.awyvrix.genetics.geneEffects.interfaces.Gene;
+import net.awyvrix.genetics.genetics.Gene;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
@@ -30,7 +30,7 @@ public class Fox implements Gene {
     @Override
     public void tick(Level level, LivingEntity entity, GeneValue gene) {
         GeneticsData data = entity.getData(ModDataAttachments.GENETICS_DATA);
-        Map<GeneType, GeneState> dna = new HashMap<>(data.dna());
+        Map<GeneType, GeneEntry> dna = new HashMap<>(data.dna());
         dna.remove(GeneType.FOX);
         remove(entity, gene);
 

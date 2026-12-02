@@ -6,7 +6,7 @@ import net.awyvrix.genetics.data.custom.AllelePair;
 import net.awyvrix.genetics.data.custom.GeneType;
 import net.awyvrix.genetics.data.custom.GeneValue;
 import net.awyvrix.genetics.data.samples.MatrixSample;
-import net.awyvrix.genetics.geneEffects.interfaces.Gene;
+import net.awyvrix.genetics.genetics.Gene;
 import net.minecraft.util.RandomSource;
 
 import javax.annotation.Nullable;

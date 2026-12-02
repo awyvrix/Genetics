@@ -1,12 +1,13 @@
-package net.awyvrix.genetics.geneEffects;
+package net.awyvrix.genetics.genetics.custom;
 
 import net.awyvrix.genetics.content.sounds.ModSounds;
 import net.awyvrix.genetics.data.ModDataAttachments;
-import net.awyvrix.genetics.data.custom.GeneState;
+import net.awyvrix.genetics.data.custom.GeneEntry;
 import net.awyvrix.genetics.data.custom.GeneType;
 import net.awyvrix.genetics.data.custom.GeneValue;
 import net.awyvrix.genetics.data.custom.GeneticsData;
-import net.awyvrix.genetics.geneEffects.interfaces.Gene;
+import net.awyvrix.genetics.genetics.Gene;
+import net.awyvrix.genetics.genetics.GeneticsContext;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
@@ -25,16 +26,13 @@ import java.util.Map;
 public class Cat implements Gene {
 
     @Override
-    public void apply(LivingEntity entity, GeneValue gene) {}
+    public void apply(GeneticsContext ctx) {}
 
     @Override
-    public void tick(Level level, LivingEntity entity, GeneValue gene) {
-        GeneticsData data = entity.getData(ModDataAttachments.GENETICS_DATA);
-        Map<GeneType, GeneState> dna = new HashMap<>(data.dna());
-        dna.remove(GeneType.CAT);
-        remove(entity, gene);
-
-        entity.setData(ModDataAttachments.GENETICS_DATA, new GeneticsData(dna));
+    public void tick(GeneticsContext ctx) {
+        LivingEntity entity = ctx.entity();
+        GeneticsData data = entity.getData(ModDataAttachments.GENETICS_DATA).removeGene(GeneType.CAT);
+        entity.setData(ModDataAttachments.GENETICS_DATA, data);
         entity.addEffect(new MobEffectInstance(MobEffects.HARM, 1, 0, true, false, false));
 
         if (entity instanceof ServerPlayer player) {
@@ -47,7 +45,8 @@ public class Cat implements Gene {
     }
 
     @Override
-    public void remove(LivingEntity player, GeneValue gene) {
+    public void remove(GeneticsContext ctx) {
+        if (!(ctx.entity() instanceof ServerPlayer player)) return;
         player.playSound(ModSounds.REJECT.get());
     }
 

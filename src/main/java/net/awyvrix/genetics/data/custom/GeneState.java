@@ -1,13 +1,19 @@
 package net.awyvrix.genetics.data.custom;
 
 import com.mojang.serialization.Codec;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.minecraft.util.StringRepresentable;
 
-public record GeneState(GeneValue gene, Boolean applied) {
-    public static final Codec<GeneState> CODEC = RecordCodecBuilder.create(instance ->
-            instance.group(
-                    GeneValue.CODEC.fieldOf("gene").forGetter(GeneState::gene),
-                    Codec.BOOL.fieldOf("applied").forGetter(GeneState::applied)
-            ).apply(instance, GeneState::new)
-    );
+import java.util.Locale;
+
+public enum GeneState implements StringRepresentable {
+    PENDING(),
+    ACTIVE(),
+    REMOVING();
+
+    public static final Codec<GeneState> CODEC = StringRepresentable.fromEnum(GeneState::values);
+
+    @Override
+    public String getSerializedName() {
+        return this.name().toLowerCase(Locale.ROOT);
+    }
 }

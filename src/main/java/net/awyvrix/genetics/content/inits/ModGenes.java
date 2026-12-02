@@ -2,7 +2,7 @@ package net.awyvrix.genetics.content.inits;
 
 import net.awyvrix.genetics.Genetics;
 import net.awyvrix.genetics.data.custom.GeneType;
-import net.awyvrix.genetics.geneEffects.*;
+import net.awyvrix.genetics.genetics.custom.*;
 import net.awyvrix.genetics.registry.GenesRegistry;
 import net.awyvrix.genetics.registry.MergeRegistry;
 import net.neoforged.neoforge.client.event.RenderGuiLayerEvent;

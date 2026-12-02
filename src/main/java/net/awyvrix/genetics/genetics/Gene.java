@@ -1,4 +1,4 @@
-package net.awyvrix.genetics.geneEffects.interfaces;
+package net.awyvrix.genetics.genetics;
 
 import net.awyvrix.genetics.Genetics;
 import net.awyvrix.genetics.content.processing.incubation.*;
@@ -17,23 +17,18 @@ public interface Gene {
     /**
      * Called once when gene injected
      */
-    void apply(LivingEntity entity, GeneValue gene);
+    void apply(GeneticsContext ctx);
 
     /**
      * What will happen every gene tick
      * @ (gene tick = 20 minecraft ticks = 1 second)
      */
-    void tick(Level level, LivingEntity entity, GeneValue gene);
-
-    /**
-     * What will happen every Minecraft tick
-     */
-    default void minecraftTick(Level level) {}
+    void tick(GeneticsContext ctx);
 
     /**
      * What will happen when gene removed
      */
-    void remove(LivingEntity entity, GeneValue gene);
+    void remove(GeneticsContext ctx);
 
     /**
      * When gene should call tick method

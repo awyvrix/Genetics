@@ -83,7 +83,7 @@ public class ClonerBE extends BlockEntity implements ImmersiveLayoutProvider {
     private void process(InteractionContext ctx) {
         if (getLevel() == null || getLevel().isClientSide()) return;
         SingleItemStorage crystal = layout.getStorage(getId("crystal"), SingleItemStorage.class);
-        SingleItemStorage sample = layout.getStorage(getId("sample"), SingleItemStorage.class);
+        SingleItemStorage sample = layout.getStorage(getId("matrix_sample"), SingleItemStorage.class);
         SingleItemStorage material = layout.getStorage(getId("material"), SingleItemStorage.class);
 
         if (crystal == null || sample == null || material == null) return;

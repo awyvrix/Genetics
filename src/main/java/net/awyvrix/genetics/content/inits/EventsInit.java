@@ -1,7 +1,7 @@
 package net.awyvrix.genetics.content.inits;
 
 import net.awyvrix.genetics.Genetics;
-import net.awyvrix.genetics.geneEffects.interfaces.Gene;
+import net.awyvrix.genetics.genetics.Gene;
 import net.awyvrix.genetics.registry.GenesRegistry;
 import net.neoforged.bus.api.Event;
 import net.neoforged.bus.api.IEventBus;
