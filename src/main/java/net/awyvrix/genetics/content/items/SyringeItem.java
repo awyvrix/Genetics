@@ -1,9 +1,11 @@
 package net.awyvrix.genetics.content.items;
 
-import net.awyvrix.genetics.content.data.ModDataComponents;
-import net.awyvrix.genetics.content.data.samples.BloodSample;
+import net.awyvrix.genetics.content.inits.ModTriggers;
+import net.awyvrix.genetics.data.ModDataComponents;
+import net.awyvrix.genetics.data.samples.BloodSample;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -70,8 +72,18 @@ public class SyringeItem extends Item {
         if (level.getGameTime() % 100 != 0) return;
         if (!stack.has(ModDataComponents.BLOOD_SAMPLE)) return;
         BloodSample sample = stack.get(ModDataComponents.BLOOD_SAMPLE);
-
         stack.set(ModDataComponents.BLOOD_SAMPLE, sample.update(level.getGameTime()));
+
+        if (sample.freshness() <= 0 && entity instanceof ServerPlayer player) {
+            ModTriggers.FLAG.get().trigger(player, "bio_waste");
+        }
+        if (sample.freezeTime() >= 98 && entity instanceof ServerPlayer player) {
+            System.out.println("fcr");
+            ModTriggers.FLAG.get().trigger(player, "cryonic");
+        }
+        if (sample.freezeTime() >= 98 && sample.freshness() <= 0 && entity instanceof ServerPlayer player) {
+            ModTriggers.FLAG.get().trigger(player, "temperature_damp");
+        }
         super.inventoryTick(stack, level, entity, slotId, isSelected);
     }
 

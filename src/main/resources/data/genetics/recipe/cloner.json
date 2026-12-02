@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "pattern": [
     ". .",
-    "###",
+    "#N#",
     "IAI"
   ],
   "key": {
@@ -11,6 +11,9 @@
     },
     "#": {
       "item": "minecraft:diamond"
+    },
+    "N": {
+      "item": "minecraft:netherite_scrap"
     },
     "I": {
       "item": "minecraft:comparator"

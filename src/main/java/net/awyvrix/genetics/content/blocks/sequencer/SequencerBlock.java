@@ -1,6 +1,7 @@
 package net.awyvrix.genetics.content.blocks.sequencer;
 
 import net.awyvrix.genetics.client.BlackOutline;
+import net.awyvrix.genetics.util.MathUtil;
 import net.awyvrix.immersive.core.InteractionContext;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -35,7 +36,7 @@ import static net.awyvrix.genetics.util.MathUtil.rotateShape;
 
 public class SequencerBlock extends Block implements EntityBlock, BlackOutline {
     public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
-    public static final VoxelShape NORTH = Stream.of(
+    public static final VoxelShape SHAPE = Stream.of(
             Block.box(5, 0, 5, 11, 2, 11),
             Block.box(5, 4, 5, 11, 6, 11),
             Block.box(5, 6, 7, 11, 8, 9),
@@ -46,19 +47,6 @@ public class SequencerBlock extends Block implements EntityBlock, BlackOutline {
             Block.box(3.5, 1.5, 7.25, 5, 4.5, 8.75),
             Block.box(3.5, 1.5, 5, 5, 4.5, 6.5),
             Block.box(3.5, 1.5, 9.5, 5, 4.5, 11)
-    ).reduce((v1, v2) -> Shapes.join(v1, v2, BooleanOp.OR)).get();
-
-    public static final VoxelShape EAST = Stream.of(
-            Block.box(5, 0, 5, 11, 2, 11),
-            Block.box(5, 4, 5, 11, 6, 11),
-            Block.box(7, 6, 5, 9, 8, 11),
-            Block.box(6, 2, 6, 10, 4, 10),
-            Block.box(9.5, 1.5, 11, 11, 4.5, 12.5),
-            Block.box(7.25, 1.5, 11, 8.75, 4.5, 12.5),
-            Block.box(5, 1.5, 11, 6.5, 4.5, 12.5),
-            Block.box(7.25, 1.5, 3.5, 8.75, 4.5, 5),
-            Block.box(9.5, 1.5, 3.5, 11, 4.5, 5),
-            Block.box(5, 1.5, 3.5, 6.5, 4.5, 5)
     ).reduce((v1, v2) -> Shapes.join(v1, v2, BooleanOp.OR)).get();
 
     public SequencerBlock(Properties props) {
@@ -102,10 +90,7 @@ public class SequencerBlock extends Block implements EntityBlock, BlackOutline {
 
     @Override
     public VoxelShape getShape(BlockState state, BlockGetter getter, BlockPos pos, CollisionContext context) {
-        switch (state.getValue(SequencerBlock.FACING)) {
-            case EAST, WEST -> {return EAST;}
-            default -> {return NORTH;}
-        }
+        return MathUtil.rotateShape(state.getValue(SequencerBlock.FACING), SHAPE);
     }
 
     @Override
@@ -157,6 +142,6 @@ public class SequencerBlock extends Block implements EntityBlock, BlackOutline {
 
     @Override
     public VoxelShape getMainOutlineShape(BlockState state) {
-        return rotateShape(state.getValue(FACING), NORTH).optimize();
+        return rotateShape(state.getValue(FACING), SHAPE).optimize();
     }
 }

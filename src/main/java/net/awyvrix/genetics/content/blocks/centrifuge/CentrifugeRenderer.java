@@ -1,60 +1,39 @@
 package net.awyvrix.genetics.content.blocks.centrifuge;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.math.Axis;
-import net.awyvrix.genetics.Genetics;
-import net.awyvrix.genetics.content.blocks.cloner.ClonerBlock;
-import net.awyvrix.genetics.content.data.samples.BloodSample;
 import net.awyvrix.genetics.content.inits.ModBlocks;
-import net.awyvrix.genetics.util.MathUtil;
+import net.awyvrix.genetics.data.samples.BloodSample;
 import net.awyvrix.immersive.BloodSampleStorage;
-import net.awyvrix.immersive.elements.SlotElement;
-import net.minecraft.client.Minecraft;
+import net.awyvrix.immersive.core.ImmersiveLayout;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
-import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.core.Direction;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.client.model.data.ModelData;
-import net.neoforged.neoforge.client.model.renderable.BakedModelRenderable;
-import net.neoforged.neoforge.client.model.renderable.ITextureRenderTypeLookup;
+import net.minecraft.world.level.block.state.BlockState;
 
-import static net.awyvrix.genetics.util.MathUtil.voxelsToPos;
+import java.util.HashMap;
+import java.util.Map;
+
+import static net.awyvrix.genetics.util.ModelRenderUtil.renderBlood;
 
 public class CentrifugeRenderer implements BlockEntityRenderer<CentrifugeBE> {
-    private final BakedModelRenderable model = BakedModelRenderable.of(Minecraft.getInstance().getModelManager().getModel(ModelResourceLocation.standalone(
-            ResourceLocation.fromNamespaceAndPath(Genetics.MOD_ID, "misc/blood"))));
-
-    private static final ITextureRenderTypeLookup TEXTURE_RENDER_TYPE_LOOKUP = texture -> RenderType.translucent();
-
     public CentrifugeRenderer(BlockEntityRendererProvider.Context context) {}
 
     @Override
     public void render(CentrifugeBE blockEntity, float partialTick, PoseStack poseStack, MultiBufferSource bufferSource, int packedLight, int packedOverlay) {
-        if (blockEntity.getLevel().getBlockState(blockEntity.getBlockPos()).getBlock() != ModBlocks.CENTRIFUGE.get()) return;
-        Direction direction = blockEntity.getLevel().getBlockState(blockEntity.getBlockPos()).getValue(ClonerBlock.FACING);
+        BlockState state = blockEntity.getBlockState();
 
-        for (BloodSampleStorage storage : blockEntity.layout().getStorages(BloodSampleStorage.class)) {
-            if (storage.isEmpty()) continue;
-            SlotElement<BloodSample> slot = blockEntity.layout().getSlot(storage.id());
+        if (state.getBlock() != ModBlocks.CENTRIFUGE.get()) return;
+        Direction direction = state.getValue(CentrifugeBlock.FACING);
+        ImmersiveLayout layout = blockEntity.layout();
+        Map<String, BloodSample> samples = new HashMap<>();
 
-            if (slot == null) continue;
-            Vec3 c = slot.region().center();
-            Vec3 pos = voxelsToPos(MathUtil.rotateVec3(c, direction));
-            renderModel(pos, direction, poseStack, bufferSource, packedLight, packedOverlay, partialTick);
+        for (BloodSampleStorage storage : layout.getStorages(BloodSampleStorage.class)) {
+            if (!storage.isEmpty()) {
+                samples.put(storage.id().toString(), storage.get());
+            }
         }
-    }
 
-    private void renderModel(Vec3 position, Direction direction, PoseStack poseStack, MultiBufferSource bufferSource, int packedLight, int packedOverlay, float partialTick) {
-        poseStack.pushPose();
-        poseStack.translate(position.x, position.y, position.z);
-        poseStack.mulPose(Axis.YP.rotationDegrees(-direction.toYRot()));
-        poseStack.scale(1.2f, 1.2f, 1.2f);
-        poseStack.translate(-0.5, -0.065, -0.5);
-        model.render(poseStack, bufferSource, TEXTURE_RENDER_TYPE_LOOKUP, packedLight, packedOverlay, partialTick, new BakedModelRenderable.Context(ModelData.EMPTY));
-        poseStack.popPose();
+        renderBlood(layout, direction, samples, poseStack, bufferSource, packedLight, packedOverlay, partialTick);
     }
 }

@@ -1,7 +1,7 @@
 package net.awyvrix.immersive;
 
 import com.mojang.serialization.Codec;
-import net.awyvrix.genetics.content.data.samples.BloodSample;
+import net.awyvrix.genetics.data.samples.BloodSample;
 import net.awyvrix.immersive.storage.PersistentData;
 import net.awyvrix.immersive.storage.Storage;
 import net.awyvrix.immersive.storage.SyncableData;

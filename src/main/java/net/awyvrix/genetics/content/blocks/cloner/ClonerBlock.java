@@ -1,6 +1,8 @@
 package net.awyvrix.genetics.content.blocks.cloner;
 
 import net.awyvrix.genetics.client.BlackOutline;
+import net.awyvrix.genetics.content.blocks.sequencer.SequencerBlock;
+import net.awyvrix.genetics.util.MathUtil;
 import net.awyvrix.immersive.core.InteractionContext;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -35,18 +37,11 @@ import static net.awyvrix.genetics.util.MathUtil.rotateShape;
 
 public class ClonerBlock extends Block implements EntityBlock, BlackOutline {
     public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
-    public static final VoxelShape NORTH = Stream.of(
+    public static final VoxelShape SHAPE = Stream.of(
             Block.box(4, 5, 4, 12, 7, 12),
             Block.box(4, 0, 4, 12, 2, 12),
             Block.box(5, 2, 5, 11, 5, 11),
             Block.box(5, 7, 7, 11, 9, 9)
-    ).reduce((v1, v2) -> Shapes.join(v1, v2, BooleanOp.OR)).get();
-
-    public static final VoxelShape EAST = Stream.of(
-            Block.box(4, 5, 4, 12, 7, 12),
-            Block.box(4, 0, 4, 12, 2, 12),
-            Block.box(5, 2, 5, 11, 5, 11),
-            Block.box(7, 7, 5, 9, 9, 11)
     ).reduce((v1, v2) -> Shapes.join(v1, v2, BooleanOp.OR)).get();
 
     public ClonerBlock(Properties props) {
@@ -90,10 +85,7 @@ public class ClonerBlock extends Block implements EntityBlock, BlackOutline {
 
     @Override
     public VoxelShape getShape(BlockState state, BlockGetter getter, BlockPos pos, CollisionContext context) {
-        switch (state.getValue(ClonerBlock.FACING)) {
-            case EAST, WEST -> {return EAST;}
-            default -> {return NORTH;}
-        }
+        return MathUtil.rotateShape(state.getValue(SequencerBlock.FACING), SHAPE);
     }
 
     @Override
@@ -145,6 +137,6 @@ public class ClonerBlock extends Block implements EntityBlock, BlackOutline {
 
     @Override
     public VoxelShape getMainOutlineShape(BlockState state) {
-        return rotateShape(state.getValue(FACING), NORTH).optimize();
+        return rotateShape(state.getValue(FACING), SHAPE).optimize();
     }
 }

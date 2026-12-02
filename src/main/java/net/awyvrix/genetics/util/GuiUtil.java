@@ -1,7 +1,7 @@
 package net.awyvrix.genetics.util;
 
-import net.awyvrix.genetics.content.data.custom.Allele;
-import net.awyvrix.genetics.content.data.custom.GeneValue;
+import net.awyvrix.genetics.data.custom.Allele;
+import net.awyvrix.genetics.data.custom.GeneValue;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 

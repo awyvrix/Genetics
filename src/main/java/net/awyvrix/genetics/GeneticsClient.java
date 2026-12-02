@@ -1,6 +1,6 @@
 package net.awyvrix.genetics;
 
-import net.awyvrix.genetics.content.data.GeneticsItemProperties;
+import net.awyvrix.genetics.data.GeneticsItemProperties;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModContainer;

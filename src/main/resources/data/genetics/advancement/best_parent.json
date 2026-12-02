@@ -1,0 +1,29 @@
+{
+  "parent": "genetics:newlife",
+  "display": {
+    "icon": {
+      "id": "genetics:incubator"
+    },
+    "title": {
+      "translate": "advancements.genetics.best_parent.title"
+    },
+    "description": {
+      "translate": "advancements.genetics.best_parent.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "did_custom_action": {
+      "trigger": "genetics:flag",
+      "conditions": {
+        "flag": "best_parent"
+      }
+    }
+  },
+  "rewards": {
+    "experience": 250
+  }
+}

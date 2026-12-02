@@ -1,16 +1,18 @@
 package net.awyvrix.genetics.content.events;
 
 import net.awyvrix.genetics.Genetics;
-import net.awyvrix.genetics.content.data.ModDataAttachments;
-import net.awyvrix.genetics.content.data.ModDataComponents;
-import net.awyvrix.genetics.content.data.custom.*;
-import net.awyvrix.genetics.content.data.samples.BloodSample;
 import net.awyvrix.genetics.content.inits.ModItems;
+import net.awyvrix.genetics.content.inits.ModTriggers;
 import net.awyvrix.genetics.content.processing.GeneBreeding;
+import net.awyvrix.genetics.data.ModDataAttachments;
+import net.awyvrix.genetics.data.ModDataComponents;
+import net.awyvrix.genetics.data.custom.*;
+import net.awyvrix.genetics.data.samples.BloodSample;
 import net.awyvrix.genetics.geneEffects.interfaces.Gene;
 import net.awyvrix.genetics.registry.DropRegistry;
 import net.awyvrix.genetics.util.MathUtil;
 import net.minecraft.Util;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -145,18 +147,9 @@ public final class ModEvents {
                 } else if (sample != null) syringe.set(ModDataComponents.BLOOD_SAMPLE, new BloodSample(100, Math.max(20, sample.freezeTime()), gameTime));
                 else syringe.set(ModDataComponents.BLOOD_SAMPLE, new BloodSample(100, 20, gameTime));
 
+                ModTriggers.FLAG.get().trigger((ServerPlayer) player, "blood_take");
                 player.setItemInHand(InteractionHand.MAIN_HAND, syringe);
                 player.getCooldowns().addCooldown(ModItems.SYRINGE.get(), 20);
-
-            /*
-            if (entity instanceof ServerPlayer targetPlayer) {
-                if (Math.random() <= 0.03) {
-                    ItemStack cellStack = new ItemStack(ModItems.CELL.get());
-                    cellStack.set(ModDataComponents.CELL_SAMPLE, new CellSample(targetPlayer.getStringUUID(), targetPlayer.getName().getString()));
-                    player.addItem(cellStack);
-                }
-            }
-             */
             }
             event.setCanceled(true);
             event.setCancellationResult(InteractionResult.SUCCESS);

@@ -8,13 +8,11 @@ import net.awyvrix.genetics.content.inits.ModBlocks;
 import net.awyvrix.genetics.content.processing.incubation.IncubationConditions;
 import net.awyvrix.genetics.util.MathUtil;
 import net.awyvrix.immersive.basic.SingleItemStorage;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.entity.ItemRenderer;
-import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
@@ -29,10 +27,10 @@ import net.neoforged.neoforge.client.model.renderable.ITextureRenderTypeLookup;
 import java.util.ArrayList;
 import java.util.List;
 
+import static net.awyvrix.genetics.content.inits.ModelsInit.CONNECTOR_MODEL;
 import static net.awyvrix.genetics.util.MathUtil.convertPos;
 
 public class IncubatorRenderer implements BlockEntityRenderer<IncubatorBE> {
-    private final BakedModelRenderable model;
     private final ItemRenderer itemRenderer;
 
     private final List<Vec3> items = new ArrayList<>();
@@ -41,9 +39,6 @@ public class IncubatorRenderer implements BlockEntityRenderer<IncubatorBE> {
 
     public IncubatorRenderer(BlockEntityRendererProvider.Context context) {
         this.itemRenderer = context.getItemRenderer();
-
-        model = BakedModelRenderable.of(Minecraft.getInstance().getModelManager().getModel(ModelResourceLocation.standalone(
-                ResourceLocation.fromNamespaceAndPath(Genetics.MOD_ID, "block/tech/incubator_connection"))));
 
         items.add(new Vec3(0.1, -0.1, 0.1));
         items.add(new Vec3(0.2, 0, 0.05));
@@ -77,7 +72,7 @@ public class IncubatorRenderer implements BlockEntityRenderer<IncubatorBE> {
     private void renderModel(Vec3 position, PoseStack poseStack, MultiBufferSource bufferSource, int packedLight, int packedOverlay, float partialTick) {
         poseStack.pushPose();
         poseStack.translate(convertPos(position.x), convertPos(position.y), convertPos(position.z));
-        model.render(poseStack, bufferSource, TEXTURE_RENDER_TYPE_LOOKUP, packedLight, packedOverlay, partialTick, new BakedModelRenderable.Context(ModelData.EMPTY));
+        CONNECTOR_MODEL.render(poseStack, bufferSource, TEXTURE_RENDER_TYPE_LOOKUP, packedLight, packedOverlay, partialTick, new BakedModelRenderable.Context(ModelData.EMPTY));
         poseStack.popPose();
     }
 

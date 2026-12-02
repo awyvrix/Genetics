@@ -1,0 +1,26 @@
+{
+  "parent": "genetics:get_blood",
+  "display": {
+    "icon": {
+      "id": "genetics:sequencer"
+    },
+    "title": {
+      "translate": "advancements.genetics.get_matrix.title"
+    },
+    "description": {
+      "translate": "advancements.genetics.get_matrix.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "did_custom_action": {
+      "trigger": "genetics:flag",
+      "conditions": {
+        "flag": "matrix_craft"
+      }
+    }
+  }
+}

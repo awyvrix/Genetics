@@ -1,9 +1,10 @@
 package net.awyvrix.genetics.content.blocks.centrifuge;
 
 import net.awyvrix.genetics.content.blocks.incubator.IncubatorBlock;
-import net.awyvrix.genetics.content.data.samples.BloodSample;
 import net.awyvrix.genetics.content.inits.ModBlockEntities;
+import net.awyvrix.genetics.content.inits.ModTriggers;
 import net.awyvrix.genetics.content.sounds.ModSounds;
+import net.awyvrix.genetics.data.samples.BloodSample;
 import net.awyvrix.genetics.util.VisualUtil;
 import net.awyvrix.immersive.BloodSampleStorage;
 import net.awyvrix.immersive.BloodSampleTransfer;
@@ -24,6 +25,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -39,51 +41,51 @@ public class CentrifugeBE extends BlockEntity implements ImmersiveLayoutProvider
     private final ImmersiveLayout layout = ImmersiveLayout.builder()
             .add(Elements.button(getId("process"))
                     .region(HitRegion.box(6, 1, 4.5, 8, 3, 6.5))
-                    .onClick(c -> process()))
+                    .onClick(this::process))
 
             .add(Elements.<BloodSample>slot(getId("material"))
-                    .region(HitRegion.box(8.75, 0.5, 3.5, 10.25, 3.5, 5.25))
+                    .region(HitRegion.box(8.65, 0.4, 3.4, 10.35, 3.6, 5.1))
                     .storage(new BloodSampleStorage(getId("material")))
                     .handler(BloodSampleTransfer.INSTANCE()))
 
-            .add(Elements.<BloodSample>slot(getId("sample1"))
+            .add(Elements.<BloodSample>slot(getId("blood_sample1"))
                     .region(HitRegion.box(7, 3.75, 4.75, 9, 7.25, 6.75))
-                    .storage(new BloodSampleStorage(getId("sample1")))
+                    .storage(new BloodSampleStorage(getId("blood_sample1")))
                     .handler(BloodSampleTransfer.INSTANCE()))
 
-            .add(Elements.<BloodSample>slot(getId("sample2"))
+            .add(Elements.<BloodSample>slot(getId("blood_sample2"))
                     .region(HitRegion.box(9, 3.75, 5, 11, 7.25, 7))
-                    .storage(new BloodSampleStorage(getId("sample2")))
+                    .storage(new BloodSampleStorage(getId("blood_sample2")))
                     .handler(BloodSampleTransfer.INSTANCE()))
 
-            .add(Elements.<BloodSample>slot(getId("sample3"))
+            .add(Elements.<BloodSample>slot(getId("blood_sample3"))
                     .region(HitRegion.box(9.25, 3.75, 7, 11.25, 7.25, 9))
-                    .storage(new BloodSampleStorage(getId("sample3")))
+                    .storage(new BloodSampleStorage(getId("blood_sample3")))
                     .handler(BloodSampleTransfer.INSTANCE()))
 
-            .add(Elements.<BloodSample>slot(getId("sample4"))
+            .add(Elements.<BloodSample>slot(getId("blood_sample4"))
                     .region(HitRegion.box(9, 3.75, 9, 11, 7.25, 11))
-                    .storage(new BloodSampleStorage(getId("sample4")))
+                    .storage(new BloodSampleStorage(getId("blood_sample4")))
                     .handler(BloodSampleTransfer.INSTANCE()))
 
-            .add(Elements.<BloodSample>slot(getId("sample5"))
+            .add(Elements.<BloodSample>slot(getId("blood_sample5"))
                     .region(HitRegion.box(7, 3.75, 9.25, 9, 7.25, 11.25))
-                    .storage(new BloodSampleStorage(getId("sample5")))
+                    .storage(new BloodSampleStorage(getId("blood_sample5")))
                     .handler(BloodSampleTransfer.INSTANCE()))
 
-            .add(Elements.<BloodSample>slot(getId("sample6"))
+            .add(Elements.<BloodSample>slot(getId("blood_sample6"))
                     .region(HitRegion.box(5, 3.75, 9, 7, 7.25, 11))
-                    .storage(new BloodSampleStorage(getId("sample6")))
+                    .storage(new BloodSampleStorage(getId("blood_sample6")))
                     .handler(BloodSampleTransfer.INSTANCE()))
 
-            .add(Elements.<BloodSample>slot(getId("sample7"))
+            .add(Elements.<BloodSample>slot(getId("blood_sample7"))
                     .region(HitRegion.box(4.75, 3.75, 7, 6.75, 7.25, 9))
-                    .storage(new BloodSampleStorage(getId("sample7")))
+                    .storage(new BloodSampleStorage(getId("blood_sample7")))
                     .handler(BloodSampleTransfer.INSTANCE()))
 
-            .add(Elements.<BloodSample>slot(getId("sample8"))
+            .add(Elements.<BloodSample>slot(getId("blood_sample8"))
                     .region(HitRegion.box(5, 3.75, 5, 7, 7.25, 7))
-                    .storage(new BloodSampleStorage(getId("sample8")))
+                    .storage(new BloodSampleStorage(getId("blood_sample8")))
                     .handler(BloodSampleTransfer.INSTANCE()))
             .build();
 
@@ -105,12 +107,12 @@ public class CentrifugeBE extends BlockEntity implements ImmersiveLayoutProvider
         return ItemInteractionResult.FAIL;
     }
 
-    private void process() {
+    private void process(InteractionContext ctx) {
         if (getLevel() == null || getLevel().isClientSide()) return;
         BloodSampleStorage material = layout.getStorage(getId("material"), BloodSampleStorage.class);
 
         if (material == null) return;
-        if (material.isEmpty()) {
+        if (material.isEmpty() || material.get().size() == 1) {
             VisualUtil.playSound(level, worldPosition, ModSounds.FAIL.get());
             return;
         }
@@ -128,6 +130,7 @@ public class CentrifugeBE extends BlockEntity implements ImmersiveLayoutProvider
         update();
         VisualUtil.playSound(level, worldPosition, ModSounds.ENTER.get());
         VisualUtil.spawnParticles(level, worldPosition, ParticleTypes.WAX_OFF);
+        ModTriggers.FLAG.get().trigger((ServerPlayer) ctx.player(), "centrifuge_craft");
     }
 
     private void update() {

@@ -1,6 +1,6 @@
 package net.awyvrix.genetics.content.events;
 
-import net.awyvrix.genetics.content.data.custom.GeneType;
+import net.awyvrix.genetics.data.custom.GeneType;
 import net.awyvrix.genetics.registry.GenesRegistry;
 import net.awyvrix.genetics.registry.MergeRegistry;
 import net.neoforged.bus.api.Event;

@@ -1,13 +1,14 @@
 package net.awyvrix.genetics.content.blocks.sequencer;
 
 import net.awyvrix.genetics.content.blocks.incubator.IncubatorBlock;
-import net.awyvrix.genetics.content.data.ModDataComponents;
-import net.awyvrix.genetics.content.data.custom.GeneValue;
-import net.awyvrix.genetics.content.data.samples.BloodSample;
-import net.awyvrix.genetics.content.data.samples.MatrixSample;
 import net.awyvrix.genetics.content.inits.ModBlockEntities;
 import net.awyvrix.genetics.content.inits.ModItems;
+import net.awyvrix.genetics.content.inits.ModTriggers;
 import net.awyvrix.genetics.content.sounds.ModSounds;
+import net.awyvrix.genetics.data.ModDataComponents;
+import net.awyvrix.genetics.data.custom.GeneValue;
+import net.awyvrix.genetics.data.samples.BloodSample;
+import net.awyvrix.genetics.data.samples.MatrixSample;
 import net.awyvrix.genetics.util.VisualUtil;
 import net.awyvrix.immersive.BloodSampleStorage;
 import net.awyvrix.immersive.BloodSampleTransfer;
@@ -30,6 +31,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -50,7 +52,7 @@ public class SequencerBE extends BlockEntity implements ImmersiveLayoutProvider 
     private final ImmersiveLayout layout = ImmersiveLayout.builder()
             .add(Elements.button(getId("sequence"))
                     .region(HitRegion.box(6.5, -0.25, 4.75, 9.5, 2.25, 5.25))
-                    .onClick(c -> sequence()))
+                    .onClick(c -> sequence(c)))
 
             .add(Elements.button(getId("desequence"))
                     .region(HitRegion.box(6.5, 3.75, 4.75, 9.5, 6.25, 5.25))
@@ -66,34 +68,34 @@ public class SequencerBE extends BlockEntity implements ImmersiveLayoutProvider 
                     .storage(new SingleItemStorage(getId("matrix"), ModItems.DNA_MATRIX.get()))
                     .handler(SingleItemTransfer.INSTANCE()))
 
-            .add(Elements.<BloodSample>slot(getId("sample1"))
-                    .region(HitRegion.box(10.75, 1.25, 4.75, 12.75, 4.75, 6.75))
-                    .storage(new BloodSampleStorage(getId("sample1")))
+            .add(Elements.<BloodSample>slot(getId("blood_sample1"))
+                    .region(HitRegion.box(10.9, 1.4, 4.9, 12.6, 4.6, 6.6))
+                    .storage(new BloodSampleStorage(getId("blood_sample1")))
                     .handler(BloodSampleTransfer.INSTANCE()))
 
-            .add(Elements.<BloodSample>slot(getId("sample2"))
-                    .region(HitRegion.box(10.75, 1.25, 7, 12.75, 4.75, 9))
-                    .storage(new BloodSampleStorage(getId("sample2")))
+            .add(Elements.<BloodSample>slot(getId("blood_sample2"))
+                    .region(HitRegion.box(10.9, 1.4, 7.15, 12.6, 4.6, 8.85))
+                    .storage(new BloodSampleStorage(getId("blood_sample2")))
                     .handler(BloodSampleTransfer.INSTANCE()))
 
-            .add(Elements.<BloodSample>slot(getId("sample3"))
-                    .region(HitRegion.box(10.75, 1.25, 9.25, 12.75, 4.75, 11.25))
-                    .storage(new BloodSampleStorage(getId("sample3")))
+            .add(Elements.<BloodSample>slot(getId("blood_sample3"))
+                    .region(HitRegion.box(10.9, 1.4, 9.4, 12.6, 4.6, 11.1))
+                    .storage(new BloodSampleStorage(getId("blood_sample3")))
                     .handler(BloodSampleTransfer.INSTANCE()))
 
-            .add(Elements.<BloodSample>slot(getId("sample4"))
-                    .region(HitRegion.box(3.5, 1.25, 9.25, 5.5, 4.75, 11.25))
-                    .storage(new BloodSampleStorage(getId("sample4")))
+            .add(Elements.<BloodSample>slot(getId("blood_sample4"))
+                    .region(HitRegion.box(3.4, 1.4, 9.4, 5.1, 4.6, 11.1))
+                    .storage(new BloodSampleStorage(getId("blood_sample4")))
                     .handler(BloodSampleTransfer.INSTANCE()))
 
-            .add(Elements.<BloodSample>slot(getId("sample5"))
-                    .region(HitRegion.box(3.5, 1.25, 7, 5.5, 4.75, 9))
-                    .storage(new BloodSampleStorage(getId("sample5")))
+            .add(Elements.<BloodSample>slot(getId("blood_sample5"))
+                    .region(HitRegion.box(3.4, 1.4, 7.15, 5.1, 4.6, 8.85))
+                    .storage(new BloodSampleStorage(getId("blood_sample5")))
                     .handler(BloodSampleTransfer.INSTANCE()))
 
-            .add(Elements.<BloodSample>slot(getId("sample6"))
-                    .region(HitRegion.box(3.5, 1.25, 4.75, 5.5, 4.75, 6.75))
-                    .storage(new BloodSampleStorage(getId("sample6")))
+            .add(Elements.<BloodSample>slot(getId("blood_sample6"))
+                    .region(HitRegion.box(3.4, 1.4, 4.9, 5.1, 4.6, 6.6))
+                    .storage(new BloodSampleStorage(getId("blood_sample6")))
                     .handler(BloodSampleTransfer.INSTANCE()))
             .build();
 
@@ -116,7 +118,7 @@ public class SequencerBE extends BlockEntity implements ImmersiveLayoutProvider 
         return ItemInteractionResult.FAIL;
     }
 
-    private void sequence() {
+    private void sequence(InteractionContext ctx) {
         if (getLevel() == null || getLevel().isClientSide()) return;
         SingleItemStorage crystal = layout.getStorage(getId("crystal"), SingleItemStorage.class);
         SingleItemStorage matrix = layout.getStorage(getId("matrix"), SingleItemStorage.class);
@@ -160,6 +162,7 @@ public class SequencerBE extends BlockEntity implements ImmersiveLayoutProvider 
         VisualUtil.playSound(level, worldPosition, ModSounds.ENTER.get());
         VisualUtil.spawnParticles(level, worldPosition, ParticleTypes.WAX_OFF);
         update();
+        ModTriggers.FLAG.get().trigger((ServerPlayer) ctx.player(), "matrix_craft");
     }
 
     private void desequence() {

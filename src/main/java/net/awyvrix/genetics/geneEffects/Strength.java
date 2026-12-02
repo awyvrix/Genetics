@@ -1,7 +1,7 @@
 package net.awyvrix.genetics.geneEffects;
 
 import net.awyvrix.genetics.Genetics;
-import net.awyvrix.genetics.content.data.custom.GeneValue;
+import net.awyvrix.genetics.data.custom.GeneValue;
 import net.awyvrix.genetics.geneEffects.interfaces.Gene;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
@@ -11,6 +11,7 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.level.Level;
 
 import java.util.Map;
 import java.util.Set;
@@ -34,7 +35,7 @@ public class Strength implements Gene {
     }
 
     @Override
-    public void tick(LivingEntity entity, GeneValue gene) {
+    public void tick(Level level, LivingEntity entity, GeneValue gene) {
         
     }
 

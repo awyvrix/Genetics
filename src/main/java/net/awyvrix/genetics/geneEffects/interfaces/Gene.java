@@ -1,9 +1,9 @@
 package net.awyvrix.genetics.geneEffects.interfaces;
 
 import net.awyvrix.genetics.Genetics;
-import net.awyvrix.genetics.content.data.custom.GeneType;
-import net.awyvrix.genetics.content.data.custom.GeneValue;
 import net.awyvrix.genetics.content.processing.incubation.*;
+import net.awyvrix.genetics.data.custom.GeneType;
+import net.awyvrix.genetics.data.custom.GeneValue;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.LivingEntity;
@@ -23,7 +23,7 @@ public interface Gene {
      * What will happen every gene tick
      * @ (gene tick = 20 minecraft ticks = 1 second)
      */
-    void tick(LivingEntity entity, GeneValue gene);
+    void tick(Level level, LivingEntity entity, GeneValue gene);
 
     /**
      * What will happen every Minecraft tick

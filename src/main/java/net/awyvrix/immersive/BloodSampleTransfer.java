@@ -1,8 +1,8 @@
 package net.awyvrix.immersive;
 
-import net.awyvrix.genetics.content.data.ModDataComponents;
-import net.awyvrix.genetics.content.data.samples.BloodSample;
 import net.awyvrix.genetics.content.inits.ModItems;
+import net.awyvrix.genetics.data.ModDataComponents;
+import net.awyvrix.genetics.data.samples.BloodSample;
 import net.awyvrix.genetics.util.VisualUtil;
 import net.awyvrix.immersive.core.InteractionContext;
 import net.awyvrix.immersive.storage.Storage;

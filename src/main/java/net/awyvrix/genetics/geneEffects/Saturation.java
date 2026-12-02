@@ -1,9 +1,9 @@
 package net.awyvrix.genetics.geneEffects;
 
-import net.awyvrix.genetics.content.data.ModDataAttachments;
-import net.awyvrix.genetics.content.data.custom.GeneType;
-import net.awyvrix.genetics.content.data.custom.GeneValue;
-import net.awyvrix.genetics.content.data.custom.GeneticsData;
+import net.awyvrix.genetics.data.ModDataAttachments;
+import net.awyvrix.genetics.data.custom.GeneType;
+import net.awyvrix.genetics.data.custom.GeneValue;
+import net.awyvrix.genetics.data.custom.GeneticsData;
 import net.awyvrix.genetics.geneEffects.interfaces.Gene;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
@@ -11,6 +11,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
 import net.neoforged.bus.api.Event;
 import net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent;
 
@@ -25,7 +26,7 @@ public class Saturation implements Gene {
     }
 
     @Override
-    public void tick(LivingEntity entity, GeneValue gene) {
+    public void tick(Level level, LivingEntity entity, GeneValue gene) {
     }
 
     @Override

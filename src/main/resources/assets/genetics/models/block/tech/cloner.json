@@ -1,41 +1,12 @@
 {
 	"format_version": "1.9.0",
 	"credit": "Made with Blockbench by justAwyverns; JAW Open Asset License",
-	"render_type": "minecraft:translucent",
 	"texture_size": [32, 32],
 	"textures": {
 		"1": "genetics:block/tech/cloner",
 		"particle": "block/glass"
 	},
 	"elements": [
-		{
-			"name": "Sample",
-			"from": [8.64645, 4.14645, 6.5],
-			"to": [15.64645, 7.14645, 9.5],
-			"rotation": {"angle": 45, "axis": "z", "origin": [12.14645, 5.64645, 8]},
-			"faces": {
-				"north": {"uv": [13, 12.5, 14.5, 16], "rotation": 270, "texture": "#1"},
-				"east": {"uv": [14.5, 12.5, 13, 11], "texture": "#1"},
-				"south": {"uv": [14.5, 12.5, 16, 16], "rotation": 90, "texture": "#1"},
-				"west": {"uv": [16, 11, 14.5, 12.5], "rotation": 180, "texture": "#1"},
-				"up": {"uv": [11.5, 12.5, 13, 16], "rotation": 90, "texture": "#1"},
-				"down": {"uv": [10, 12.5, 11.5, 16], "rotation": 90, "texture": "#1"}
-			}
-		},
-		{
-			"name": "Material",
-			"from": [0.35355, 4.14645, 6.5],
-			"to": [7.35355, 7.14645, 9.5],
-			"rotation": {"angle": -45, "axis": "z", "origin": [3.85355, 5.64645, 8]},
-			"faces": {
-				"north": {"uv": [13, 12.5, 14.5, 16], "rotation": 90, "texture": "#1"},
-				"east": {"uv": [16, 11, 14.5, 12.5], "texture": "#1"},
-				"south": {"uv": [14.5, 12.5, 16, 16], "rotation": 270, "texture": "#1"},
-				"west": {"uv": [14.5, 12.5, 13, 11], "rotation": 180, "texture": "#1"},
-				"up": {"uv": [11.5, 12.5, 13, 16], "rotation": 270, "texture": "#1"},
-				"down": {"uv": [10, 12.5, 11.5, 16], "rotation": 270, "texture": "#1"}
-			}
-		},
 		{
 			"name": "Holder-left",
 			"from": [10, 7, 7],
@@ -150,14 +121,14 @@
 			"origin": [12.14645, 5.64645, 8],
 			"scope": 0,
 			"color": 0,
-			"children": [0, 1]
+			"children": []
 		},
 		{
 			"name": "Crystal",
 			"origin": [8, 4.5, 8],
 			"scope": 0,
 			"color": 0,
-			"children": [2, 3]
+			"children": [0, 1]
 		},
 		{
 			"name": "VoxelShapes",
@@ -170,7 +141,7 @@
 					"origin": [8, 4.5, 8],
 					"scope": 0,
 					"color": 0,
-					"children": [4, 5, 6]
+					"children": [2, 3, 4]
 				}
 			]
 		}

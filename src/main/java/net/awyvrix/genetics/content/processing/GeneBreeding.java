@@ -1,11 +1,11 @@
 package net.awyvrix.genetics.content.processing;
 
 import net.awyvrix.genetics.Genetics;
-import net.awyvrix.genetics.content.data.custom.Allele;
-import net.awyvrix.genetics.content.data.custom.AllelePair;
-import net.awyvrix.genetics.content.data.custom.GeneType;
-import net.awyvrix.genetics.content.data.custom.GeneValue;
-import net.awyvrix.genetics.content.data.samples.MatrixSample;
+import net.awyvrix.genetics.data.custom.Allele;
+import net.awyvrix.genetics.data.custom.AllelePair;
+import net.awyvrix.genetics.data.custom.GeneType;
+import net.awyvrix.genetics.data.custom.GeneValue;
+import net.awyvrix.genetics.data.samples.MatrixSample;
 import net.awyvrix.genetics.geneEffects.interfaces.Gene;
 import net.minecraft.util.RandomSource;
 
@@ -107,7 +107,7 @@ public final class GeneBreeding {
 
         if (targetAlleles.containsKey(allele.type())) return allele;
         Map<String, Double> sourceAlleles = sourceGene.alleles();
-        double sourceValue = sourceAlleles.get(allele.type());
+        double sourceValue = sourceAlleles.containsKey(allele.type()) ? sourceAlleles.get(allele.type()) : 50;
 
         String nearest = targetAlleles.entrySet().stream()
                 .min(Comparator.comparingDouble(

@@ -9,12 +9,12 @@
   "block.genetics.cloner": "DNA-Cloner",
   "block.genetics.sequencer": "DNA-Sequencer",
   "block.genetics.incubator": "Incubator",
-  "block.genetics.blood_holder": "Blood Holder",
+  "block.genetics.blood_tray": "Blood Tray",
 
   "itemGroup.genetics.genetics_tab": "Genetics",
 
-  "block.genetics.blood_holder.slot": "Slot",
-  "block.genetics.blood_holder.freshness": "Slot",
+  "block.genetics.blood_tray.slot": "Slot",
+  "block.genetics.blood_tray.freshness": "Slot",
 
   "block.incubator.press_to_abort": "Press to abort processing",
   "block.incubator.abort": "Incubation aborted",
@@ -46,7 +46,52 @@
   "gene.genetics.cat.message": "Your organism rejects this gene",
   "gene.genetics.astrachid.message": "Gene rejects your organism",
   "gene.genetics.astrachid.chat_message": "Only a worthy creature is capable of possessing this gene",
+  "death.attack.genetics.astrachid": "%1$s wasn't able to hold Astrachid",
 
-  "gene.genetics.speed.description": "Default effects:\n  {100} - Movement Speed II;\\n\\\n(65 - 100) - Movement Speed I;\\n\\\n(0 - 35) - Movement Slowdown I;\\n\\\n\\n\\\nModifiers:\\n\\\nAllele:\\n\\\nA - Decreases effect level by 1;\\n\\\nB - Applies Hunger;\\n\\\nC - Increases effect level by 1 + applies Hunger;\\n\\\nD - Increases effect level by 1;",
+
+  "advancements.genetics.root.title": "Genetics",
+  "advancements.genetics.root.description": "Make you perfect!",
+
+  "advancements.genetics.get_blood.title": "Red Gold",
+  "advancements.genetics.get_blood.description": "Get a syringe filled with a Blood Sample",
+
+  "advancements.genetics.get_matrix.title": "Biological Personalisation",
+  "advancements.genetics.get_matrix.description": "Sequence a DNA-Matrix from BloodSamples",
+
+  "advancements.genetics.centrifuge_craft.title": "Servo goes BR-R-R-R-R",
+  "advancements.genetics.centrifuge_craft.description": "Separate Blood Sample into a single Genes",
+
+  "advancements.genetics.cloner.title": "Biological Identity",
+  "advancements.genetics.cloner.description": "Clone DNA-Matrix",
+
+  "advancements.genetics.incubator.title": "Precision Breeding",
+  "advancements.genetics.incubator.description": "Breed two DNA-Matrix",
+
+  "advancements.genetics.blood_tray.title": "Frozen Material",
+  "advancements.genetics.blood_tray.description": "Obtain a Blood Tray",
+
+  "advancements.genetics.cryonic.title": "Icy",
+  "advancements.genetics.cryonic.description": "Obtain a 100% Freeze Time Syringe",
+
+  "advancements.genetics.bio_waste.title": "Bio Waste",
+  "advancements.genetics.bio_waste.description": "Obtain a Syringe with 0% Freshness",
+
+  "advancements.genetics.temperature_damp.title": "Temperature Damp",
+  "advancements.genetics.temperature_damp.description": "Obtain a Syringe with 0% Purity and 100% Freeze Time",
+
+  "advancements.genetics.murderer.title": "Murderer",
+  "advancements.genetics.murderer.description": "Make a DNA-Matrix with 0% purity",
+
+  "advancements.genetics.newlife.title": "Life Maker",
+  "advancements.genetics.newlife.description": "Successfully grow new DNA-Matrix",
+
+  "advancements.genetics.best_parent.title": "Best Researcher",
+  "advancements.genetics.best_parent.description": "Obtain a 100% purity DNA-Matrix",
+
+  "advancements.genetics.trash_vs_garbage.title": "Trash Vs Garbage",
+  "advancements.genetics.trash_vs_garbage.description": "Breed to DNA-Matrix with 0% purity each",
+
+
+"gene.genetics.speed.description": "Default effects:\n  {100} - Movement Speed II;\\n\\\n(65 - 100) - Movement Speed I;\\n\\\n(0 - 35) - Movement Slowdown I;\\n\\\n\\n\\\nModifiers:\\n\\\nAllele:\\n\\\nA - Decreases effect level by 1;\\n\\\nB - Applies Hunger;\\n\\\nC - Increases effect level by 1 + applies Hunger;\\n\\\nD - Increases effect level by 1;",
   "gene.genetics.astrachid.description": "Effects:\\n\\\n{x-y} - UNKNOWN;\\n\\\nWARNING:\\n\\\nCauses lethal rejection"
 }

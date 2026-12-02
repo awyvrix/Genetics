@@ -1,11 +1,10 @@
 package net.awyvrix.genetics.content.inits;
 
 import net.awyvrix.genetics.Genetics;
-import net.awyvrix.genetics.content.blocks.bloodHolder.BloodHolderBlock;
+import net.awyvrix.genetics.content.blocks.bloodTray.BloodTrayBlock;
 import net.awyvrix.genetics.content.blocks.centrifuge.CentrifugeBlock;
 import net.awyvrix.genetics.content.blocks.cloner.ClonerBlock;
 import net.awyvrix.genetics.content.blocks.incubator.IncubatorBlock;
-import net.awyvrix.genetics.content.blocks.petriDish.PetriBlock;
 import net.awyvrix.genetics.content.blocks.sequencer.SequencerBlock;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
@@ -21,11 +20,6 @@ import java.util.function.Supplier;
 public class ModBlocks {
     public static final DeferredRegister.Blocks BLOCKS =
             DeferredRegister.createBlocks(Genetics.MOD_ID);
-
-    public static final DeferredBlock<Block> PETRI_DISH = registerBlock("petri_dish",
-            () -> new PetriBlock(BlockBehaviour.Properties.of()
-                    .sound(SoundType.GLASS).noOcclusion().strength(0.5f)
-            ), true);
 
     public static final DeferredBlock<Block> CENTRIFUGE = registerBlock("centrifuge",
             () -> new CentrifugeBlock(BlockBehaviour.Properties.of()
@@ -47,8 +41,8 @@ public class ModBlocks {
                     .sound(SoundType.METAL).noOcclusion().strength(0.5f)
             ), false);
 
-    public static final DeferredBlock<Block> BLOOD_HOLDER = registerBlock("blood_holder",
-            () -> new BloodHolderBlock(BlockBehaviour.Properties.of()
+    public static final DeferredBlock<Block> BLOOD_TRAY = registerBlock("blood_tray",
+            () -> new BloodTrayBlock(BlockBehaviour.Properties.of()
                     .sound(SoundType.METAL).noOcclusion().strength(0.5f)
             ), false);
 

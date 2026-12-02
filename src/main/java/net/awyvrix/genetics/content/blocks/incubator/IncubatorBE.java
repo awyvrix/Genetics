@@ -2,17 +2,18 @@ package net.awyvrix.genetics.content.blocks.incubator;
 
 import net.awyvrix.genetics.Genetics;
 import net.awyvrix.genetics.client.particles.ModParticles;
-import net.awyvrix.genetics.content.data.ModDataComponents;
-import net.awyvrix.genetics.content.data.custom.GeneValue;
-import net.awyvrix.genetics.content.data.samples.MatrixSample;
 import net.awyvrix.genetics.content.inits.ModBlockEntities;
 import net.awyvrix.genetics.content.inits.ModBlocks;
 import net.awyvrix.genetics.content.inits.ModItems;
+import net.awyvrix.genetics.content.inits.ModTriggers;
 import net.awyvrix.genetics.content.processing.GeneBreeding;
 import net.awyvrix.genetics.content.processing.incubation.Incubation;
 import net.awyvrix.genetics.content.processing.incubation.IncubationConditions;
 import net.awyvrix.genetics.content.processing.incubation.IncubationPrimalValue;
 import net.awyvrix.genetics.content.sounds.ModSounds;
+import net.awyvrix.genetics.data.ModDataComponents;
+import net.awyvrix.genetics.data.custom.GeneValue;
+import net.awyvrix.genetics.data.samples.MatrixSample;
 import net.awyvrix.genetics.geneEffects.interfaces.Gene;
 import net.awyvrix.genetics.util.MathUtil;
 import net.awyvrix.genetics.util.TickableBE;
@@ -40,6 +41,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionResult;
@@ -61,10 +63,12 @@ public class IncubatorBE extends BlockEntity implements TickableBE, ImmersiveLay
     private final List<IncubationBatch> batches = new ArrayList<>();
     private IncubationConditions conditions = IncubationConditions.DEFAULT();
     private IncubationConditions targetConditions = IncubationConditions.DEFAULT();
+    private ServerPlayer interactor = null;
 
     private int processTicks = 0;
     private int finaliseTicks = 0;
     private int stage = 0;
+    private boolean isLocked = false;
 
     private final ImmersiveLayout layout = ImmersiveLayout.builder()
             .add(Elements.button(getId("process"))
@@ -166,7 +170,10 @@ public class IncubatorBE extends BlockEntity implements TickableBE, ImmersiveLay
     }
 
     public ItemInteractionResult interact(InteractionContext ctx) {
-        if (stage == 1) return ItemInteractionResult.FAIL;
+        if (stage == 1) {
+            VisualUtil.playSound(level, worldPosition, ModSounds.FAIL.get());
+            return ItemInteractionResult.SUCCESS;
+        }
         for (Element element : layout.elements()) {
             if (element instanceof ButtonElement e) {
                 if (!e.region().contains(ctx.state().getValue(IncubatorBlock.FACING), ctx.localHit())) continue;
@@ -175,6 +182,7 @@ public class IncubatorBE extends BlockEntity implements TickableBE, ImmersiveLay
                 return ItemInteractionResult.SUCCESS;
             }
             if (element instanceof SlotElement<?> e) {
+                if (isLocked) break;
                 if (!e.region().contains(ctx.state().getValue(IncubatorBlock.FACING), ctx.localHit())) continue;
                 InteractionResult result = handleSlot(ctx, e);
 
@@ -185,6 +193,7 @@ public class IncubatorBE extends BlockEntity implements TickableBE, ImmersiveLay
         }
 
         if (ctx.stack().isEmpty() && ctx.player().isShiftKeyDown()) {
+            if (isLocked) return ItemInteractionResult.FAIL;
             updateChamber(ctx.face());
             return ItemInteractionResult.SUCCESS;
         }
@@ -218,42 +227,58 @@ public class IncubatorBE extends BlockEntity implements TickableBE, ImmersiveLay
     }
 
     public void finalise() {
-        if (finaliseTicks-- == 0) {
+        if (finaliseTicks-- <= 0) {
             VisualUtil.playSound(level, worldPosition, ModSounds.SUCCESS.get());
             VisualUtil.spawnParticles(level, worldPosition, ParticleTypes.WAX_OFF);
             stage = 0;
+            lockAll(false);
             convert();
             update();
         }
     }
 
     private void convert() {
+        boolean flMurderer = false;
+        boolean flBest = false;
         for (SingleItemStorage storage : layout.getStorages(SingleItemStorage.class)) {
             if (!storage.isEmpty()) continue;
-            if (incubationResult.isEmpty()) return;
+            if (incubationResult.isEmpty()) break;
+            MatrixSample sample = incubationResult.removeLast();
+
+            for (GeneValue value : sample.genes()) {
+                if (interactor == null) break;
+                if (value.purity() <= 0) flMurderer = true;
+                if (value.purity() >= 100) flBest = true;
+            }
+
             ItemStack stack = new ItemStack(ModItems.DNA_MATRIX.get());
-            stack.set(ModDataComponents.MATRIX_SAMPLE, incubationResult.removeLast());
+            stack.set(ModDataComponents.MATRIX_SAMPLE, sample);
             storage.set(stack);
         }
+
+        if (flMurderer) ModTriggers.FLAG.get().trigger(interactor, "murderer");
+        else ModTriggers.FLAG.get().trigger(interactor, "newlife");
+        if (flBest) ModTriggers.FLAG.get().trigger(interactor, "bestparent");
     }
 
     int k = 0;
     public void process(InteractionContext ctx) {
         if (level == null || level.isClientSide()) return;
         if (stage == 2) {
-            ctx.player().displayClientMessage(Component.translatable("block.incubator.press_to_abort").append(": " + k++).withStyle(ChatFormatting.DARK_AQUA), true);
+            ctx.player().displayClientMessage(Component.translatable("block.incubator.press_to_abort").append(": " + k++).withStyle(ChatFormatting.DARK_RED), true);
             VisualUtil.playSound(level, worldPosition, ModSounds.CLICK.get(), 0.31f, (float) (1+(k/10.0)));
             if (k == 4) {
-                ctx.player().displayClientMessage(Component.translatable("block.incubator.abort").withStyle(ChatFormatting.DARK_AQUA), true);
+                ctx.player().displayClientMessage(Component.translatable("block.incubator.abort").withStyle(ChatFormatting.RED), true);
                 VisualUtil.playSound(level, worldPosition, ModSounds.FAIL.get());
                 k = 0;
-                stage = 0;
+                stage = 2;
                 incubationResult.clear();
                 batches.clear();
             }
             return;
         }
 
+        if (isLocked) return;
         List<MatrixSample> candidates = new ArrayList<>();
 
         for (BlockPos pos : chambers.values()) {
@@ -285,7 +310,35 @@ public class IncubatorBE extends BlockEntity implements TickableBE, ImmersiveLay
 
         processTicks = 180;
         stage = 1;
+        lockAll(true);
+        update();
         VisualUtil.playSound(level, worldPosition, ModSounds.ENTER.get());
+
+        int k = 0;
+        for (MatrixSample sample : candidates) {
+            for (GeneValue value : sample.genes()) {
+                if (value.purity() <= 0) k++;
+            }
+        }
+
+        if (ctx.player() != null) interactor = (ServerPlayer) ctx.player();
+        ModTriggers.FLAG.get().trigger((ServerPlayer) ctx.player(), "incubator_start");
+        if (k >= 2) ModTriggers.FLAG.get().trigger((ServerPlayer) ctx.player(), "trash_vs_garbage");
+    }
+
+    public void lock(boolean flag) {
+        if (level == null || level.isClientSide()) return;
+        isLocked = flag;
+    }
+
+    private void lockAll(boolean flag) {
+        if (level == null || level.isClientSide()) return;
+        for (BlockPos pos : chambers.values()) {
+            if (level.getBlockEntity(pos) instanceof IncubatorBE be) {
+                be.lock(flag);
+            }
+        }
+        isLocked = flag;
     }
 
     private IncubationBatch createBatch(MatrixSample sample, RandomSource random) {
@@ -404,6 +457,7 @@ public class IncubatorBE extends BlockEntity implements TickableBE, ImmersiveLay
         tag.put("Chambers", saveChambersToNBT());
         tag.putInt("processTicks", this.processTicks);
         tag.putInt("finaliseTicks", this.finaliseTicks);
+        tag.putBoolean("isLocked", this.isLocked);
         saveConditions(tag, "conditions", conditions);
         saveConditions(tag, "targetConditions", targetConditions);
     }
@@ -416,6 +470,7 @@ public class IncubatorBE extends BlockEntity implements TickableBE, ImmersiveLay
         if (tag.contains("Chambers")) loadChambersFromNBT(tag.getCompound("Chambers"));
         if (tag.contains("processTicks")) processTicks = tag.getInt("processTicks");
         if (tag.contains("finaliseTicks")) finaliseTicks = tag.getInt("finaliseTicks");
+        if (tag.contains("isLocked")) isLocked = tag.getBoolean("isLocked");
         if (tag.contains("conditions")) conditions = loadConditions(tag, "conditions");
         if (tag.contains("targetConditions")) targetConditions = loadConditions(tag, "targetConditions");
     }

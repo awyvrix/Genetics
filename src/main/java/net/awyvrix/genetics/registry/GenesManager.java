@@ -1,10 +1,9 @@
 package net.awyvrix.genetics.registry;
 
-import net.awyvrix.genetics.Genetics;
-import net.awyvrix.genetics.content.data.ModDataAttachments;
-import net.awyvrix.genetics.content.data.custom.GeneState;
-import net.awyvrix.genetics.content.data.custom.GeneType;
-import net.awyvrix.genetics.content.data.custom.GeneticsData;
+import net.awyvrix.genetics.data.ModDataAttachments;
+import net.awyvrix.genetics.data.custom.GeneState;
+import net.awyvrix.genetics.data.custom.GeneType;
+import net.awyvrix.genetics.data.custom.GeneticsData;
 import net.awyvrix.genetics.geneEffects.interfaces.Gene;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
@@ -14,9 +13,14 @@ import java.util.HashMap;
 import java.util.Map;
 
 public final class GenesManager {
-    GenesRegistry genesRegistry = Genetics.genesRegistry;
+    private final GenesRegistry genesRegistry;
+
+    public GenesManager(GenesRegistry genesRegistry) {
+        this.genesRegistry = genesRegistry;
+    }
 
     public void tick(Level level) {
+        if (level == null || level.isClientSide()) return;
         for (Player player : level.players()) {
             if (player instanceof ServerPlayer serverPlayer) {
                 Map<GeneType, GeneState> dna = serverPlayer.getData(ModDataAttachments.GENETICS_DATA).dna();
@@ -36,7 +40,7 @@ public final class GenesManager {
                         serverPlayer.setData(ModDataAttachments.GENETICS_DATA, new GeneticsData(newMap));
                     }
                     if (geneEffect.context(serverPlayer)) {
-                        geneEffect.tick(serverPlayer, gene.gene());
+                        geneEffect.tick(level, serverPlayer, gene.gene());
                     }
                 }
             }

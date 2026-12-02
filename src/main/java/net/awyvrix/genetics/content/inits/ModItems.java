@@ -1,10 +1,13 @@
 package net.awyvrix.genetics.content.inits;
 
 import net.awyvrix.genetics.Genetics;
-import net.awyvrix.genetics.content.blocks.bloodHolder.BloodHolderBI;
-import net.awyvrix.genetics.content.data.ModDataComponents;
-import net.awyvrix.genetics.content.data.samples.BloodSample;
-import net.awyvrix.genetics.content.items.*;
+import net.awyvrix.genetics.content.blocks.bloodTray.BloodTrayBI;
+import net.awyvrix.genetics.content.items.InjectSyringeItem;
+import net.awyvrix.genetics.content.items.MatrixItem;
+import net.awyvrix.genetics.content.items.SavableContentBI;
+import net.awyvrix.genetics.content.items.SyringeItem;
+import net.awyvrix.genetics.data.ModDataComponents;
+import net.awyvrix.genetics.data.samples.BloodSample;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.neoforged.bus.api.IEventBus;
@@ -25,23 +28,13 @@ public class ModItems {
                     .stacksTo(1)
             ));
 
-    public static final DeferredItem<Item> DNA = ITEMS.register("dna",
-            () -> new Item(new Item.Properties()
-                    .stacksTo(16)
-            ));
-
     public static final DeferredItem<Item> DNA_MATRIX = ITEMS.register("dna_matrix",
             () -> new MatrixItem(new Item.Properties()
                     .stacksTo(16)
             ));
 
-    public static final DeferredItem<Item> CELL = ITEMS.register("cell",
-            () -> new CellItem(new Item.Properties()
-                    .stacksTo(16)
-            ));
-
-    public static final DeferredItem<BlockItem> BLOOD_HOLDER_ITEM = ITEMS.register("blood_holder",
-            () -> new BloodHolderBI(ModBlocks.BLOOD_HOLDER.get(), new Item.Properties().stacksTo(1))
+    public static final DeferredItem<BlockItem> BLOOD_TRAY_ITEM = ITEMS.register("blood_tray",
+            () -> new BloodTrayBI(ModBlocks.BLOOD_TRAY.get(), new Item.Properties().stacksTo(1))
     );
 
     public static final DeferredItem<BlockItem> SEQUENCER_ITEM = ITEMS.register("sequencer",

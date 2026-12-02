@@ -1,10 +1,10 @@
 package net.awyvrix.genetics.content.processing.incubation;
 
 import net.awyvrix.genetics.Genetics;
-import net.awyvrix.genetics.content.data.custom.Allele;
-import net.awyvrix.genetics.content.data.custom.AllelePair;
-import net.awyvrix.genetics.content.data.custom.GeneType;
-import net.awyvrix.genetics.content.data.custom.GeneValue;
+import net.awyvrix.genetics.data.custom.Allele;
+import net.awyvrix.genetics.data.custom.AllelePair;
+import net.awyvrix.genetics.data.custom.GeneType;
+import net.awyvrix.genetics.data.custom.GeneValue;
 import net.awyvrix.genetics.geneEffects.interfaces.Gene;
 import net.minecraft.util.RandomSource;
 

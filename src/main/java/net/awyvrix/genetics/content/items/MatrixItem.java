@@ -1,7 +1,7 @@
 package net.awyvrix.genetics.content.items;
 
-import net.awyvrix.genetics.content.data.ModDataComponents;
-import net.awyvrix.genetics.content.data.samples.MatrixSample;
+import net.awyvrix.genetics.data.ModDataComponents;
+import net.awyvrix.genetics.data.samples.MatrixSample;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;

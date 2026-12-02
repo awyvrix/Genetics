@@ -26,9 +26,7 @@ public class ModCreativeTabs {
                         output.accept(ModBlocks.CENTRIFUGE.get());
                         output.accept(ModBlocks.SEQUENCER.get());
                         output.accept(ModBlocks.CLONER.get());
-                        output.accept(ModBlocks.BLOOD_HOLDER.get());
-                        output.accept(ModBlocks.PETRI_DISH.get());
-                        output.accept(ModItems.CELL.get());
+                        output.accept(ModBlocks.BLOOD_TRAY.get());
                         output.accept(ModItems.DNA_MATRIX.get());
                         output.accept(ModItems.SYRINGE.get());
                         output.accept(ModItems.INJECT_SYRINGE.get());

@@ -22,5 +22,17 @@
         "sounds": [
             "genetics:success"
         ]
+    },
+    "ui.reject": {
+        "category": "blocks",
+        "sounds": [
+            "genetics:reject"
+        ]
+    },
+    "ui.reject_lethal": {
+        "category": "blocks",
+        "sounds": [
+            "genetics:reject_lethal"
+        ]
     }
 }

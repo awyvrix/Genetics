@@ -3,6 +3,7 @@ package net.awyvrix.genetics.content.blocks.cloner;
 import net.awyvrix.genetics.content.blocks.incubator.IncubatorBlock;
 import net.awyvrix.genetics.content.inits.ModBlockEntities;
 import net.awyvrix.genetics.content.inits.ModItems;
+import net.awyvrix.genetics.content.inits.ModTriggers;
 import net.awyvrix.genetics.content.sounds.ModSounds;
 import net.awyvrix.genetics.util.VisualUtil;
 import net.awyvrix.immersive.basic.Elements;
@@ -24,6 +25,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -41,16 +43,16 @@ public class ClonerBE extends BlockEntity implements ImmersiveLayoutProvider {
     private final ImmersiveLayout layout = ImmersiveLayout.builder()
             .add(Elements.button(getId("process"))
                     .region(HitRegion.box(7, 2, 3.75, 9, 5, 6))
-                    .onClick(c -> process()))
+                    .onClick(this::process))
 
             .add(Elements.<ItemStack>slot(getId("crystal"))
                     .region(HitRegion.box(5, 6.25, 6.25, 11, 9.75, 9.75))
                     .storage(new SingleItemStorage(getId("crystal"), Items.AMETHYST_SHARD))
                     .handler(SingleItemTransfer.INSTANCE()))
 
-            .add(Elements.<ItemStack>slot(getId("sample"))
+            .add(Elements.<ItemStack>slot(getId("matrix_sample"))
                     .region(HitRegion.box(11, 2.25, 6, 15.75, 10, 10))
-                    .storage(new SingleItemStorage(getId("sample"), ModItems.DNA_MATRIX.get()))
+                    .storage(new SingleItemStorage(getId("matrix_sample"), ModItems.DNA_MATRIX.get()))
                     .handler(SingleItemTransfer.INSTANCE()))
 
             .add(Elements.<ItemStack>slot(getId("material"))
@@ -78,7 +80,7 @@ public class ClonerBE extends BlockEntity implements ImmersiveLayoutProvider {
         return ItemInteractionResult.FAIL;
     }
 
-    private void process() {
+    private void process(InteractionContext ctx) {
         if (getLevel() == null || getLevel().isClientSide()) return;
         SingleItemStorage crystal = layout.getStorage(getId("crystal"), SingleItemStorage.class);
         SingleItemStorage sample = layout.getStorage(getId("sample"), SingleItemStorage.class);
@@ -94,6 +96,7 @@ public class ClonerBE extends BlockEntity implements ImmersiveLayoutProvider {
         update();
         VisualUtil.playSound(level, worldPosition, ModSounds.ENTER.get());
         VisualUtil.spawnParticles(level, worldPosition, ParticleTypes.WAX_OFF);
+        ModTriggers.FLAG.get().trigger((ServerPlayer) ctx.player(), "clone_dna");
     }
 
     private void update() {

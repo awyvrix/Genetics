@@ -1,6 +1,7 @@
 package net.awyvrix.genetics.content.items;
 
-import net.awyvrix.genetics.content.data.samples.BloodSample;
+import net.awyvrix.genetics.content.inits.ModTriggers;
+import net.awyvrix.genetics.data.samples.BloodSample;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
@@ -8,6 +9,7 @@ import net.minecraft.nbt.NbtOps;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.RegistryOps;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
@@ -35,13 +37,22 @@ public class SavableContentBI extends BlockItem {
 
             CustomData.update(DataComponents.BLOCK_ENTITY_DATA, stack, tag -> {
                 for (String key : tag.getAllKeys()) {
-                    if (key.startsWith("genetics:sample")) {
+                    if (key.startsWith("genetics:blood_sample")) {
                         BloodSample.CODEC.parse(ops, tag.get(key)).result().ifPresent(sample -> {
                             BloodSample updated = sample.update(currentTick);
 
                             BloodSample.CODEC.encodeStart(ops, updated).result().ifPresent(newTag -> {
                                 tag.put(key, newTag);
                             });
+                            if (updated.freshness() <= 0 && entity instanceof ServerPlayer player) {
+                                ModTriggers.FLAG.get().trigger(player, "bio_waste");
+                            }
+                            if (updated.freezeTime() >= 100 && entity instanceof ServerPlayer player) {
+                                ModTriggers.FLAG.get().trigger(player, "cryonic");
+                            }
+                            if (updated.freezeTime() >= 100 && updated.freshness() <= 0 && entity instanceof ServerPlayer player) {
+                                ModTriggers.FLAG.get().trigger(player, "temperature_damp");
+                            }
                         });
                     }
                 }
@@ -57,7 +68,10 @@ public class SavableContentBI extends BlockItem {
         if (beData == null || context.level() == null) return;
         CompoundTag tag = beData.getUnsafe();
 
-        if (!checkEmpty(tag, "genetics:sample") || !checkEmpty(tag, "genetics:matrix") || !checkEmpty(tag, "genetics:crystal"))
+        if (!checkEmpty(tag, "genetics:blood_sample")
+                || !checkEmpty(tag, "genetics:matrix_sample")
+                || !checkEmpty(tag, "genetics:matrix")
+                || !checkEmpty(tag, "genetics:crystal"))
             tooltipComponents.add(Component.translatable("generic.content_saved").withStyle(ChatFormatting.GREEN));
     }
 
@@ -67,10 +81,6 @@ public class SavableContentBI extends BlockItem {
     }
 
     private boolean checkEmpty(CompoundTag tag, String id) {
-        List<String> sampleKeys = tag.getAllKeys().stream()
-                .filter(key -> key.startsWith(id))
-                .sorted()
-                .toList();
-        return sampleKeys.isEmpty();
+        return tag.getAllKeys().stream().noneMatch(key -> key.startsWith(id));
     }
 }

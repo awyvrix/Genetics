@@ -1,7 +1,7 @@
 package net.awyvrix.genetics.content.inits;
 
 import net.awyvrix.genetics.Genetics;
-import net.awyvrix.genetics.content.data.custom.GeneType;
+import net.awyvrix.genetics.data.custom.GeneType;
 import net.awyvrix.genetics.geneEffects.*;
 import net.awyvrix.genetics.registry.GenesRegistry;
 import net.awyvrix.genetics.registry.MergeRegistry;

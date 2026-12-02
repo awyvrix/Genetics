@@ -1,0 +1,26 @@
+{
+  "parent": "genetics:root",
+  "display": {
+    "icon": {
+      "id": "genetics:centrifuge"
+    },
+    "title": {
+      "translate": "advancements.genetics.centrifuge_craft.title"
+    },
+    "description": {
+      "translate": "advancements.genetics.centrifuge_craft.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "did_custom_action": {
+      "trigger": "genetics:flag",
+      "conditions": {
+        "flag": "centrifuge_craft"
+      }
+    }
+  }
+}

@@ -1,6 +1,8 @@
 package net.awyvrix.genetics.content.blocks.centrifuge;
 
 import net.awyvrix.genetics.client.BlackOutline;
+import net.awyvrix.genetics.content.blocks.sequencer.SequencerBlock;
+import net.awyvrix.genetics.util.MathUtil;
 import net.awyvrix.immersive.core.InteractionContext;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -36,17 +38,18 @@ import static net.awyvrix.genetics.util.MathUtil.rotateShape;
 public class CentrifugeBlock extends Block implements EntityBlock, BlackOutline {
     public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
     public static final VoxelShape SHAPE = Stream.of(
-            Block.box(4, 0, 4, 12, 1, 12),
             Block.box(4, 3, 4, 12, 4, 12),
             Block.box(5, 1, 5, 11, 3, 11),
-            Block.box(5, 4, 7.25, 6.5, 7, 8.75),
-            Block.box(5.25, 4, 5.25, 6.75, 7, 6.75),
-            Block.box(5.25, 4, 9.25, 6.75, 7, 10.75),
+            Block.box(4, 0, 4, 12, 1, 12),
+            Block.box(7.25, 4, 5, 8.75, 7, 6.5),
             Block.box(9.25, 4, 5.25, 10.75, 7, 6.75),
+            Block.box(9.5, 4, 7.25, 11, 7, 8.75),
             Block.box(9.25, 4, 9.25, 10.75, 7, 10.75),
             Block.box(7.25, 4, 9.5, 8.75, 7, 11),
-            Block.box(7.25, 4, 5, 8.75, 7, 6.5),
-            Block.box(9.5, 4, 7.25, 11, 7, 8.75)
+            Block.box(5.25, 4, 9.25, 6.75, 7, 10.75),
+            Block.box(5, 4, 7.25, 6.5, 7, 8.75),
+            Block.box(5.25, 4, 5.25, 6.75, 7, 6.75),
+            Block.box(8.75, 0.5, 3.5, 10.25, 3.5, 5)
     ).reduce((v1, v2) -> Shapes.join(v1, v2, BooleanOp.OR)).get();
 
     public CentrifugeBlock(Properties props) {
@@ -90,7 +93,7 @@ public class CentrifugeBlock extends Block implements EntityBlock, BlackOutline 
 
     @Override
     public VoxelShape getShape(BlockState state, BlockGetter getter, BlockPos pos, CollisionContext context) {
-        return SHAPE;
+        return MathUtil.rotateShape(state.getValue(SequencerBlock.FACING), SHAPE);
     }
 
     @Override

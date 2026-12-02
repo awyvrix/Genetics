@@ -17,6 +17,8 @@ public class ModSounds {
     public static final Supplier<SoundEvent> ENTER = registerSoundEvent("ui.enter");
     public static final Supplier<SoundEvent> FAIL = registerSoundEvent("ui.fail");
     public static final Supplier<SoundEvent> SUCCESS = registerSoundEvent("ui.success");
+    public static final Supplier<SoundEvent> REJECT = registerSoundEvent("ui.reject");
+    public static final Supplier<SoundEvent> REJECT_LETHAL = registerSoundEvent("ui.reject_lethal");
 
     private static Supplier<SoundEvent> registerSoundEvent(String name) {
         ResourceLocation id = ResourceLocation.fromNamespaceAndPath(Genetics.MOD_ID, name);

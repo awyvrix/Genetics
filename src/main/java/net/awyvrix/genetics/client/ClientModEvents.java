@@ -1,23 +1,29 @@
 package net.awyvrix.genetics.client;
 
+import com.google.common.base.Suppliers;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.awyvrix.genetics.Genetics;
 import net.awyvrix.genetics.client.particles.ChamberBubble;
 import net.awyvrix.genetics.client.particles.ModParticles;
-import net.awyvrix.genetics.content.blocks.bloodHolder.BloodHolderRenderer;
+import net.awyvrix.genetics.content.blocks.bloodTray.BloodTrayItemRenderer;
+import net.awyvrix.genetics.content.blocks.bloodTray.BloodTrayRenderer;
+import net.awyvrix.genetics.content.blocks.centrifuge.CentrifugeItemRenderer;
 import net.awyvrix.genetics.content.blocks.centrifuge.CentrifugeRenderer;
+import net.awyvrix.genetics.content.blocks.cloner.ClonerItemRenderer;
 import net.awyvrix.genetics.content.blocks.cloner.ClonerRenderer;
 import net.awyvrix.genetics.content.blocks.incubator.IncubatorRenderer;
+import net.awyvrix.genetics.content.blocks.sequencer.SequencerItemRenderer;
 import net.awyvrix.genetics.content.blocks.sequencer.SequencerRenderer;
-import net.awyvrix.genetics.content.data.ModDataComponents;
-import net.awyvrix.genetics.content.data.samples.BloodSample;
 import net.awyvrix.genetics.content.inits.ModBlockEntities;
 import net.awyvrix.genetics.content.inits.ModItems;
 import net.awyvrix.genetics.content.renderer.EarsModel;
 import net.awyvrix.genetics.content.renderer.PlayerLayer;
+import net.awyvrix.genetics.data.ModDataComponents;
+import net.awyvrix.genetics.data.samples.BloodSample;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.player.PlayerRenderer;
 import net.minecraft.client.resources.PlayerSkin;
@@ -25,6 +31,7 @@ import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.FastColor;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
@@ -34,6 +41,10 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.*;
+import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
+import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
+
+import java.util.function.Supplier;
 
 import static net.awyvrix.genetics.Genetics.MOD_ID;
 
@@ -60,7 +71,7 @@ public class ClientModEvents {
         event.registerBlockEntityRenderer(ModBlockEntities.CLONER.get(), ClonerRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.SEQUENCER.get(), SequencerRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.INCUBATOR.get(), IncubatorRenderer::new);
-        event.registerBlockEntityRenderer(ModBlockEntities.BLOOD_HOLDER.get(), BloodHolderRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.BLOOD_TRAY.get(), BloodTrayRenderer::new);
     }
 
     @SubscribeEvent
@@ -72,7 +83,9 @@ public class ClientModEvents {
         event.register(ModelResourceLocation.standalone(
                 ResourceLocation.fromNamespaceAndPath(Genetics.MOD_ID, "misc/amethyst")));
         event.register(ModelResourceLocation.standalone(
-                ResourceLocation.fromNamespaceAndPath(Genetics.MOD_ID, "block/tech/incubator_connection")));
+                ResourceLocation.fromNamespaceAndPath(Genetics.MOD_ID, "misc/slot")));
+        event.register(ModelResourceLocation.standalone(
+                ResourceLocation.fromNamespaceAndPath(Genetics.MOD_ID, "misc/incubator_connection")));
     }
 
     @SubscribeEvent
@@ -154,5 +167,27 @@ public class ClientModEvents {
                 : sample.freshness();
 
         return 1 - Math.clamp(fresh / 100.0f, 0.0f, 1.0f);
+    }
+
+    @SubscribeEvent
+    public static void onRegisterClientExtensions(RegisterClientExtensionsEvent event) {
+        registerCustomRenderer(event, ModItems.SEQUENCER_ITEM, SequencerItemRenderer::new);
+        registerCustomRenderer(event, ModItems.BLOOD_TRAY_ITEM, BloodTrayItemRenderer::new);
+        registerCustomRenderer(event, ModItems.CLONER_ITEM, ClonerItemRenderer::new);
+        registerCustomRenderer(event, ModItems.CENTRIFUGE_ITEM, CentrifugeItemRenderer::new);
+    }
+
+    private static void registerCustomRenderer(
+            RegisterClientExtensionsEvent event,
+            Supplier<? extends Item> item,
+            Supplier<BlockEntityWithoutLevelRenderer> rendererFactory
+    ) {
+        Supplier<BlockEntityWithoutLevelRenderer> memoized = Suppliers.memoize(rendererFactory::get);
+        event.registerItem(new IClientItemExtensions() {
+            @Override
+            public BlockEntityWithoutLevelRenderer getCustomRenderer() {
+                return memoized.get();
+            }
+        }, item.get());
     }
 }

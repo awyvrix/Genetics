@@ -1,7 +1,6 @@
 {
 	"format_version": "1.9.0",
 	"credit": "Made with Blockbench by Awyvrix; JAW Open Asset License",
-	"render_type": "minecraft:translucent",
 	"texture_size": [8, 8],
 	"textures": {
 		"2": "genetics:misc/blood",

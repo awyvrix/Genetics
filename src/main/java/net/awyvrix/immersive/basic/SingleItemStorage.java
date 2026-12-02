@@ -83,4 +83,8 @@ public class SingleItemStorage implements Storage<ItemStack>, PersistentData<Ite
         this.stack = value.copy();
         this.isDirty = false;
     }
+
+    public Item validItem() {
+        return validItem;
+    }
 }

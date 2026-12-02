@@ -1,6 +1,6 @@
 package net.awyvrix.genetics.registry;
 
-import net.awyvrix.genetics.content.data.custom.GeneType;
+import net.awyvrix.genetics.data.custom.GeneType;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 
