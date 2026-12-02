@@ -49,7 +49,7 @@ public final class GenesManager {
                         }
                     }
 
-                    if (geneEffect.context(entity)) {
+                    if (geneEffect.context(ctx)) {
                         geneEffect.tick(ctx);
                     }
                 }

@@ -3,6 +3,7 @@ package net.awyvrix.genetics.genetics.custom;
 import net.awyvrix.genetics.Genetics;
 import net.awyvrix.genetics.data.custom.GeneValue;
 import net.awyvrix.genetics.genetics.Gene;
+import net.awyvrix.genetics.genetics.GeneticsContext;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
@@ -18,7 +19,9 @@ public class Speed implements Gene {
     private static final ResourceLocation MOVEMENT_EFFICIENCY = ResourceLocation.fromNamespaceAndPath(Genetics.MOD_ID, "movement_efficiency");
 
     @Override
-    public void apply(LivingEntity entity, GeneValue gene) {
+    public void apply(GeneticsContext ctx) {
+        LivingEntity entity = ctx.entity();
+        GeneValue gene = ctx.gene();
         double spd = (double) gene.purity() / 200;
         double efc = (double) gene.purity() / 100;
 
@@ -38,11 +41,9 @@ public class Speed implements Gene {
     }
 
     @Override
-    public void tick(Level level, LivingEntity entity, GeneValue gene) {
-    }
-
-    @Override
-    public void remove(LivingEntity entity, GeneValue gene) {
+    public void remove(GeneticsContext ctx) {
+        LivingEntity entity = ctx.entity();
+        GeneValue gene = ctx.gene();
         if (gene.expressesAllele("a")) {
             setModifier(entity, Attributes.MOVEMENT_SPEED, MOVEMENT_SPEED, false);
         }
@@ -59,7 +60,7 @@ public class Speed implements Gene {
     }
 
     @Override
-    public boolean context(LivingEntity entity) {
+    public boolean context(GeneticsContext ctx) {
         return false;
     }
 

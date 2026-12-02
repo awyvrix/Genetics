@@ -60,7 +60,8 @@ public class Anthro implements Gene {
     }
 
     @Override
-    public boolean context(LivingEntity entity) {
+    public boolean context(GeneticsContext ctx) {
+        LivingEntity entity = ctx.entity();
         MobEffectInstance instance = entity.getEffect(MobEffects.REGENERATION);
         MobEffectInstance instance2 = entity.getEffect(MobEffects.DAMAGE_RESISTANCE);
 

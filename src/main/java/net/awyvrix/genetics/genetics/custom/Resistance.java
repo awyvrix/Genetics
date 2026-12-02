@@ -3,6 +3,7 @@ package net.awyvrix.genetics.genetics.custom;
 import net.awyvrix.genetics.Genetics;
 import net.awyvrix.genetics.data.custom.GeneValue;
 import net.awyvrix.genetics.genetics.Gene;
+import net.awyvrix.genetics.genetics.GeneticsContext;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
@@ -20,7 +21,9 @@ public class Resistance implements Gene {
     private static final ResourceLocation KNOCKBACK_RESISTANCE = ResourceLocation.fromNamespaceAndPath(Genetics.MOD_ID, "knockback_resistance");
 
     @Override
-    public void apply(LivingEntity entity, GeneValue gene) {
+    public void apply(GeneticsContext ctx) {
+        LivingEntity entity = ctx.entity();
+        GeneValue gene = ctx.gene();
         double arm = mapValue(0, 8, gene.purity());
         double tgh = mapValue(0, 3, gene.purity());
         double kcb = mapValue(0, 20, gene.purity());
@@ -50,10 +53,9 @@ public class Resistance implements Gene {
     }
 
     @Override
-    public void tick(Level level, LivingEntity entity, GeneValue gene) {}
-
-    @Override
-    public void remove(LivingEntity entity, GeneValue gene) {
+    public void remove(GeneticsContext ctx) {
+        LivingEntity entity = ctx.entity();
+        GeneValue gene = ctx.gene();
         if (gene.expressesAllele("a")) {
             setModifier(entity, Attributes.ARMOR, ARMOR, false);
         }
@@ -79,7 +81,7 @@ public class Resistance implements Gene {
     }
 
     @Override
-    public boolean context(LivingEntity entity) {
+    public boolean context(GeneticsContext ctx) {
         return false;
     }
 

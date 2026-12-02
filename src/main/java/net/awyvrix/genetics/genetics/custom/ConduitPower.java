@@ -28,8 +28,8 @@ public class ConduitPower implements Gene {
     }
 
     @Override
-    public boolean context(LivingEntity entity) {
-        MobEffectInstance instance = entity.getEffect(MobEffects.NIGHT_VISION);
+    public boolean context(GeneticsContext ctx) {
+        MobEffectInstance instance = ctx.entity().getEffect(MobEffects.NIGHT_VISION);
 
         if (instance != null) return instance.endsWithin(300);
         return true;

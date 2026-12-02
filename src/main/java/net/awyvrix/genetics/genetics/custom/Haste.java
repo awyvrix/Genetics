@@ -4,6 +4,7 @@ import net.awyvrix.genetics.Genetics;
 import net.awyvrix.genetics.content.processing.incubation.IncubationConditions;
 import net.awyvrix.genetics.data.custom.GeneValue;
 import net.awyvrix.genetics.genetics.Gene;
+import net.awyvrix.genetics.genetics.GeneticsContext;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -17,7 +18,9 @@ public class Haste implements Gene {
     private static final ResourceLocation MINING_EFFICIENCY = ResourceLocation.fromNamespaceAndPath(Genetics.MOD_ID, "burning_time");
 
     @Override
-    public void apply(LivingEntity entity, GeneValue gene) {
+    public void apply(GeneticsContext ctx) {
+        LivingEntity entity = ctx.entity();
+        GeneValue gene = ctx.gene();
         double spd = (double) gene.purity() / 25;
 
         if (gene.expressesAllele("a")) {
@@ -32,11 +35,9 @@ public class Haste implements Gene {
     }
 
     @Override
-    public void tick(Level level, LivingEntity entity, GeneValue gene) {
-    }
-
-    @Override
-    public void remove(LivingEntity entity, GeneValue gene) {
+    public void remove(GeneticsContext ctx) {
+        LivingEntity entity = ctx.entity();
+        GeneValue gene = ctx.gene();
         if (gene.expressesAllele("a")) {
             setModifier(entity, Attributes.MINING_EFFICIENCY, MINING_EFFICIENCY, false);
         }
@@ -49,7 +50,7 @@ public class Haste implements Gene {
     }
 
     @Override
-    public boolean context(LivingEntity entity) {
+    public boolean context(GeneticsContext ctx) {
         return false;
     }
 

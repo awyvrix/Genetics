@@ -2,6 +2,7 @@ package net.awyvrix.genetics.genetics.custom;
 
 import net.awyvrix.genetics.data.custom.GeneValue;
 import net.awyvrix.genetics.genetics.Gene;
+import net.awyvrix.genetics.genetics.GeneticsContext;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -13,22 +14,19 @@ import static net.awyvrix.genetics.util.EffectUtil.applyEffect;
 public class DolphinGrace implements Gene {
 
     @Override
-    public void apply(LivingEntity entity, GeneValue gene) {}
-
-    @Override
-    public void tick(Level level, LivingEntity entity, GeneValue gene) {
-        applyEffect(entity, MobEffects.DOLPHINS_GRACE, 1, gene.purity() >= 100);
-        applyEffect(entity, MobEffects.DOLPHINS_GRACE, 0, gene.purity() >= 65);
+    public void tick(GeneticsContext ctx) {
+        applyEffect(ctx.entity(), MobEffects.DOLPHINS_GRACE, 1, ctx.purity() >= 100);
+        applyEffect(ctx.entity(), MobEffects.DOLPHINS_GRACE, 0, ctx.purity() >= 65);
     }
 
     @Override
-    public void remove(LivingEntity entity, GeneValue gene) {
-        entity.removeEffect(MobEffects.NIGHT_VISION);
+    public void remove(GeneticsContext ctx) {
+        ctx.entity().removeEffect(MobEffects.NIGHT_VISION);
     }
 
     @Override
-    public boolean context(LivingEntity entity) {
-        MobEffectInstance instance = entity.getEffect(MobEffects.NIGHT_VISION);
+    public boolean context(GeneticsContext ctx) {
+        MobEffectInstance instance = ctx.entity().getEffect(MobEffects.NIGHT_VISION);
 
         if (instance != null) return instance.endsWithin(300);
         return true;

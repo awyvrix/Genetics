@@ -26,9 +26,6 @@ import java.util.Map;
 public class Cat implements Gene {
 
     @Override
-    public void apply(GeneticsContext ctx) {}
-
-    @Override
     public void tick(GeneticsContext ctx) {
         LivingEntity entity = ctx.entity();
         GeneticsData data = entity.getData(ModDataAttachments.GENETICS_DATA).removeGene(GeneType.CAT);

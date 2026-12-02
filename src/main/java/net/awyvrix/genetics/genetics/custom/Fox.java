@@ -7,6 +7,7 @@ import net.awyvrix.genetics.data.custom.GeneType;
 import net.awyvrix.genetics.data.custom.GeneValue;
 import net.awyvrix.genetics.data.custom.GeneticsData;
 import net.awyvrix.genetics.genetics.Gene;
+import net.awyvrix.genetics.genetics.GeneticsContext;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
@@ -25,16 +26,10 @@ import java.util.Map;
 public class Fox implements Gene {
 
     @Override
-    public void apply(LivingEntity entity, GeneValue gene) {}
-
-    @Override
-    public void tick(Level level, LivingEntity entity, GeneValue gene) {
-        GeneticsData data = entity.getData(ModDataAttachments.GENETICS_DATA);
-        Map<GeneType, GeneEntry> dna = new HashMap<>(data.dna());
-        dna.remove(GeneType.FOX);
-        remove(entity, gene);
-
-        entity.setData(ModDataAttachments.GENETICS_DATA, new GeneticsData(dna));
+    public void tick(GeneticsContext ctx) {
+        LivingEntity entity = ctx.entity();
+        GeneticsData data = entity.getData(ModDataAttachments.GENETICS_DATA).removeGene(GeneType.FOX);
+        entity.setData(ModDataAttachments.GENETICS_DATA, data);
         entity.addEffect(new MobEffectInstance(MobEffects.HARM, 1, 0, true, false, false));
 
         if (entity instanceof ServerPlayer player) {
@@ -47,7 +42,8 @@ public class Fox implements Gene {
     }
 
     @Override
-    public void remove(LivingEntity player, GeneValue gene) {
+    public void remove(GeneticsContext ctx) {
+        if (!(ctx.entity() instanceof ServerPlayer player)) return;
         player.playSound(ModSounds.REJECT.get());
     }
 

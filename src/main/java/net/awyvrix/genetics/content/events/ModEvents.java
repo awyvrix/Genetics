@@ -128,11 +128,10 @@ public final class ModEvents {
         if (event.getLevel().isClientSide()) return;
         Player player = event.getEntity();
 
-        if (!player.isShiftKeyDown()) return;
         if (player.getCooldowns().isOnCooldown(ModItems.SYRINGE.get())) return;
         ItemStack stack = event.getItemStack();
 
-        if (stack.is(ModItems.SYRINGE)) {
+        if (stack.is(ModItems.SYRINGE) && player.isShiftKeyDown()) {
             BloodSample sample = stack.get(ModDataComponents.BLOOD_SAMPLE);
             ItemStack syringe = new ItemStack(ModItems.SYRINGE.get());
             long gameTime = player.level().getGameTime();
@@ -152,19 +151,21 @@ public final class ModEvents {
                 ModTriggers.FLAG.get().trigger((ServerPlayer) player, "blood_take");
                 player.setItemInHand(InteractionHand.MAIN_HAND, syringe);
                 player.getCooldowns().addCooldown(ModItems.SYRINGE.get(), 20);
+                event.setCanceled(true);
+                event.setCancellationResult(InteractionResult.SUCCESS);
             }
-            event.setCanceled(true);
-            event.setCancellationResult(InteractionResult.SUCCESS);
 
-        } if (stack.is(ModItems.INJECT_SYRINGE)) {
+        } if (stack.is(ModItems.INJECT_SYRINGE) && !player.isShiftKeyDown()) {
             if (stack.has(ModDataComponents.MATRIX_SAMPLE)) {
-                if (entity instanceof ServerPlayer) return;
-                if (!GeneticsConfig.INJECT_TO_OTHER_PLAYERS.get()) return;
+                if (!GeneticsConfig.INJECT_TO_OTHER_PLAYERS.get() && entity instanceof ServerPlayer) return;
                 MatrixSample matrix = stack.get(ModDataComponents.MATRIX_SAMPLE);
                 GeneticsData target = entity.getData(ModDataAttachments.GENETICS_DATA).injectMatrix(matrix);
 
                 if (entity.getType().equals(EntityType.SILVERFISH)) ModTriggers.FLAG.get().trigger((ServerPlayer) player, "lab_rat");
                 entity.setData(ModDataAttachments.GENETICS_DATA, target);
+                player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModItems.SYRINGE.get()));
+                event.setCanceled(true);
+                event.setCancellationResult(InteractionResult.SUCCESS);
             }
         }
     }

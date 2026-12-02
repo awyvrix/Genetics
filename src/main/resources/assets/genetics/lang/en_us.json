@@ -94,8 +94,8 @@
   "advancements.genetics.modifiable.title": "Modifiable",
   "advancements.genetics.modifiable.description": "Inject a Gene",
 
-  "advancements.genetics.biologically_perfict.title": "Biologically Perfect",
-  "advancements.genetics.biologically_perfict.description": "Inject a Gene with 100% purity",
+  "advancements.genetics.perfect.title": "Biologically Perfect",
+  "advancements.genetics.perfect.description": "Inject a Gene with 100% purity",
 
   "advancements.genetics.reverser.title": "Reverser",
   "advancements.genetics.reverser.description": "Remove a Gene from your organism by injecting same Gene with negative purity",

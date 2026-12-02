@@ -3,6 +3,7 @@ package net.awyvrix.genetics.genetics.custom;
 import net.awyvrix.genetics.Genetics;
 import net.awyvrix.genetics.data.custom.GeneValue;
 import net.awyvrix.genetics.genetics.Gene;
+import net.awyvrix.genetics.genetics.GeneticsContext;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -24,7 +25,9 @@ public class Strength implements Gene {
     private static final ResourceLocation ATTACK_DAMAGE = ResourceLocation.fromNamespaceAndPath(Genetics.MOD_ID, "attack_damage");
 
     @Override
-    public void apply(LivingEntity entity, GeneValue gene) {
+    public void apply(GeneticsContext ctx) {
+        LivingEntity entity = ctx.entity();
+        GeneValue gene = ctx.gene();
         double max = gene.expressesAllele("a") ? 2 :
                 gene.expressesAllele("b") ? 3 :
                 gene.expressesAllele("c") ? 4 :
@@ -35,17 +38,14 @@ public class Strength implements Gene {
     }
 
     @Override
-    public void tick(Level level, LivingEntity entity, GeneValue gene) {
-        
-    }
-
-    @Override
-    public void remove(LivingEntity entity, GeneValue gene) {
+    public void remove(GeneticsContext ctx) {
+        LivingEntity entity = ctx.entity();
         entity.removeEffect(MobEffects.DAMAGE_BOOST);
     }
 
     @Override
-    public boolean context(LivingEntity entity) {
+    public boolean context(GeneticsContext ctx) {
+        LivingEntity entity = ctx.entity();
         MobEffectInstance instance = entity.getEffect(MobEffects.DAMAGE_BOOST);
         MobEffectInstance instanceBad = entity.getEffect(MobEffects.WEAKNESS);
 
@@ -67,23 +67,5 @@ public class Strength implements Gene {
     @Override
     public Component description() {
         return Component.translatable("gene.genetics.strength.description");
-    }
-
-    public void addEffect(LivingEntity entity, int purity, Set<String> type) {
-        Holder<MobEffect> defaultEffect = purity >= 35 ? null : MobEffects.WEAKNESS;
-        int level = purity == 100 ? 1 : 0;
-
-        if (type.contains("a")) {
-            applyEffect(entity, defaultEffect, level-1);
-        }
-        if (type.contains("b")) {
-            applyEffect(entity, defaultEffect, level);
-        }
-        if (type.contains("c")) {
-            applyEffect(entity, MobEffects.HUNGER, level);
-        }
-        if (type.contains("d")) {
-            applyEffect(entity, defaultEffect, level+1);
-        }
     }
 }

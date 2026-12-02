@@ -6,6 +6,7 @@ import net.awyvrix.genetics.data.custom.GeneType;
 import net.awyvrix.genetics.data.custom.GeneValue;
 import net.awyvrix.genetics.data.custom.GeneticsData;
 import net.awyvrix.genetics.genetics.Gene;
+import net.awyvrix.genetics.genetics.GeneticsContext;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -30,22 +31,18 @@ public class FireResistance implements Gene {
     private static final ResourceLocation BURNING_TIME = ResourceLocation.fromNamespaceAndPath(Genetics.MOD_ID, "burning_time");
 
     @Override
-    public void apply(LivingEntity entity, GeneValue gene) {
-        setModifier(entity, Attributes.BURNING_TIME, BURNING_TIME, -((double) gene.purity() / 100));
+    public void apply(GeneticsContext ctx) {
+        setModifier(ctx.entity(), Attributes.BURNING_TIME, BURNING_TIME, -((double) ctx.purity() / 100));
     }
 
     @Override
-    public void tick(Level level, LivingEntity entity, GeneValue gene) {
+    public void remove(GeneticsContext ctx) {
+        setModifier(ctx.entity(), Attributes.BURNING_TIME, BURNING_TIME, false);
     }
 
     @Override
-    public void remove(LivingEntity entity, GeneValue gene) {
-        setModifier(entity, Attributes.BURNING_TIME, BURNING_TIME, false);
-    }
-
-    @Override
-    public boolean context(LivingEntity entity) {
-        MobEffectInstance instance = entity.getEffect(MobEffects.FIRE_RESISTANCE);
+    public boolean context(GeneticsContext ctx) {
+        MobEffectInstance instance = ctx.entity().getEffect(MobEffects.FIRE_RESISTANCE);
 
         if (instance != null) return instance.endsWithin(300);
         return true;

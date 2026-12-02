@@ -2,6 +2,7 @@ package net.awyvrix.genetics.genetics.custom;
 
 import net.awyvrix.genetics.data.custom.GeneValue;
 import net.awyvrix.genetics.genetics.Gene;
+import net.awyvrix.genetics.genetics.GeneticsContext;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.effect.MobEffect;
@@ -18,20 +19,21 @@ import static net.awyvrix.genetics.util.EffectUtil.applyEffect;
 public class Regeneration implements Gene {
 
     @Override
-    public void apply(LivingEntity entity, GeneValue gene) {}
-
-    @Override
-    public void tick(Level level, LivingEntity entity, GeneValue gene) {
+    public void tick(GeneticsContext ctx) {
+        LivingEntity entity = ctx.entity();
+        GeneValue gene = ctx.gene();
         addEffect(entity, gene.purity(), gene.getDominant());
     }
 
     @Override
-    public void remove(LivingEntity entity, GeneValue gene) {
+    public void remove(GeneticsContext ctx) {
+        LivingEntity entity = ctx.entity();
         entity.removeEffect(MobEffects.REGENERATION);
     }
 
     @Override
-    public boolean context(LivingEntity entity) {
+    public boolean context(GeneticsContext ctx) {
+        LivingEntity entity = ctx.entity();
         MobEffectInstance instance = entity.getEffect(MobEffects.REGENERATION);
         MobEffectInstance instanceBad = entity.getEffect(MobEffects.HUNGER);
 

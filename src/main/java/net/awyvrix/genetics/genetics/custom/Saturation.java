@@ -5,6 +5,7 @@ import net.awyvrix.genetics.data.custom.GeneType;
 import net.awyvrix.genetics.data.custom.GeneValue;
 import net.awyvrix.genetics.data.custom.GeneticsData;
 import net.awyvrix.genetics.genetics.Gene;
+import net.awyvrix.genetics.genetics.GeneticsContext;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -22,19 +23,7 @@ import static net.awyvrix.genetics.util.MathUtil.mapValue;
 public class Saturation implements Gene {
 
     @Override
-    public void apply(LivingEntity entity, GeneValue gene) {
-    }
-
-    @Override
-    public void tick(Level level, LivingEntity entity, GeneValue gene) {
-    }
-
-    @Override
-    public void remove(LivingEntity entity, GeneValue gene) {
-    }
-
-    @Override
-    public boolean context(LivingEntity entity) {
+    public boolean context(GeneticsContext ctx) {
         return false;
     }
 

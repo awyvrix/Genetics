@@ -17,23 +17,23 @@ public interface Gene {
     /**
      * Called once when gene injected
      */
-    void apply(GeneticsContext ctx);
+    default void apply(GeneticsContext ctx) {}
 
     /**
      * What will happen every gene tick
      * @ (gene tick = 20 minecraft ticks = 1 second)
      */
-    void tick(GeneticsContext ctx);
+    default void tick(GeneticsContext ctx) {}
 
     /**
      * What will happen when gene removed
      */
-    void remove(GeneticsContext ctx);
+    default void remove(GeneticsContext ctx) {}
 
     /**
      * When gene should call tick method
      */
-    default boolean context(LivingEntity entity) {
+    default boolean context(GeneticsContext ctx) {
         return true;
     }
 

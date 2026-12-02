@@ -1,5 +1,5 @@
 {
-  "parent": "genetics:get_gene",
+  "parent": "genetics:get_matrix",
   "display": {
     "icon": {
       "id": "genetics:inject_syringe"
