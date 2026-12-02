@@ -2,9 +2,7 @@ package net.awyvrix.genetics.genetics.custom;
 
 import net.awyvrix.genetics.content.sounds.ModSounds;
 import net.awyvrix.genetics.data.ModDataAttachments;
-import net.awyvrix.genetics.data.custom.GeneEntry;
 import net.awyvrix.genetics.data.custom.GeneType;
-import net.awyvrix.genetics.data.custom.GeneValue;
 import net.awyvrix.genetics.data.custom.GeneticsData;
 import net.awyvrix.genetics.genetics.Gene;
 import net.awyvrix.genetics.genetics.GeneticsContext;
@@ -18,10 +16,6 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.level.Level;
-
-import java.util.HashMap;
-import java.util.Map;
 
 public class Fox implements Gene {
 

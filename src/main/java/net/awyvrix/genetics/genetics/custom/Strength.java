@@ -4,21 +4,16 @@ import net.awyvrix.genetics.Genetics;
 import net.awyvrix.genetics.data.custom.GeneValue;
 import net.awyvrix.genetics.genetics.Gene;
 import net.awyvrix.genetics.genetics.GeneticsContext;
-import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.level.Level;
 
 import java.util.Map;
-import java.util.Set;
 
 import static net.awyvrix.genetics.util.AttributeUtil.setModifier;
-import static net.awyvrix.genetics.util.EffectUtil.applyEffect;
 import static net.awyvrix.genetics.util.MathUtil.mapValue;
 
 public class Strength implements Gene {

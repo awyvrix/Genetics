@@ -5,7 +5,8 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
-import static net.awyvrix.genetics.Genetics.*;
+import static net.awyvrix.genetics.Genetics.MOD_ID;
+import static net.awyvrix.genetics.Genetics.genesManager;
 
 @EventBusSubscriber(modid = MOD_ID)
 public final class ServerEvents {
