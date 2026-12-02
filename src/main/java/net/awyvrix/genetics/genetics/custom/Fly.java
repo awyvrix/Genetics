@@ -3,7 +3,6 @@ package net.awyvrix.genetics.genetics.custom;
 import net.awyvrix.genetics.Genetics;
 import net.awyvrix.genetics.data.ModDataAttachments;
 import net.awyvrix.genetics.data.custom.GeneType;
-import net.awyvrix.genetics.data.custom.GeneValue;
 import net.awyvrix.genetics.data.custom.GeneticsData;
 import net.awyvrix.genetics.genetics.Gene;
 import net.awyvrix.genetics.genetics.GeneticsContext;
@@ -11,8 +10,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.common.NeoForgeMod;
 
 import java.util.HashMap;

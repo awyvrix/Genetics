@@ -8,7 +8,6 @@ import net.awyvrix.genetics.genetics.GeneticsContext;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.level.Level;
 
 import java.util.Map;
 
