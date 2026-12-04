@@ -17,8 +17,9 @@ public class GuiUtil {
         } else {
             for (int i = 0; i < genes.size(); i++) {
                 GeneValue gene = genes.get(i);
-                String type = gene.type().getSerializedName();
 
+                if (gene.type() == null) continue;
+                String type = gene.type().getSerializedName();
 
                 Allele first = gene.allele().first();
                 Allele second = gene.allele().second();

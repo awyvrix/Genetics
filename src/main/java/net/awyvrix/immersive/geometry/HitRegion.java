@@ -1,7 +1,9 @@
 package net.awyvrix.immersive.geometry;
 
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
@@ -30,6 +32,10 @@ public record HitRegion(Set<VoxelShape> shapes, Vec3 center) {
                     box.contains(localHit.x(), localHit.y(), localHit.z()))) return true;
         }
         return false;
+    }
+
+    public static Vec3 toLocal(BlockHitResult hit, BlockPos pos) {
+        return hit.getLocation().subtract(Vec3.atLowerCornerOf(pos));
     }
 
     public static HitRegion box(double x1, double y1, double z1, double x2, double y2, double z2) {

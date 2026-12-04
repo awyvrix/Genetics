@@ -1,5 +1,8 @@
 package net.awyvrix.genetics.genetics.custom;
 
+import net.awyvrix.genetics.content.processing.incubation.IncubationConditions;
+import net.awyvrix.genetics.content.processing.incubation.IncubationDirection;
+import net.awyvrix.genetics.content.processing.incubation.IncubationPrimalValue;
 import net.awyvrix.genetics.content.sounds.ModSounds;
 import net.awyvrix.genetics.data.ModDataAttachments;
 import net.awyvrix.genetics.data.custom.GeneType;
@@ -16,6 +19,8 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
+
+import java.util.Map;
 
 public class Fox implements Gene {
 
@@ -42,7 +47,29 @@ public class Fox implements Gene {
     }
 
     @Override
-    public Component description() {
-        return Component.translatable("gene.genetics.fox.description");
+    public Map<String, Double> alleles() {
+        return Map.of(
+                "a", 100.0
+        );
+    }
+
+    @Override
+    public IncubationConditions incubationConditions() {
+        return new IncubationConditions(2, 3, 1);
+    }
+
+    @Override
+    public IncubationDirection direction() {
+        return IncubationDirection.DECREASE;
+    }
+
+    @Override
+    public IncubationPrimalValue incubationPrimalValue() {
+        return IncubationPrimalValue.TEMP;
+    }
+
+    @Override
+    public String description() {
+        return "gene.genetics.fox.description";
     }
 }

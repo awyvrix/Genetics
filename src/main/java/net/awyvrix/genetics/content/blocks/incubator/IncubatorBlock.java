@@ -41,7 +41,8 @@ public class IncubatorBlock extends Block implements EntityBlock, BlackOutline {
     public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
     public static final VoxelShape SHAPE = Stream.of(
             Block.box(3, 3, 3, 13, 13, 13),
-            Block.box(2, 0, 2, 14, 3, 14)
+            Block.box(2, 0, 2, 14, 3, 14),
+            Block.box(6, 3, 2.8, 10, 6, 3)
     ).reduce((v1, v2) -> Shapes.join(v1, v2, BooleanOp.OR)).get();
 
     public IncubatorBlock(Properties props) {
@@ -87,7 +88,7 @@ public class IncubatorBlock extends Block implements EntityBlock, BlackOutline {
 
     @Override
     public VoxelShape getShape(BlockState state, BlockGetter getter, BlockPos pos, CollisionContext context) {
-        return SHAPE;
+        return rotateShape(state.getValue(FACING), SHAPE);
     }
 
     @Override

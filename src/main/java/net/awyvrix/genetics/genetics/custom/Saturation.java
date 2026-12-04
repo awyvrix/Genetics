@@ -1,5 +1,8 @@
 package net.awyvrix.genetics.genetics.custom;
 
+import net.awyvrix.genetics.content.processing.incubation.IncubationConditions;
+import net.awyvrix.genetics.content.processing.incubation.IncubationDirection;
+import net.awyvrix.genetics.content.processing.incubation.IncubationPrimalValue;
 import net.awyvrix.genetics.data.ModDataAttachments;
 import net.awyvrix.genetics.data.custom.GeneType;
 import net.awyvrix.genetics.data.custom.GeneValue;
@@ -7,7 +10,6 @@ import net.awyvrix.genetics.data.custom.GeneticsData;
 import net.awyvrix.genetics.genetics.Gene;
 import net.awyvrix.genetics.genetics.GeneticsContext;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.ItemStack;
@@ -35,8 +37,23 @@ public class Saturation implements Gene {
     }
 
     @Override
-    public Component description() {
-        return Component.translatable("gene.genetics.saturation.description");
+    public IncubationConditions incubationConditions() {
+        return new IncubationConditions(6, 7, 5);
+    }
+
+    @Override
+    public IncubationDirection direction() {
+        return IncubationDirection.INCREASE;
+    }
+
+    @Override
+    public IncubationPrimalValue incubationPrimalValue() {
+        return IncubationPrimalValue.PH;
+    }
+
+    @Override
+    public String description() {
+        return "gene.genetics.saturation.description";
     }
 
     @Override
@@ -49,8 +66,8 @@ public class Saturation implements Gene {
                     GeneticsData data = player.getData(ModDataAttachments.GENETICS_DATA);
                     FoodProperties foodProperties = itemStack.get(DataComponents.FOOD);
 
-                    if (!data.contains(GeneType.FIRE_RESISTANCE)) return;
-                    GeneValue gene = data.get(GeneType.FIRE_RESISTANCE);
+                    if (!data.contains(GeneType.SATURATION)) return;
+                    GeneValue gene = data.get(GeneType.SATURATION);
                     float modifier = (float) mapValue(1, 2, gene.purity());
 
                     if (foodProperties == null) return;

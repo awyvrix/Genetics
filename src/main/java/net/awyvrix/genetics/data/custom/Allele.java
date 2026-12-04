@@ -10,4 +10,8 @@ public record Allele(String type, boolean isDominant) {
                     Codec.BOOL.fieldOf("isDominant").forGetter(Allele::isDominant)
             ).apply(instance, Allele::new)
     );
+
+    public String getSerialisedName() {
+        return isDominant ? type.toUpperCase() : type.toLowerCase();
+    }
 }

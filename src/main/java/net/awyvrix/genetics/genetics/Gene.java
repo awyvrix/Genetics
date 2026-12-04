@@ -4,7 +4,6 @@ import net.awyvrix.genetics.Genetics;
 import net.awyvrix.genetics.content.processing.incubation.*;
 import net.awyvrix.genetics.data.custom.GeneType;
 import net.awyvrix.genetics.data.custom.GeneValue;
-import net.minecraft.network.chat.Component;
 import net.minecraft.util.RandomSource;
 import net.neoforged.bus.api.Event;
 
@@ -46,8 +45,8 @@ public interface Gene {
     /**
      * Uses for JEI
      */
-    default Component description() {
-        return Component.empty();
+    default String description() {
+        return null;
     }
 
     /**

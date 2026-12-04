@@ -6,6 +6,7 @@ import net.awyvrix.genetics.content.inits.ModItems;
 import net.awyvrix.genetics.content.inits.ModTriggers;
 import net.awyvrix.genetics.content.sounds.ModSounds;
 import net.awyvrix.genetics.util.VisualUtil;
+import net.awyvrix.immersive.basic.BasicRenderers;
 import net.awyvrix.immersive.basic.Elements;
 import net.awyvrix.immersive.basic.SingleItemStorage;
 import net.awyvrix.immersive.basic.SingleItemTransfer;
@@ -18,10 +19,12 @@ import net.awyvrix.immersive.elements.SlotElement;
 import net.awyvrix.immersive.geometry.HitRegion;
 import net.awyvrix.immersive.management.PersistenceManager;
 import net.awyvrix.immersive.management.SyncManager;
+import net.awyvrix.immersive.renderer.data.HoverResult;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
@@ -42,23 +45,31 @@ public class ClonerBE extends BlockEntity implements ImmersiveLayoutProvider {
 
     private final ImmersiveLayout layout = ImmersiveLayout.builder()
             .add(Elements.button(getId("process"))
-                    .region(HitRegion.box(7, 2, 3.75, 9, 5, 6))
-                    .onClick(this::process))
+                    .region(HitRegion.box(6.9, 1.8, 4.8, 9.1, 5.2, 5.2))
+                    .hoverInfo(c -> new HoverResult(Component.translatable("immersive.gui.process"), true))
+                    .onClick(this::process)
+                    .render(c -> BasicRenderers.renderOutline(c, this)))
 
             .add(Elements.<ItemStack>slot(getId("crystal"))
                     .region(HitRegion.box(5, 6.25, 6.25, 11, 9.75, 9.75))
+                    .hoverInfo(c -> new HoverResult(Component.translatable("immersive.gui.crystal"), true))
                     .storage(new SingleItemStorage(getId("crystal"), Items.AMETHYST_SHARD))
-                    .handler(SingleItemTransfer.INSTANCE()))
+                    .handler(SingleItemTransfer.INSTANCE())
+                    .render(c -> BasicRenderers.renderOutline(c, this)))
 
             .add(Elements.<ItemStack>slot(getId("matrix_sample"))
                     .region(HitRegion.box(11, 2.25, 6, 15.75, 10, 10))
+                    .hoverInfo(c -> new HoverResult(Component.translatable("immersive.gui.cloner.sample"), true))
                     .storage(new SingleItemStorage(getId("matrix_sample"), ModItems.DNA_MATRIX.get()))
-                    .handler(SingleItemTransfer.INSTANCE()))
+                    .handler(SingleItemTransfer.INSTANCE())
+                    .render(c -> BasicRenderers.renderOutline(c, this)))
 
             .add(Elements.<ItemStack>slot(getId("material"))
                     .region(HitRegion.box(0.25, 2.25, 6, 5, 10, 10))
+                    .hoverInfo(c -> new HoverResult(Component.translatable("immersive.gui.cloner.material"), true))
                     .storage(new SingleItemStorage(getId("material"), ModItems.DNA_MATRIX.get()))
-                    .handler(SingleItemTransfer.INSTANCE()))
+                    .handler(SingleItemTransfer.INSTANCE())
+                    .render(c -> BasicRenderers.renderOutline(c, this)))
             .build();
 
     public ItemInteractionResult interact(InteractionContext ctx) {

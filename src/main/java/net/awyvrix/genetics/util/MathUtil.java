@@ -1,12 +1,29 @@
 package net.awyvrix.genetics.util;
 
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 public final class MathUtil {
+    public static AABB toGlobal(AABB box, BlockPos pos) {
+        return new AABB(
+                box.minX + pos.getX(),
+                box.minY + pos.getY(),
+                box.minZ + pos.getZ(),
+
+                box.maxX + pos.getX(),
+                box.maxY + pos.getY(),
+                box.maxZ + pos.getZ());
+    }
+
+    public static double round(double value) {
+        return Math.round(value*10)/10.0;
+    }
+
     public static int getSkewedRandom(RandomSource randomSource, int max, double power) {
         double random = randomSource.nextDouble();
         double skewed = Math.pow(random, power);

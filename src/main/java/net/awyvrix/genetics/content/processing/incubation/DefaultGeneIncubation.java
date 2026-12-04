@@ -6,13 +6,13 @@ import net.awyvrix.genetics.data.custom.AllelePair;
 import net.awyvrix.genetics.data.custom.GeneType;
 import net.awyvrix.genetics.data.custom.GeneValue;
 import net.awyvrix.genetics.genetics.Gene;
+import net.awyvrix.genetics.util.MathUtil;
 import net.minecraft.util.RandomSource;
 
 import javax.annotation.Nullable;
 import java.util.Comparator;
 import java.util.List;
 
-import static net.awyvrix.genetics.Genetics.LOGGER;
 import static net.awyvrix.genetics.util.MathUtil.mapValue;
 
 public final class DefaultGeneIncubation implements Incubation {
@@ -22,6 +22,7 @@ public final class DefaultGeneIncubation implements Incubation {
 
     private double stability = 1.0;
     private double health = 100.0;
+    private double resistance;
 
     private final IncubationDirection direction;
     private final IncubationPrimalValue primalValue;
@@ -59,13 +60,10 @@ public final class DefaultGeneIncubation implements Incubation {
         primal = direction.equals(IncubationDirection.INCREASE) ? mapValue(min, max, startingPurity) : -mapValue(min, max, startingPurity);
     }
 
-    int tick = 0;
-
     @Nullable
     @Override
     public GeneValue tick(IncubationConditions conditions) {
         if (isDead || progress >= targetProgress) return null;
-        tick++;
         double aggressiveness = calculateAggressiveness(conditions);
         double speed = 1 - mapValue(0, 1, aggressiveness, 30) * (1-stability);
         progress += speed;
@@ -75,32 +73,16 @@ public final class DefaultGeneIncubation implements Incubation {
         calculateAlleles(conditions, aggressiveness);
         calculateStability();
 
-        if (tick % 10 == 0) LOGGER.info("p={} | hp={} | st={} | prt={} | agr={} | [temp={}, ph={}, hv={}], all=[{}, type={}, prf=[{}; {}]]",
-                (int) progress, (int) health, formatValue(stability), formatValue(purity), formatValue(aggressiveness),
-                formatValue(conditions.temp()), formatValue(conditions.ph()), formatValue(conditions.hv()), formatValue(allele), gene.type()
-        , formatValue(firstAlleleValue), formatValue(secondAlleleValue));
-
         if (health <= 0) isDead = true;
         if (progress >= targetProgress || isDead) return finish();
         return null;
-    }
-
-    private double formatValue(double value) {
-        return Math.round(value*10)/10.0;
-    }
-
-    private String formatValue(AllelePair value) {
-        String n = value.first().isDominant() ? value.first().type().toUpperCase() : value.first().type().toLowerCase();
-        n+= "; ";
-        n += value.second().isDominant() ? value.second().type().toUpperCase() : value.second().type().toLowerCase();
-        return n;
     }
 
     public GeneValue finish() {
         if (isDead) return new GeneValue(GeneType.FILLED, 0, new AllelePair(new Allele("a", false), new Allele("a", false)));
 
         processAlleles();
-        return new GeneValue(gene.type(), (int) Math.floor(purity * formatValue(stability)), allele);
+        return new GeneValue(gene.type(), (int) Math.floor(purity * MathUtil.round(stability)), allele);
     }
 
     private double calculateAggressiveness(IncubationConditions conditions) {
@@ -136,7 +118,7 @@ public final class DefaultGeneIncubation implements Incubation {
 
     private double mutate(IncubationConditions conditions, double allele, double aggressiveness) {
         double delta = conditions.getPrimalValue(primalValue) - primal;
-        double mutation = Math.clamp(delta / 10, -1.0, 1.0);
+        double mutation = Math.clamp(delta / 10, -1.0, 1.0)*resistance;
 
         if (random.nextIntBetweenInclusive(0, 100) < 35 - mapValue(0, 10, aggressiveness, 30)) return allele;
         return allele + mutation;
@@ -172,7 +154,6 @@ public final class DefaultGeneIncubation implements Incubation {
 
         if (value < min) return Math.max(0, 1 - (min - value) / (values.get(1) - min) * 0.7);
         if (value > max) return Math.max(0, 1 - (value - max) / (max - values.get(values.size() - 2)) * 0.7);
-
         for (int i = 0; i < values.size() - 1; i++) {
             double low = values.get(i), high = values.get(i + 1);
 
@@ -198,5 +179,45 @@ public final class DefaultGeneIncubation implements Incubation {
                         original.isDominant()
                 ))
                 .orElseThrow();
+    }
+
+    @Override
+    public double progress() {
+        return progress;
+    }
+
+    @Override
+    public double health() {
+        return health;
+    }
+
+    @Override
+    public double purity() {
+        return purity;
+    }
+
+    @Override
+    public double stability() {
+        return stability;
+    }
+
+    @Override
+    public String alleleFirst() {
+        return allele.first().getSerialisedName();
+    }
+
+    @Override
+    public double alleleFirstValue() {
+        return firstAlleleValue;
+    }
+
+    @Override
+    public String alleleSecond() {
+        return allele.second().getSerialisedName();
+    }
+
+    @Override
+    public double alleleSecondValue() {
+        return secondAlleleValue;
     }
 }

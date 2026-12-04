@@ -18,10 +18,11 @@ import net.awyvrix.genetics.genetics.Gene;
 import net.awyvrix.genetics.util.MathUtil;
 import net.awyvrix.genetics.util.TickableBE;
 import net.awyvrix.genetics.util.VisualUtil;
+import net.awyvrix.immersive.basic.BasicRenderers;
 import net.awyvrix.immersive.basic.Elements;
 import net.awyvrix.immersive.basic.SingleItemStorage;
 import net.awyvrix.immersive.basic.SingleItemTransfer;
-import net.awyvrix.immersive.core.Element;
+import net.awyvrix.immersive.core.HittableElement;
 import net.awyvrix.immersive.core.ImmersiveLayout;
 import net.awyvrix.immersive.core.ImmersiveLayoutProvider;
 import net.awyvrix.immersive.core.InteractionContext;
@@ -30,6 +31,8 @@ import net.awyvrix.immersive.elements.SlotElement;
 import net.awyvrix.immersive.geometry.HitRegion;
 import net.awyvrix.immersive.management.PersistenceManager;
 import net.awyvrix.immersive.management.SyncManager;
+import net.awyvrix.immersive.renderer.data.HoverContext;
+import net.awyvrix.immersive.renderer.data.HoverResult;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -38,6 +41,7 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtOps;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
@@ -56,137 +60,228 @@ import java.util.*;
 
 import static net.awyvrix.genetics.util.ImmersiveUtil.getId;
 
-public class IncubatorBE extends BlockEntity implements TickableBE, ImmersiveLayoutProvider {
-    private final Map<Direction, BlockPos> chambers = new HashMap<>();
 
+public class IncubatorBE extends BlockEntity implements TickableBE, ImmersiveLayoutProvider {
+    private static final int MAX_PROCESSING_TICKS = 80;
+    private static final int MAX_FINALISE_TICKS = 80;
+    private static final int DISPLAY_SYNC_INTERVAL = 5;
+
+    private static final HitRegion MATRIX_REGION = HitRegion.box(2.9, 2.9, 2.9, 13.1, 13.1, 13.1);
+
+    private final Map<Direction, BlockPos> chambers = new HashMap<>();
     private final List<MatrixSample> incubationResult = new ArrayList<>();
     private final List<IncubationBatch> batches = new ArrayList<>();
+
     private IncubationConditions conditions = IncubationConditions.DEFAULT();
     private IncubationConditions targetConditions = IncubationConditions.DEFAULT();
-    private ServerPlayer interactor = null;
+    private ServerPlayer interactor;
 
-    private int processTicks = 0;
-    private int finaliseTicks = 0;
-    private int stage = 0;
-    private boolean isLocked = false;
+    private int processTicks;
+    private int finaliseTicks;
+    private int stage;
+    private int abortProgress;
+    private int displaySyncTicks;
+    private boolean isLocked;
 
-    private final ImmersiveLayout layout = ImmersiveLayout.builder()
-            .add(Elements.button(getId("process"))
-                    .region(HitRegion.box(6.75, 2.75, 2.75, 9.25, 5.25, 3.25))
-                    .onClick(this::process))
+    private IncubationDisplayData displayData;
 
-            .add(Elements.<ItemStack>slot(getId("matrix1"))
-                    .region(HitRegion.box(2.9, 2.9, 2.9, 13.1, 13.1, 13.1))
-                    .storage(new SingleItemStorage(getId("matrix1"), ModItems.DNA_MATRIX.get()))
-                    .handler(SingleItemTransfer.INSTANCE()))
-            .add(Elements.<ItemStack>slot(getId("matrix2"))
-                    .region(HitRegion.box(2.9, 2.9, 2.9, 13.1, 13.1, 13.1))
-                    .storage(new SingleItemStorage(getId("matrix2"), ModItems.DNA_MATRIX.get()))
-                    .handler(SingleItemTransfer.INSTANCE()))
-            .add(Elements.<ItemStack>slot(getId("matrix3"))
-                    .region(HitRegion.box(2.9, 2.9, 2.9, 13.1, 13.1, 13.1))
-                    .storage(new SingleItemStorage(getId("matrix3"), ModItems.DNA_MATRIX.get()))
-                    .handler(SingleItemTransfer.INSTANCE()))
-            .add(Elements.<ItemStack>slot(getId("matrix4"))
-                    .region(HitRegion.box(2.9, 2.9, 2.9, 13.1, 13.1, 13.1))
-                    .storage(new SingleItemStorage(getId("matrix4"), ModItems.DNA_MATRIX.get()))
-                    .handler(SingleItemTransfer.INSTANCE()))
+    private final ImmersiveLayout layout = createLayout();
 
-
-            .add(Elements.button(getId("temperature_up"))
-                    .region(HitRegion.box(12, 2, 1.75, 14, 3, 2.125))
-                    .onClick(c -> changeValue(c, IncubationPrimalValue.TEMP, 1, -10, 10)))
-
-            .add(Elements.button(getId("temperature_down"))
-                    .region(HitRegion.box(12, 0, 1.75, 14, 1, 2.125))
-                    .onClick(c -> changeValue(c, IncubationPrimalValue.TEMP, -1, -10, 10)))
-
-
-            .add(Elements.button(getId("ph_up"))
-                    .region(HitRegion.box(7, 2, 1.75, 9, 3, 2.125))
-                    .onClick(c -> changeValue(c, IncubationPrimalValue.PH, 1, 0, 10)))
-
-            .add(Elements.button(getId("ph_down"))
-                    .region(HitRegion.box(7, 0, 1.75, 9, 1, 2.125))
-                    .onClick(c -> changeValue(c, IncubationPrimalValue.PH, -1, 0, 10)))
-
-
-            .add(Elements.button(getId("hv_up"))
-                    .region(HitRegion.box(2, 2, 1.75, 4, 3, 2.125))
-                    .onClick(c -> changeValue(c, IncubationPrimalValue.HV, 1, 0, 10)))
-
-            .add(Elements.button(getId("hv_down"))
-                    .region(HitRegion.box(2, 0, 1.75, 4, 1, 2.125))
-                    .onClick(c -> changeValue(c, IncubationPrimalValue.HV, -1, 0, 10)))
-            .build();
-
-    private double formatValue(double value) {
-        return Math.round(value*10)/10.0;
+    public IncubatorBE(BlockPos pos, BlockState state) {
+        super(ModBlockEntities.INCUBATOR.get(), pos, state);
     }
 
-    public void changeValue(InteractionContext ctx, IncubationPrimalValue value, double d, int min, int max) {
-        if (ctx.isClientSide()) return;
-        if (ctx.player().isShiftKeyDown()) d /= 10;
-        targetConditions = targetConditions.setPrimalValue(value, formatValue(changeValue(targetConditions.getPrimalValue(value), d, min, max)));
-        ctx.player().displayClientMessage(Component.literal(value.name() + ": " +
-                targetConditions.getPrimalValue(value)).withStyle(ChatFormatting.DARK_AQUA), true);
+    // Layout
+    private ImmersiveLayout createLayout() {
+        return ImmersiveLayout.builder()
+                .add(Elements.button(getId("process"))
+                        .region(HitRegion.box(6.75, 2.75, 2.75, 9.25, 5.25, 3.25))
+                        .hoverInfo(this::display)
+                        .onClick(this::process)
+                        .render(c -> BasicRenderers.renderOutline(c, this)))
+
+                .add(matrixSlot("matrix1"))
+                .add(matrixSlot("matrix2"))
+                .add(matrixSlot("matrix3"))
+                .add(matrixSlot("matrix4"))
+
+                .add(valueButton("temperature_up",
+                        HitRegion.box(12, 2, 1.75, 14, 3, 2.125),
+                        IncubationPrimalValue.TEMP, 1, -10, 10)
+                        .hoverInfo(c -> new HoverResult(Component.translatable("immersive.gui.incubator.increaseTemperature"), true)))
+                .add(valueButton("temperature_down",
+                        HitRegion.box(12, 0, 1.75, 14, 1, 2.125),
+                        IncubationPrimalValue.TEMP, -1, -10, 10)
+                        .hoverInfo(c -> new HoverResult(Component.translatable("immersive.gui.incubator.decreaseTemperature"), true)))
+
+                .add(valueButton("ph_up",
+                        HitRegion.box(7, 2, 1.75, 9, 3, 2.125),
+                        IncubationPrimalValue.PH, 1, 0, 10)
+                        .hoverInfo(c -> new HoverResult(Component.translatable("immersive.gui.incubator.increaseAcidy"), true)))
+                .add(valueButton("ph_down",
+                        HitRegion.box(7, 0, 1.75, 9, 1, 2.125),
+                        IncubationPrimalValue.PH, -1, 0, 10)
+                        .hoverInfo(c -> new HoverResult(Component.translatable("immersive.gui.incubator.decreaseAcidy"), true)))
+
+                .add(valueButton("hv_up",
+                        HitRegion.box(2, 2, 1.75, 4, 3, 2.125),
+                        IncubationPrimalValue.HV, 1, 0, 10)
+                        .hoverInfo(c -> new HoverResult(Component.translatable("immersive.gui.incubator.increaseUltraviolet"), true)))
+                .add(valueButton("hv_down",
+                        HitRegion.box(2, 0, 1.75, 4, 1, 2.125),
+                        IncubationPrimalValue.HV, -1, 0, 10)
+                        .hoverInfo(c -> new HoverResult(Component.translatable("immersive.gui.incubator.decreaseUltraviolet"), true)))
+                .build();
     }
 
-    private double changeValue(double v, double d, int min, int max) {
-        if (v+d < min || v+d > max) {
-            VisualUtil.playSound(level, worldPosition, ModSounds.FAIL.get());
-        } else VisualUtil.playSound(level, worldPosition, ModSounds.CLICK.get());
-        return Math.clamp(v+d, min, max);
+    private SlotElement<ItemStack> matrixSlot(String id) {
+        return Elements.<ItemStack>slot(getId(id))
+                .region(MATRIX_REGION)
+                .storage(new SingleItemStorage(getId(id), ModItems.DNA_MATRIX.get()))
+                .handler(SingleItemTransfer.INSTANCE())
+                .render(c -> BasicRenderers.renderOutline(c, this));
     }
 
-    public IncubatorBE(BlockPos pos, BlockState blockState) {
-        super(ModBlockEntities.INCUBATOR.get(), pos, blockState);
+    private ButtonElement valueButton(String id, HitRegion region,
+                                      IncubationPrimalValue value, double delta, int min, int max) {
+        return Elements.button(getId(id))
+                .region(region)
+                .onClick(ctx -> changeValue(ctx, value, delta, min, max))
+                .render(c -> BasicRenderers.renderOutline(c, this));
     }
 
     @Override
-    public void clientTick() {
-        if (level == null || !level.isClientSide) return;
-        RandomSource random = level.getRandom();
+    public ImmersiveLayout layout() {
+        return layout;
+    }
 
-        if (random.nextFloat() < 0.5f) {
-            double x = worldPosition.getX() + 0.5 + random.nextDouble() * 0.6 - 0.3;
-            double y = worldPosition.getY() + 0.15 + random.nextDouble() * 0.1;
-            double z = worldPosition.getZ() + 0.5 + random.nextDouble() * 0.6 - 0.3;
-            double ySpeed = 0.006 + random.nextDouble() * 0.01;
+    // Display
+    private HoverResult display(HoverContext ctx) {
+        return switch (stage) {
+            case 0 -> new HoverResult(Component.translatable("immersive.gui.process"), true);
+            case 1 -> progressHover("immersive.gui.incubator.stage1", processTicks, MAX_PROCESSING_TICKS);
+            case 2 -> incubationHover();
+            case 3 -> progressHover("immersive.gui.incubator.stage3", finaliseTicks, MAX_FINALISE_TICKS);
+            default -> null;
+        };
+    }
 
-            level.addParticle(ModParticles.CHAMBER_BUBBLE.get(), x, y, z, 0.0, ySpeed, 0.0);
+    private HoverResult progressHover(String key, int ticks, int maxTicks) {
+        int progress = maxTicks <= 0 ? 0 : (int) MathUtil.round((double) (maxTicks - ticks) / maxTicks * 100);
+
+        return new HoverResult(
+                Component.translatable(key).withStyle(ChatFormatting.DARK_AQUA)
+                        .append(Component.literal(": " + progress + "%").withStyle(ChatFormatting.GREEN)),
+                true
+        );
+    }
+
+    private HoverResult incubationHover() {
+        if (displayData == null) return null;
+        MutableComponent text = Component.empty();
+        append(text, "immersive.gui.incubator.tick", displayData.progress());
+        append(text, "immersive.gui.incubator.health", displayData.health());
+        append(text, "immersive.gui.incubator.purity", displayData.purity());
+        append(text, "immersive.gui.incubator.stability", displayData.stability());
+        text.append(Component.translatable("immersive.gui.incubator.allele_pair").withStyle(ChatFormatting.GOLD))
+                .append(Component.literal(": " + displayData.alleleFirst() + "/" + displayData.alleleSecond())
+                        .withStyle(ChatFormatting.GREEN))
+                .append(Component.literal(" [" + displayData.alleleFirstValue() + "/" + displayData.alleleSecondValue() + "]")
+                        .withStyle(ChatFormatting.GREEN));
+
+        return new HoverResult(text, false);
+    }
+
+    private void append(MutableComponent text, String key, Object value) {
+        text.append(Component.translatable(key).append(Component.literal(": ")).withStyle(ChatFormatting.GOLD))
+                .append(Component.literal((String) value).withStyle(ChatFormatting.GREEN).append(" "));
+    }
+
+    private void refreshDisplayData() {
+        if (batches.isEmpty()) {
+            displayData = null;
+            return;
+        }
+
+        Incubation incubation = batches.getFirst().incubation();
+        if (incubation == null) {
+            displayData = null;
+            return;
+        }
+
+        displayData = new IncubationDisplayData(
+                String.valueOf(MathUtil.round(incubation.progress())),
+                String.valueOf(MathUtil.round(incubation.health())),
+                String.valueOf(MathUtil.round(incubation.purity())),
+                String.valueOf(MathUtil.round(incubation.stability())),
+                String.valueOf(incubation.alleleFirst()),
+                String.valueOf(incubation.alleleSecond()),
+                String.valueOf(MathUtil.round(incubation.alleleFirstValue())),
+                String.valueOf(MathUtil.round(incubation.alleleSecondValue()))
+        );
+    }
+
+    private void syncDisplayPeriodically() {
+        if (++displaySyncTicks < DISPLAY_SYNC_INTERVAL) return;
+        displaySyncTicks = 0;
+        update();
+    }
+
+    private record IncubationDisplayData(
+            String progress,
+            String health,
+            String purity,
+            String stability,
+            String alleleFirst,
+            String alleleSecond,
+            String alleleFirstValue,
+            String alleleSecondValue
+    ) {
+        private void save(CompoundTag tag) {
+            tag.putString("displayProgress", progress);
+            tag.putString("displayHealth", health);
+            tag.putString("displayPurity", purity);
+            tag.putString("displayStability", stability);
+            tag.putString("displayAlleleFirst", alleleFirst);
+            tag.putString("displayAlleleSecond", alleleSecond);
+            tag.putString("displayAlleleFirstValue", alleleFirstValue);
+            tag.putString("displayAlleleSecondValue", alleleSecondValue);
+        }
+
+        private static IncubationDisplayData load(CompoundTag tag) {
+            return new IncubationDisplayData(
+                    tag.getString("displayProgress"),
+                    tag.getString("displayHealth"),
+                    tag.getString("displayPurity"),
+                    tag.getString("displayStability"),
+                    tag.getString("displayAlleleFirst"),
+                    tag.getString("displayAlleleSecond"),
+                    tag.getString("displayAlleleFirstValue"),
+                    tag.getString("displayAlleleSecondValue")
+            );
         }
     }
 
-    @Override
-    public void tick() {
-        if (level == null || level.isClientSide()) return;
-        switch (stage) {
-            case 1 -> tickProcess();
-            case 2 -> tickIncubation();
-            case 3 -> finalise();
-        }
-        interpolate();
-    }
-
+    // Interactions
     public ItemInteractionResult interact(InteractionContext ctx) {
         if (stage == 1) {
             VisualUtil.playSound(level, worldPosition, ModSounds.FAIL.get());
             return ItemInteractionResult.SUCCESS;
         }
-        for (Element element : layout.elements()) {
-            if (element instanceof ButtonElement e) {
-                if (!e.region().contains(ctx.state().getValue(IncubatorBlock.FACING), ctx.localHit())) continue;
-                e.onClick().accept(ctx);
+
+        for (HittableElement element : layout.elements(HittableElement.class)) {
+            if (!element.region().contains(ctx.state().getValue(IncubatorBlock.FACING), ctx.localHit())) continue;
+            if (element instanceof ButtonElement button) {
+                button.onClick().accept(ctx);
                 update();
                 return ItemInteractionResult.SUCCESS;
             }
-            if (element instanceof SlotElement<?> e) {
-                if (isLocked) break;
-                if (!e.region().contains(ctx.state().getValue(IncubatorBlock.FACING), ctx.localHit())) continue;
-                InteractionResult result = handleSlot(ctx, e);
 
-                if (result.equals(InteractionResult.FAIL)) continue;
+            if (element instanceof SlotElement<?> slot) {
+                if (isLocked) break;
+                InteractionResult result = handleSlot(ctx, slot);
+
+                if (result == InteractionResult.FAIL) continue;
                 update();
                 return ItemInteractionResult.SUCCESS;
             }
@@ -197,16 +292,78 @@ public class IncubatorBE extends BlockEntity implements TickableBE, ImmersiveLay
             updateChamber(ctx.face());
             return ItemInteractionResult.SUCCESS;
         }
+
         update();
         return ItemInteractionResult.FAIL;
     }
 
+    public void changeValue(InteractionContext ctx, IncubationPrimalValue value,
+                            double delta, int min, int max) {
+        if (ctx.isClientSide()) return;
+        if (ctx.player().isShiftKeyDown()) delta /= 10;
+        double current = targetConditions.getPrimalValue(value);
+        double changed = changeValue(current, delta, min, max);
+
+        targetConditions = targetConditions.setPrimalValue(value, MathUtil.round(changed));
+
+        ctx.player().displayClientMessage(
+                Component.literal(value.name() + ": " + targetConditions.getPrimalValue(value))
+                        .withStyle(ChatFormatting.DARK_AQUA), true
+        );
+        update();
+    }
+
+    private double changeValue(double current, double delta, int min, int max) {
+        boolean invalid = current + delta < min || current + delta > max;
+        VisualUtil.playSound(level, worldPosition,
+                invalid ? ModSounds.FAIL.get() : ModSounds.CLICK.get());
+
+        return Math.clamp(current + delta, min, max);
+    }
+
+    private <T> InteractionResult handleSlot(InteractionContext ctx, SlotElement<T> element) {
+        return element.handler().handle(ctx, element.storage());
+    }
+
+    // Ticking
+    @Override
+    public void clientTick() {
+        if (level == null || !level.isClientSide) return;
+        RandomSource random = level.getRandom();
+
+        if (random.nextFloat() >= 0.5f) return;
+        double x = worldPosition.getX() + 0.5 + random.nextDouble() * 0.6 - 0.3;
+        double y = worldPosition.getY() + 0.15 + random.nextDouble() * 0.1;
+        double z = worldPosition.getZ() + 0.5 + random.nextDouble() * 0.6 - 0.3;
+        double ySpeed = 0.006 + random.nextDouble() * 0.01;
+
+        level.addParticle(ModParticles.CHAMBER_BUBBLE.get(), x, y, z, 0, ySpeed, 0);
+    }
+
+    @Override
+    public void tick() {
+        if (level == null || level.isClientSide()) return;
+        switch (stage) {
+            case 1 -> tickProcess();
+            case 2 -> tickIncubation();
+            case 3 -> finalise();
+        }
+
+        interpolate();
+    }
+
     private void tickProcess() {
         if (--processTicks <= 0) {
-            VisualUtil.playSound(level, worldPosition, ModSounds.SUCCESS.get(), 0.3f, 1f);
             processTicks = 0;
             stage = 2;
+            refreshDisplayData();
+
+            VisualUtil.playSound(level, worldPosition, ModSounds.SUCCESS.get(), 0.3f, 1f);
+            update();
+            return;
         }
+
+        syncDisplayPeriodically();
     }
 
     private void tickIncubation() {
@@ -219,36 +376,46 @@ public class IncubatorBE extends BlockEntity implements TickableBE, ImmersiveLay
         }
 
         if (batches.isEmpty()) {
-            VisualUtil.playSound(level, worldPosition, ModSounds.ENTER.get());
-            finaliseTicks = 600;
+            displayData = null;
+            finaliseTicks = MAX_FINALISE_TICKS;
             stage = 3;
+
+            VisualUtil.playSound(level, worldPosition, ModSounds.ENTER.get());
             update();
+            return;
         }
+
+        refreshDisplayData();
+        syncDisplayPeriodically();
     }
 
-    public void finalise() {
-        if (finaliseTicks-- <= 0) {
-            VisualUtil.playSound(level, worldPosition, ModSounds.SUCCESS.get());
-            VisualUtil.spawnParticles(level, worldPosition, ParticleTypes.WAX_OFF);
-            stage = 0;
-            lockAll(false);
-            convert();
-            update();
+    private void finalise() {
+        if (--finaliseTicks > 0) {
+            syncDisplayPeriodically();
+            return;
         }
+
+        VisualUtil.playSound(level, worldPosition, ModSounds.SUCCESS.get());
+        VisualUtil.spawnParticles(level, worldPosition, ParticleTypes.WAX_OFF);
+
+        stage = 0;
+        displayData = null;
+        lockAll(false);
+        convert();
+        update();
     }
 
+    // Incubation logic
     private void convert() {
-        boolean flMurderer = false;
-        boolean flBest = false;
-        for (SingleItemStorage storage : layout.getStorages(SingleItemStorage.class)) {
-            if (!storage.isEmpty()) continue;
-            if (incubationResult.isEmpty()) break;
-            MatrixSample sample = incubationResult.removeLast();
+        boolean murderer = false;
+        boolean best = false;
 
+        for (SingleItemStorage storage : layout.getStorages(SingleItemStorage.class)) {
+            if (!storage.isEmpty() || incubationResult.isEmpty()) continue;
+            MatrixSample sample = incubationResult.removeLast();
             for (GeneValue value : sample.genes()) {
-                if (interactor == null) break;
-                if (value.purity() <= 0) flMurderer = true;
-                if (value.purity() >= 100) flBest = true;
+                if (value.purity() <= 0) murderer = true;
+                if (value.purity() >= 100) best = true;
             }
 
             ItemStack stack = new ItemStack(ModItems.DNA_MATRIX.get());
@@ -256,40 +423,41 @@ public class IncubatorBE extends BlockEntity implements TickableBE, ImmersiveLay
             storage.set(stack);
         }
 
-        if (flMurderer) ModTriggers.FLAG.get().trigger(interactor, "murderer");
-        else ModTriggers.FLAG.get().trigger(interactor, "newlife");
-        if (flBest) ModTriggers.FLAG.get().trigger(interactor, "bestparent");
+        if (interactor != null) {
+            ModTriggers.FLAG.get().trigger(interactor, murderer ? "murderer" : "newlife");
+            if (best) ModTriggers.FLAG.get().trigger(interactor, "bestparent");
+        }
+
+        incubationResult.clear();
+        interactor = null;
     }
 
-    int k = 0;
     public void process(InteractionContext ctx) {
         if (level == null || level.isClientSide()) return;
+
         if (stage == 2) {
-            ctx.player().displayClientMessage(Component.translatable("block.incubator.press_to_abort").append(": " + k++).withStyle(ChatFormatting.DARK_RED), true);
-            VisualUtil.playSound(level, worldPosition, ModSounds.CLICK.get(), 0.31f, (float) (1+(k/10.0)));
-            if (k == 4) {
-                ctx.player().displayClientMessage(Component.translatable("block.incubator.abort").withStyle(ChatFormatting.RED), true);
+            abortProgress++;
+            ctx.player().displayClientMessage(Component.translatable("block.incubator.press_to_abort")
+                    .append(": " + abortProgress).withStyle(ChatFormatting.DARK_RED), true);
+            VisualUtil.playSound(level, worldPosition, ModSounds.CLICK.get(), 0.31f, (float) (1 + abortProgress / 10.0));
+
+            if (abortProgress >= 4) {
+                ctx.player().displayClientMessage(Component.translatable("block.incubator.abort").withStyle(ChatFormatting.RED), false);
                 VisualUtil.playSound(level, worldPosition, ModSounds.FAIL.get());
-                k = 0;
-                stage = 2;
+
+                abortProgress = 0;
                 incubationResult.clear();
                 batches.clear();
+                displayData = null;
+                stage = 0;
+                lockAll(false);
+                update();
             }
             return;
         }
 
         if (isLocked) return;
-        List<MatrixSample> candidates = new ArrayList<>();
-
-        for (BlockPos pos : chambers.values()) {
-            if (!(level.getBlockEntity(pos) instanceof IncubatorBE chamber)) continue;
-            for (SingleItemStorage storage : chamber.layout().getStorages(SingleItemStorage.class)) {
-                ItemStack stack = storage.get();
-                if (stack.get(ModDataComponents.MATRIX_SAMPLE) != null) {
-                    candidates.add(stack.get(ModDataComponents.MATRIX_SAMPLE));
-                }
-            }
-        }
+        List<MatrixSample> candidates = collectCandidates();
 
         if (candidates.size() > 8) {
             VisualUtil.playSound(level, worldPosition, ModSounds.FAIL.get());
@@ -301,31 +469,61 @@ public class IncubatorBE extends BlockEntity implements TickableBE, ImmersiveLay
             VisualUtil.playSound(level, worldPosition, ModSounds.FAIL.get());
             return;
         }
+
         batches.clear();
         incubationResult.clear();
 
-        for (MatrixSample sample : result) {
-            batches.add(createBatch(sample, getLevel().random));
-        }
-
-        processTicks = 180;
+        for (MatrixSample sample : result) batches.add(createBatch(sample, level.random));
+        processTicks = MAX_PROCESSING_TICKS;
         stage = 1;
+        abortProgress = 0;
+        displayData = null;
+
         lockAll(true);
         update();
+
         VisualUtil.playSound(level, worldPosition, ModSounds.ENTER.get());
 
-        int k = 0;
-        for (MatrixSample sample : candidates) {
-            for (GeneValue value : sample.genes()) {
-                if (value.purity() <= 0) k++;
+        int badGenes = 0;
+        for (MatrixSample sample : candidates)
+            for (GeneValue value : sample.genes())
+                if (value.purity() <= 0) badGenes++;
+
+        if (ctx.player() instanceof ServerPlayer player) {
+            interactor = player;
+            ModTriggers.FLAG.get().trigger(player, "incubator_start");
+
+            if (badGenes >= 2) ModTriggers.FLAG.get().trigger(player, "trash_vs_garbage");
+        }
+    }
+
+    private List<MatrixSample> collectCandidates() {
+        List<MatrixSample> candidates = new ArrayList<>();
+
+        for (BlockPos pos : chambers.values()) {
+            if (!(level.getBlockEntity(pos) instanceof IncubatorBE chamber)) continue;
+
+            for (SingleItemStorage storage : chamber.layout.getStorages(SingleItemStorage.class)) {
+                MatrixSample sample = storage.get().get(ModDataComponents.MATRIX_SAMPLE);
+                if (sample != null) candidates.add(sample);
             }
         }
 
-        if (ctx.player() != null) interactor = (ServerPlayer) ctx.player();
-        ModTriggers.FLAG.get().trigger((ServerPlayer) ctx.player(), "incubator_start");
-        if (k >= 2) ModTriggers.FLAG.get().trigger((ServerPlayer) ctx.player(), "trash_vs_garbage");
+        return candidates;
     }
 
+    private IncubationBatch createBatch(MatrixSample sample, RandomSource random) {
+        List<Incubation> incubations = new ArrayList<>(sample.size());
+
+        for (GeneValue gene : sample.genes()) {
+            Gene effect = Genetics.genesRegistry.get(gene.type());
+            incubations.add(effect.createIncubation(random, gene));
+        }
+
+        return new IncubationBatch(incubations, sample.stability());
+    }
+
+    // Locking
     public void lock(boolean flag) {
         if (level == null || level.isClientSide()) return;
         isLocked = flag;
@@ -333,70 +531,36 @@ public class IncubatorBE extends BlockEntity implements TickableBE, ImmersiveLay
 
     private void lockAll(boolean flag) {
         if (level == null || level.isClientSide()) return;
-        for (BlockPos pos : chambers.values()) {
-            if (level.getBlockEntity(pos) instanceof IncubatorBE be) {
-                be.lock(flag);
-            }
-        }
+
+        for (BlockPos pos : chambers.values())
+            if (level.getBlockEntity(pos) instanceof IncubatorBE be) be.lock(flag);
+
         isLocked = flag;
     }
 
-    private IncubationBatch createBatch(MatrixSample sample, RandomSource random) {
-        List<Incubation> incubations = new ArrayList<>(sample.size());
-
-        for (GeneValue gene : sample.genes()) {
-            Gene geneEffect = Genetics.genesRegistry.get(gene.type());
-            incubations.add(geneEffect.createIncubation(random, gene));
-        }
-
-        return new IncubationBatch(incubations, sample.stability());
-    }
-
+    // Chambers
     public Set<Direction> connections() {
         return chambers.keySet();
     }
 
-    private void update() {
-        if (getLevel() == null || getLevel().isClientSide) return;
-        setChanged();
-        SyncManager.syncDirty(this);
-        getLevel().sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
-    }
-
-    private CompoundTag saveChambersToNBT() {
-        CompoundTag chambersTag = new CompoundTag();
-        this.chambers.forEach((direction, chamberBE) -> chambersTag.putLong(direction.getSerializedName(), chamberBE.asLong()));
-        return chambersTag;
-    }
-
-    private void loadChambersFromNBT(CompoundTag chambersTag) {
-        this.chambers.clear();
-
-        for (Direction dir : Direction.values()) {
-            String key = dir.getSerializedName();
-
-            if (chambersTag.contains(key)) {
-                this.chambers.put(dir, BlockPos.of(chambersTag.getLong(key)));
-            }
-        }
-    }
-
     private boolean isInvalid(Direction dir) {
-        return level == null || level.isClientSide || dir.getAxis().isVertical() ||
-                dir.equals(level.getBlockState(worldPosition).getValue(IncubatorBlock.FACING));
+        return level == null || level.isClientSide || dir.getAxis().isVertical()
+                || dir == level.getBlockState(worldPosition).getValue(IncubatorBlock.FACING);
     }
 
     @Nullable
     private IncubatorBE getNeighbor(Direction dir) {
+        if (level == null) return null;
         BlockPos pos = worldPosition.relative(dir);
-        return level != null &&
-                level.getBlockState(pos).getBlock() == ModBlocks.INCUBATOR.get() &&
-                !level.getBlockState(pos).getValue(IncubatorBlock.FACING).equals(dir.getOpposite()) &&
-                level.getBlockEntity(pos) instanceof IncubatorBE be ? be : null;
+        BlockState state = level.getBlockState(pos);
+
+        if (!state.is(ModBlocks.INCUBATOR.get()) || state.getValue(IncubatorBlock.FACING) == dir.getOpposite()) return null;
+        return level.getBlockEntity(pos) instanceof IncubatorBE be ? be : null;
     }
 
     public void addChamber(Direction dir, IncubatorBE neighbor) {
         if (isInvalid(dir) || chambers.containsKey(dir)) return;
+
         chambers.put(dir, neighbor.getBlockPos());
         neighbor.addChamber(dir.getOpposite(), this);
         update();
@@ -406,32 +570,31 @@ public class IncubatorBE extends BlockEntity implements TickableBE, ImmersiveLay
         if (isInvalid(dir) || chambers.containsKey(dir)) return;
         IncubatorBE neighbor = getNeighbor(dir);
 
-        if (neighbor != null) {
-            addChamber(dir, neighbor);
-            VisualUtil.playSound(level, worldPosition, SoundEvents.CHAIN_STEP);
-        }
+        if (neighbor == null) return;
+        addChamber(dir, neighbor);
+        VisualUtil.playSound(level, worldPosition, SoundEvents.CHAIN_STEP);
     }
 
     public void removeChamber(Direction dir) {
         if (isInvalid(dir) || chambers.remove(dir) == null) return;
-        IncubatorBE neighbor = getNeighbor(dir);
 
+        IncubatorBE neighbor = getNeighbor(dir);
         if (neighbor != null) {
             neighbor.removeChamber(dir.getOpposite());
             VisualUtil.playSound(level, worldPosition, SoundEvents.CHAIN_STEP);
         }
+
         update();
     }
 
     public void removeAllChambers() {
         if (level == null || level.isClientSide()) return;
-        Map<Direction, BlockPos> map = new HashMap<>(chambers);
+        Map<Direction, BlockPos> previous = new HashMap<>(chambers);
         chambers.clear();
-        for (BlockPos pos : map.values()) {
-            if (level.getBlockEntity(pos) instanceof IncubatorBE be) {
-                be.updateChamber();
-            }
-        }
+
+        for (BlockPos pos : previous.values())
+            if (level.getBlockEntity(pos) instanceof IncubatorBE be) be.updateChamber();
+        update();
     }
 
     public void updateChamber(Direction dir) {
@@ -441,7 +604,7 @@ public class IncubatorBE extends BlockEntity implements TickableBE, ImmersiveLay
     }
 
     public void updateChamber() {
-        if (level == null || level.isClientSide) return;
+        if (level == null || level.isClientSide()) return;
         boolean changed = chambers.keySet().removeIf(dir -> {
             IncubatorBE neighbor = getNeighbor(dir);
             return neighbor == null || !neighbor.chambers.containsKey(dir.getOpposite());
@@ -450,16 +613,49 @@ public class IncubatorBE extends BlockEntity implements TickableBE, ImmersiveLay
         if (changed) update();
     }
 
+    // Conditions
+    public IncubationConditions incubationConditions() {
+        return conditions;
+    }
+
+    public IncubationConditions targetIncubationConditions() {
+        return targetConditions;
+    }
+
+    private void interpolate() {
+        for (IncubationPrimalValue value : IncubationPrimalValue.values()) {
+            double current = conditions.getPrimalValue(value);
+            double target = targetConditions.getPrimalValue(value);
+
+            if (current != target) conditions = conditions.setPrimalValue(value, MathUtil.smoothLogInterpolation(current, target, 0.1f));
+        }
+    }
+
+    // Synchronization / Data
+    private void update() {
+        if (level == null || level.isClientSide()) return;
+
+        setChanged();
+        SyncManager.syncDirty(this);
+        level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
+    }
+
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
+
         PersistenceManager.save(layout, tag);
-        tag.put("Chambers", saveChambersToNBT());
-        tag.putInt("processTicks", this.processTicks);
-        tag.putInt("finaliseTicks", this.finaliseTicks);
-        tag.putBoolean("isLocked", this.isLocked);
+
+        tag.put("Chambers", saveChambers());
+        tag.putInt("stage", stage);
+        tag.putInt("processTicks", processTicks);
+        tag.putInt("finaliseTicks", finaliseTicks);
+        tag.putBoolean("isLocked", isLocked);
         saveConditions(tag, "conditions", conditions);
         saveConditions(tag, "targetConditions", targetConditions);
+
+        if (displayData != null) displayData.save(tag);
+        tag.putBoolean("hasDisplayData", displayData != null);
     }
 
     @Override
@@ -467,16 +663,34 @@ public class IncubatorBE extends BlockEntity implements TickableBE, ImmersiveLay
         super.loadAdditional(tag, registries);
         PersistenceManager.load(layout, tag);
 
-        if (tag.contains("Chambers")) loadChambersFromNBT(tag.getCompound("Chambers"));
+        if (tag.contains("Chambers")) loadChambers(tag.getCompound("Chambers"));
+        if (tag.contains("stage")) stage = tag.getInt("stage");
         if (tag.contains("processTicks")) processTicks = tag.getInt("processTicks");
         if (tag.contains("finaliseTicks")) finaliseTicks = tag.getInt("finaliseTicks");
         if (tag.contains("isLocked")) isLocked = tag.getBoolean("isLocked");
+
         if (tag.contains("conditions")) conditions = loadConditions(tag, "conditions");
         if (tag.contains("targetConditions")) targetConditions = loadConditions(tag, "targetConditions");
+        displayData = tag.getBoolean("hasDisplayData") ? IncubationDisplayData.load(tag) : null;
     }
 
-    private void saveConditions(CompoundTag tag, String id, IncubationConditions conditions) {
-        IncubationConditions.CODEC.encodeStart(NbtOps.INSTANCE, conditions)
+    private CompoundTag saveChambers() {
+        CompoundTag tag = new CompoundTag();
+        chambers.forEach((dir, pos) -> tag.putLong(dir.getSerializedName(), pos.asLong()));
+        return tag;
+    }
+
+    private void loadChambers(CompoundTag tag) {
+        chambers.clear();
+
+        for (Direction dir : Direction.values()) {
+            String key = dir.getSerializedName();
+            if (tag.contains(key)) chambers.put(dir, BlockPos.of(tag.getLong(key)));
+        }
+    }
+
+    private void saveConditions(CompoundTag tag, String id, IncubationConditions value) {
+        IncubationConditions.CODEC.encodeStart(NbtOps.INSTANCE, value)
                 .resultOrPartial(Genetics.LOGGER::error)
                 .ifPresent(nbt -> tag.put(id, nbt));
     }
@@ -499,11 +713,7 @@ public class IncubatorBE extends BlockEntity implements TickableBE, ImmersiveLay
         return ClientboundBlockEntityDataPacket.create(this);
     }
 
-    @Override
-    public ImmersiveLayout layout() {
-        return layout;
-    }
-
+    // Incubation batch
     private static final class IncubationBatch {
         private final List<Incubation> incubations;
         private final List<GeneValue> results;
@@ -530,28 +740,9 @@ public class IncubatorBE extends BlockEntity implements TickableBE, ImmersiveLay
         private MatrixSample result() {
             return new MatrixSample(results, health);
         }
-    }
 
-    public IncubationConditions incubationConditions() {
-        return conditions;
-    }
-
-    public IncubationConditions targetIncubationConditions() {
-        return targetConditions;
-    }
-
-    private void interpolate() {
-        if (conditions.temp() != targetConditions.temp())
-            conditions = conditions.setPrimalValue(IncubationPrimalValue.TEMP, MathUtil.smoothLogInterpolation(conditions.temp(), targetConditions.temp(), 0.1f));
-
-        if (conditions.hv() != targetConditions.hv())
-            conditions = conditions.setPrimalValue(IncubationPrimalValue.HV, MathUtil.smoothLogInterpolation(conditions.hv(), targetConditions.hv(), 0.1f));
-
-        if (conditions.ph() != targetConditions.ph())
-            conditions = conditions.setPrimalValue(IncubationPrimalValue.PH, MathUtil.smoothLogInterpolation(conditions.ph(), targetConditions.ph(), 0.1f));
-    }
-
-    private <T> InteractionResult handleSlot(InteractionContext ctx, SlotElement<T> element) {
-        return element.handler().handle(ctx, element.storage());
+        private Incubation incubation() {
+            return incubations.isEmpty() ? null : incubations.getFirst();
+        }
     }
 }

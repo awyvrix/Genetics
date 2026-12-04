@@ -25,6 +25,17 @@ public final class ImmersiveLayout {
         return elements.values();
     }
 
+    public <S> Collection<S> elements(Class<S> c) {
+        Collection<S> collection = new ArrayList<>();
+
+        for (Element element : elements.values()) {
+            if (c.isInstance(element)) {
+                collection.add(c.cast(element));
+            }
+        }
+        return collection;
+    }
+
     public Map<ResourceLocation, SyncableData<?>> syncableData() {
         return syncableData;
     }

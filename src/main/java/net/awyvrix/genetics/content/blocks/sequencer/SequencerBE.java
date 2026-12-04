@@ -12,6 +12,7 @@ import net.awyvrix.genetics.data.samples.MatrixSample;
 import net.awyvrix.genetics.util.VisualUtil;
 import net.awyvrix.immersive.BloodSampleStorage;
 import net.awyvrix.immersive.BloodSampleTransfer;
+import net.awyvrix.immersive.basic.BasicRenderers;
 import net.awyvrix.immersive.basic.Elements;
 import net.awyvrix.immersive.basic.SingleItemStorage;
 import net.awyvrix.immersive.basic.SingleItemTransfer;
@@ -52,51 +53,61 @@ public class SequencerBE extends BlockEntity implements ImmersiveLayoutProvider 
     private final ImmersiveLayout layout = ImmersiveLayout.builder()
             .add(Elements.button(getId("sequence"))
                     .region(HitRegion.box(6.5, -0.25, 4.75, 9.5, 2.25, 5.25))
-                    .onClick(c -> sequence(c)))
+                    .onClick(this::sequence)
+                    .render(c -> BasicRenderers.renderOutline(c, this)))
 
             .add(Elements.button(getId("desequence"))
                     .region(HitRegion.box(6.5, 3.75, 4.75, 9.5, 6.25, 5.25))
-                    .onClick(c -> desequence()))
+                    .onClick(c -> desequence())
+                    .render(c -> BasicRenderers.renderOutline(c, this)))
 
             .add(Elements.<ItemStack>slot(getId("crystal"))
                     .region(HitRegion.box(4.75, 5.75, 6.75, 11.25, 8.25, 9.25))
                     .storage(new SingleItemStorage(getId("crystal"), Items.AMETHYST_SHARD))
-                    .handler(SingleItemTransfer.INSTANCE()))
+                    .handler(SingleItemTransfer.INSTANCE())
+                    .render(c -> BasicRenderers.renderOutline(c, this)))
 
             .add(Elements.<ItemStack>slot(getId("matrix"))
                     .region(HitRegion.box(5.75, 1.75, 5.75, 10.25, 4.25, 10.25))
                     .storage(new SingleItemStorage(getId("matrix"), ModItems.DNA_MATRIX.get()))
-                    .handler(SingleItemTransfer.INSTANCE()))
+                    .handler(SingleItemTransfer.INSTANCE())
+                    .render(c -> BasicRenderers.renderOutline(c, this)))
 
             .add(Elements.<BloodSample>slot(getId("blood_sample1"))
                     .region(HitRegion.box(10.9, 1.4, 4.9, 12.6, 4.6, 6.6))
                     .storage(new BloodSampleStorage(getId("blood_sample1")))
-                    .handler(BloodSampleTransfer.INSTANCE()))
+                    .handler(BloodSampleTransfer.INSTANCE())
+                    .render(c -> BasicRenderers.renderOutline(c, this)))
 
             .add(Elements.<BloodSample>slot(getId("blood_sample2"))
                     .region(HitRegion.box(10.9, 1.4, 7.15, 12.6, 4.6, 8.85))
                     .storage(new BloodSampleStorage(getId("blood_sample2")))
-                    .handler(BloodSampleTransfer.INSTANCE()))
+                    .handler(BloodSampleTransfer.INSTANCE())
+                    .render(c -> BasicRenderers.renderOutline(c, this)))
 
             .add(Elements.<BloodSample>slot(getId("blood_sample3"))
                     .region(HitRegion.box(10.9, 1.4, 9.4, 12.6, 4.6, 11.1))
                     .storage(new BloodSampleStorage(getId("blood_sample3")))
-                    .handler(BloodSampleTransfer.INSTANCE()))
+                    .handler(BloodSampleTransfer.INSTANCE())
+                    .render(c -> BasicRenderers.renderOutline(c, this)))
 
             .add(Elements.<BloodSample>slot(getId("blood_sample4"))
                     .region(HitRegion.box(3.4, 1.4, 9.4, 5.1, 4.6, 11.1))
                     .storage(new BloodSampleStorage(getId("blood_sample4")))
-                    .handler(BloodSampleTransfer.INSTANCE()))
+                    .handler(BloodSampleTransfer.INSTANCE())
+                    .render(c -> BasicRenderers.renderOutline(c, this)))
 
             .add(Elements.<BloodSample>slot(getId("blood_sample5"))
                     .region(HitRegion.box(3.4, 1.4, 7.15, 5.1, 4.6, 8.85))
                     .storage(new BloodSampleStorage(getId("blood_sample5")))
-                    .handler(BloodSampleTransfer.INSTANCE()))
+                    .handler(BloodSampleTransfer.INSTANCE())
+                    .render(c -> BasicRenderers.renderOutline(c, this)))
 
             .add(Elements.<BloodSample>slot(getId("blood_sample6"))
                     .region(HitRegion.box(3.4, 1.4, 4.9, 5.1, 4.6, 6.6))
                     .storage(new BloodSampleStorage(getId("blood_sample6")))
-                    .handler(BloodSampleTransfer.INSTANCE()))
+                    .handler(BloodSampleTransfer.INSTANCE())
+                    .render(c -> BasicRenderers.renderOutline(c, this)))
             .build();
 
     public ItemInteractionResult interact(InteractionContext ctx) {

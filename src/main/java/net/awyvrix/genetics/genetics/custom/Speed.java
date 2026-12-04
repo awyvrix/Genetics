@@ -1,10 +1,12 @@
 package net.awyvrix.genetics.genetics.custom;
 
 import net.awyvrix.genetics.Genetics;
+import net.awyvrix.genetics.content.processing.incubation.IncubationConditions;
+import net.awyvrix.genetics.content.processing.incubation.IncubationDirection;
+import net.awyvrix.genetics.content.processing.incubation.IncubationPrimalValue;
 import net.awyvrix.genetics.data.custom.GeneValue;
 import net.awyvrix.genetics.genetics.Gene;
 import net.awyvrix.genetics.genetics.GeneticsContext;
-import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -74,7 +76,22 @@ public class Speed implements Gene {
     }
 
     @Override
-    public Component description() {
-        return Component.translatable("gene.genetics.speed.description");
+    public IncubationConditions incubationConditions() {
+        return new IncubationConditions(8, 7, 6);
+    }
+
+    @Override
+    public IncubationDirection direction() {
+        return IncubationDirection.INCREASE;
+    }
+
+    @Override
+    public IncubationPrimalValue incubationPrimalValue() {
+        return IncubationPrimalValue.TEMP;
+    }
+
+    @Override
+    public String description() {
+        return "gene.genetics.speed.description";
     }
 }

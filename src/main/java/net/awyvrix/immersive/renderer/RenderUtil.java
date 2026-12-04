@@ -1,7 +1,11 @@
 package net.awyvrix.immersive.renderer;
 
+import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import com.mojang.blaze3d.vertex.VertexFormat;
+import net.minecraft.client.renderer.RenderStateShard;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.Mth;
@@ -9,7 +13,97 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Matrix4f;
 
+import java.util.OptionalDouble;
+
 public class RenderUtil {
+    public static AABB calculateAABB(double x, double y, double z,
+                                     double rotation,
+                                     double halfX, double halfY, double halfZ) {
+        double cos = Math.cos(rotation);
+        double sin = Math.sin(rotation);
+
+        double deltaX = Math.abs(halfX * cos) + Math.abs(halfZ * sin);
+        double deltaZ = Math.abs(halfX * sin) + Math.abs(halfZ * cos);
+
+        double minX = x - deltaX;
+        double minY = y - halfY;
+        double minZ = z - deltaZ;
+
+        double maxX = x + deltaX;
+        double maxY = y + halfY;
+        double maxZ = z + deltaZ;
+
+        return new AABB(minX, minY, minZ, maxX, maxY, maxZ);
+    }
+
+    public static AABB createBox(Vec3 pos1, Vec3 pos2) {
+        double minX = Math.min(pos1.x(), pos2.x());
+        double minY = Math.min(pos1.y(), pos2.y());
+        double minZ = Math.min(pos1.z(), pos2.z());
+        double maxX = Math.max(pos1.x(), pos2.x()) + 1;
+        double maxY = Math.max(pos1.y(), pos2.y()) + 1;
+        double maxZ = Math.max(pos1.z(), pos2.z()) + 1;
+
+        return new AABB (minX, minY, minZ, maxX, maxY, maxZ);
+    }
+
+    public static AABB createHalfBox(double x, double y, double z) {
+        return new AABB (x + 0.75, y + 0.75, z + 0.75,
+                x + 0.25, y + 0.25, z + 0.25);
+    }
+
+    public static final RenderType BOX_LINES = RenderType.create(
+            "box_lines",
+            DefaultVertexFormat.POSITION_COLOR_NORMAL,
+            VertexFormat.Mode.LINES,
+            256,
+            false,
+            false,
+            RenderType.CompositeState.builder()
+                    .setShaderState(RenderType.RENDERTYPE_LINES_SHADER)
+                    .setLineState(new RenderStateShard.LineStateShard(OptionalDouble.empty()))
+                    .setTransparencyState(RenderType.NO_TRANSPARENCY)
+                    .setDepthTestState(RenderType.LEQUAL_DEPTH_TEST)
+                    .setCullState(RenderType.NO_CULL)
+                    .setWriteMaskState(RenderType.COLOR_DEPTH_WRITE)
+                    .setLineState(new RenderStateShard.LineStateShard(OptionalDouble.of(3.0)))
+                    .createCompositeState(false)
+    );
+
+    public static AABB createAABB(byte direction, BlockPos pos, int width, short deltaY) {
+        double x1 = pos.getX();
+        double y1 = pos.getY();
+        double z1 = pos.getZ();
+
+        double x2 = x1;
+        double y2 = y1 + deltaY;
+        double z2 = z1;
+
+        switch (direction) {
+            case 0:
+            case 1:
+                z2 = z1 + width;
+                x2 = x1;
+                break;
+
+            case 2:
+            case 3:
+                x2 = x1 + width;
+                z2 = z1;
+                break;
+        }
+
+        return new AABB(
+                Math.min(x1, x2),
+                Math.min(y1, y2),
+                Math.min(z1, z2),
+
+                Math.max(x1, x2),
+                Math.max(y1, y2),
+                Math.max(z1, z2)
+        );
+    }
+
     public static void renderDirectionFaceFilled(
             PoseStack poseStack, VertexConsumer consumer,
             BlockPos pos, Direction direction,

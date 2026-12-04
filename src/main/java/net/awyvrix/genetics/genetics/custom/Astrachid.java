@@ -1,6 +1,9 @@
 package net.awyvrix.genetics.genetics.custom;
 
 import net.awyvrix.genetics.content.inits.ModDamageTypes;
+import net.awyvrix.genetics.content.processing.incubation.IncubationConditions;
+import net.awyvrix.genetics.content.processing.incubation.IncubationDirection;
+import net.awyvrix.genetics.content.processing.incubation.IncubationPrimalValue;
 import net.awyvrix.genetics.content.sounds.ModSounds;
 import net.awyvrix.genetics.data.ModDataAttachments;
 import net.awyvrix.genetics.data.custom.GeneType;
@@ -70,7 +73,22 @@ public class Astrachid implements Gene {
     }
 
     @Override
-    public Component description() {
-        return Component.translatable("gene.genetics.astrachid.description");
+    public IncubationConditions incubationConditions() {
+        return new IncubationConditions(10, 2, 10);
+    }
+
+    @Override
+    public IncubationDirection direction() {
+        return IncubationDirection.INCREASE;
+    }
+
+    @Override
+    public IncubationPrimalValue incubationPrimalValue() {
+        return IncubationPrimalValue.HV;
+    }
+
+    @Override
+    public String description() {
+        return "gene.genetics.astrachid.description";
     }
 }

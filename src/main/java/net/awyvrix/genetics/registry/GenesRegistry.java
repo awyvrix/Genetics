@@ -27,6 +27,7 @@ public final class GenesRegistry {
         }
         if (ev.length == 0) {
             genes.put(type, gene);
+            revGenes.put(gene, type);
         }
     }
 
@@ -85,8 +86,8 @@ public final class GenesRegistry {
         if (conditions.hv() % 1 != 0) throwException(gene, "Incubation Conditions must be whole number; Current: Hv " + conditions.hv());
     }
 
-    public Set<Gene> keySet() {
-        return revGenes.keySet();
+    public Collection<Gene> keySet() {
+        return genes.values();
     }
 
     public void lock() {

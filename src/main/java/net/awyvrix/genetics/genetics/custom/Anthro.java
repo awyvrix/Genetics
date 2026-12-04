@@ -1,13 +1,15 @@
 package net.awyvrix.genetics.genetics.custom;
 
 import net.awyvrix.genetics.Genetics;
+import net.awyvrix.genetics.content.processing.incubation.IncubationConditions;
+import net.awyvrix.genetics.content.processing.incubation.IncubationDirection;
+import net.awyvrix.genetics.content.processing.incubation.IncubationPrimalValue;
 import net.awyvrix.genetics.data.ModDataAttachments;
 import net.awyvrix.genetics.data.custom.GeneType;
 import net.awyvrix.genetics.data.custom.GeneticsData;
 import net.awyvrix.genetics.genetics.Gene;
 import net.awyvrix.genetics.genetics.GeneticsContext;
 import net.minecraft.core.Holder;
-import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -18,6 +20,8 @@ import net.neoforged.bus.api.Event;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingEvent;
 import net.neoforged.neoforge.event.entity.living.LivingFallEvent;
+
+import java.util.Map;
 
 import static net.awyvrix.genetics.util.AttributeUtil.setModifier;
 import static net.awyvrix.genetics.util.EffectUtil.applyEffect;
@@ -82,7 +86,31 @@ public class Anthro implements Gene {
     }
 
     @Override
-    public Component description() {
-        return Component.translatable("gene.genetics.anthro.description");
+    public Map<String, Double> alleles() {
+        return Map.of(
+                "a", 70.0,
+                "b", 25.0,
+                "c", 5.0
+        );
+    }
+
+    @Override
+    public IncubationConditions incubationConditions() {
+        return new IncubationConditions(9, 7, 8);
+    }
+
+    @Override
+    public IncubationDirection direction() {
+        return IncubationDirection.INCREASE;
+    }
+
+    @Override
+    public IncubationPrimalValue incubationPrimalValue() {
+        return IncubationPrimalValue.TEMP;
+    }
+
+    @Override
+    public String description() {
+        return "gene.genetics.anthro.description";
     }
 }

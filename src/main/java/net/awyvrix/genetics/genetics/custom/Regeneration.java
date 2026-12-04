@@ -1,10 +1,12 @@
 package net.awyvrix.genetics.genetics.custom;
 
+import net.awyvrix.genetics.content.processing.incubation.IncubationConditions;
+import net.awyvrix.genetics.content.processing.incubation.IncubationDirection;
+import net.awyvrix.genetics.content.processing.incubation.IncubationPrimalValue;
 import net.awyvrix.genetics.data.custom.GeneValue;
 import net.awyvrix.genetics.genetics.Gene;
 import net.awyvrix.genetics.genetics.GeneticsContext;
 import net.minecraft.core.Holder;
-import net.minecraft.network.chat.Component;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -52,8 +54,23 @@ public class Regeneration implements Gene {
     }
 
     @Override
-    public Component description() {
-        return Component.translatable("gene.genetics.regeneration.description");
+    public IncubationConditions incubationConditions() {
+        return new IncubationConditions(8, 7, 8);
+    }
+
+    @Override
+    public IncubationDirection direction() {
+        return IncubationDirection.INCREASE;
+    }
+
+    @Override
+    public IncubationPrimalValue incubationPrimalValue() {
+        return IncubationPrimalValue.TEMP;
+    }
+
+    @Override
+    public String description() {
+        return "gene.genetics.regeneration.description";
     }
 
     public void addEffect(LivingEntity entity, int purity, Set<String> type) {

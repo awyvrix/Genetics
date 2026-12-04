@@ -2,6 +2,8 @@ package net.awyvrix.genetics.genetics.custom;
 
 import net.awyvrix.genetics.Genetics;
 import net.awyvrix.genetics.content.processing.incubation.IncubationConditions;
+import net.awyvrix.genetics.content.processing.incubation.IncubationDirection;
+import net.awyvrix.genetics.content.processing.incubation.IncubationPrimalValue;
 import net.awyvrix.genetics.data.custom.GeneValue;
 import net.awyvrix.genetics.genetics.Gene;
 import net.awyvrix.genetics.genetics.GeneticsContext;
@@ -66,4 +68,14 @@ public class Haste implements Gene {
     public IncubationConditions incubationConditions() {
         return new IncubationConditions(6, 4, 1);
     }
+    @Override
+    public IncubationDirection direction() {
+        return IncubationDirection.INCREASE;
+    }
+
+    @Override
+    public IncubationPrimalValue incubationPrimalValue() {
+        return IncubationPrimalValue.TEMP;
+    }
+
 }
