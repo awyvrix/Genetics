@@ -67,6 +67,9 @@
   "immersive.gui.incubator.decreaseAcidy": "-Acidy",
   "immersive.gui.incubator.increaseUltraviolet": "+Ultraviolet",
   "immersive.gui.incubator.decreaseUltraviolet": "-Ultraviolet",
+  "immersive.gui.sequencer.sequence": "Sequence",
+  "immersive.gui.sequencer.desequence": "Desequence",
+  "immersive.gui.sequencer.matrix": "Desequence",
 
   "advancements.genetics.root.title": "Genetics",
   "advancements.genetics.root.description": "Make you perfect!",
