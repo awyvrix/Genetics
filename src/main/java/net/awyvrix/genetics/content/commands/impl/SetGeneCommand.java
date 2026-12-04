@@ -4,10 +4,10 @@ import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.ArgumentBuilder;
 import net.awyvrix.genetics.content.commands.CommandUtils;
-import net.awyvrix.genetics.content.data.custom.GeneType;
-import net.awyvrix.genetics.content.data.ModDataComponents;
 import net.awyvrix.genetics.content.inits.ModItems;
-import net.awyvrix.genetics.content.samples.BloodSample;
+import net.awyvrix.genetics.data.ModDataComponents;
+import net.awyvrix.genetics.data.custom.*;
+import net.awyvrix.genetics.data.samples.BloodSample;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.network.chat.Component;
@@ -16,6 +16,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
 
 import java.util.Arrays;
+import java.util.List;
 
 import static net.minecraft.commands.Commands.argument;
 import static net.minecraft.commands.Commands.literal;
@@ -39,7 +40,9 @@ public class SetGeneCommand {
                                             ItemStack stack = player.getItemInHand(InteractionHand.MAIN_HAND);
 
                                             if (stack.is(ModItems.SYRINGE.get())) {
-                                                stack.set(ModDataComponents.BLOOD_SAMPLE, new BloodSample(gene, purity));
+                                                stack.set(ModDataComponents.BLOOD_SAMPLE, new BloodSample(
+                                                        List.of(new GeneValue(gene, purity, new AllelePair(new Allele("a", false), new Allele("a", false))
+                                                        )), new Health(100, 5, player.level().getGameTime())));
                                             }
                                             CommandUtils.success(ctx, Component.literal("Gene successfully modified"));
                                             return 1;

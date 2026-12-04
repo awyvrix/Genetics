@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "pattern": [
     ". .",
-    "###",
+    "#N#",
     "IAI"
   ],
   "key": {
@@ -10,13 +10,16 @@
       "item": "minecraft:glass_pane"
     },
     "#": {
-      "item": "minecraft:silicon_wafer"
+      "item": "minecraft:diamond"
+    },
+    "N": {
+      "item": "minecraft:netherite_scrap"
     },
     "I": {
-      "item": "modern_industrialization:arithmetic_logic_unit"
+      "item": "minecraft:comparator"
     },
     "A": {
-      "item": "modern_industrialization:random_access_memory"
+      "item": "minecraft:crafter"
     }
   },
   "result": {

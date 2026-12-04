@@ -1,14 +1,18 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "genetics:item/syringe"
+    "layer0": "genetics:item/syringe/syringe_base"
   },
   "overrides": [
-    {
-      "predicate": {
-        "genetics:filled": 1
-      },
-      "model": "genetics:item/syringe_full"
-    }
+    { "predicate": { "genetics:filled": 0.0, "genetics:freeze": 0.25 }, "model": "genetics:item/syringe/syringe_empty_ice_25" },
+    { "predicate": { "genetics:filled": 0.0, "genetics:freeze": 0.50 }, "model": "genetics:item/syringe/syringe_empty_ice_50" },
+    { "predicate": { "genetics:filled": 0.0, "genetics:freeze": 0.75 }, "model": "genetics:item/syringe/syringe_empty_ice_75" },
+    { "predicate": { "genetics:filled": 0.0, "genetics:freeze": 0.90 }, "model": "genetics:item/syringe/syringe_empty_ice_90" },
+
+    { "predicate": { "genetics:filled": 1.0 }, "model": "genetics:item/syringe/syringe_full" },
+    { "predicate": { "genetics:filled": 1.0, "genetics:freeze": 0.25 }, "model": "genetics:item/syringe/syringe_full_ice_25" },
+    { "predicate": { "genetics:filled": 1.0, "genetics:freeze": 0.50 }, "model": "genetics:item/syringe/syringe_full_ice_50" },
+    { "predicate": { "genetics:filled": 1.0, "genetics:freeze": 0.75 }, "model": "genetics:item/syringe/syringe_full_ice_75" },
+    { "predicate": { "genetics:filled": 1.0, "genetics:freeze": 0.90 }, "model": "genetics:item/syringe/syringe_full_ice_90" }
   ]
 }

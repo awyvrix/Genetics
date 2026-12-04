@@ -1,0 +1,51 @@
+{
+  "parent": "genetics:get_blood",
+  "display": {
+    "icon": {
+      "id": "genetics:syringe",
+      "components": {
+        "genetics:blood_sample": {
+          "blood_genes": [
+            {
+              "purity": 15,
+              "allele": {
+                "first": {
+                  "isDominant": false,
+                  "type": "a"
+                },
+                "second": {
+                  "isDominant": false,
+                  "type": "a"
+                }
+              },
+              "type": "SPEED"
+            }
+          ],
+          "freshness": {
+            "freezeTime": 5,
+            "freshness": 0,
+            "frozenAt": -1
+          }
+        }
+      }
+    },
+    "title": {
+      "translate": "advancements.genetics.bio_waste.title"
+    },
+    "description": {
+      "translate": "advancements.genetics.bio_waste.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "did_custom_action": {
+      "trigger": "genetics:flag",
+      "conditions": {
+        "flag": "bio_waste"
+      }
+    }
+  }
+}

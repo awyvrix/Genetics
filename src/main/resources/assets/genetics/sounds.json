@@ -1,0 +1,38 @@
+{
+    "ui.click": {
+        "category": "blocks",
+        "sounds": [
+            "genetics:click"
+        ]
+    },
+    "ui.enter": {
+        "category": "blocks",
+        "sounds": [
+            "genetics:enter"
+        ]
+    },
+    "ui.fail": {
+        "category": "blocks",
+        "sounds": [
+            "genetics:fail"
+        ]
+    },
+    "ui.success": {
+        "category": "blocks",
+        "sounds": [
+            "genetics:success"
+        ]
+    },
+    "ui.reject": {
+        "category": "blocks",
+        "sounds": [
+            "genetics:reject"
+        ]
+    },
+    "ui.reject_lethal": {
+        "category": "blocks",
+        "sounds": [
+            "genetics:reject_lethal"
+        ]
+    }
+}

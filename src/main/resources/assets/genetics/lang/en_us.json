@@ -5,7 +5,142 @@
   "item.genetics.cell": "Cell",
 
   "block.genetics.petri_dish": "Petri Dish",
-  "block.genetics.gen_plant": "Gen Plant Seeds",
   "block.genetics.centrifuge": "Centrifuge",
-  "block.genetics.cloner": "DNA-Cloner"
+  "block.genetics.cloner": "DNA-Cloner",
+  "block.genetics.sequencer": "DNA-Sequencer",
+  "block.genetics.incubator": "Incubator",
+  "block.genetics.blood_tray": "Blood Tray",
+
+  "itemGroup.genetics.genetics_tab": "Genetics",
+
+  "block.genetics.blood_tray.slot": "Slot",
+  "block.genetics.blood_tray.freshness": "Slot",
+
+  "block.incubator.press_to_abort": "Press to abort processing",
+  "block.incubator.abort": "Incubation aborted",
+
+  "generic.press_shift": "[Shift] for additional info",
+  "generic.content_saved": "Content Saved",
+
+  "matrixSample.stability": "Stability",
+  "matrixSample.empty": "No Genes",
+  "matrixSample.gene": "Gene",
+  "matrixSample.allele": "Allele",
+  "matrixSample.purity": "Purity",
+
+  "bloodSample.health.freshness": "Freshness",
+  "bloodSample.health.freeze_time": "Freezing",
+
+  "bloodSample.empty": "Empty",
+  "bloodSample.mixed": "Filled with blood. Mixed genes",
+  "bloodSample.state": "Blood freshness",
+  "bloodSample.frozen": "Frozen",
+  "bloodSample.unfrozen": "Unfrozen",
+  "bloodSample.state.fresh": "Fresh Sample",
+  "bloodSample.state.normal": "Normal",
+  "bloodSample.state.oxidized": "Oxidized",
+  "bloodSample.state.coagulated": "Coagulated",
+  "bloodSample.state.degradated": "Degradated",
+  "bloodSample.state.biowaste": "Bio-waste",
+
+  "gene.genetics.cat.message": "Your organism rejects this gene",
+  "gene.genetics.astrachid.message": "Gene rejects your organism",
+  "gene.genetics.astrachid.chat_message": "Only a worthy creature is capable of possessing this gene",
+  "death.attack.genetics.astrachid": "%1$s wasn't able to hold Astrachid",
+
+  "immersive.gui.process": "Process",
+  "immersive.gui.crystal": "Amethyst Slot",
+  "immersive.gui.cloner.sample": "Sample",
+  "immersive.gui.cloner.material": "Material",
+  "immersive.gui.centrifuge.input": "Sample (Input)",
+  "immersive.gui.centrifuge.output": "Sample (Output)",
+  "immersive.gui.incubator.stage1": "Preparing",
+  "immersive.gui.incubator.stage3": "Finalising",
+  "immersive.gui.incubator.tick": "Tick",
+  "immersive.gui.incubator.purity": "Purity",
+  "immersive.gui.incubator.health": "HP",
+  "immersive.gui.incubator.stability": "Stability",
+  "immersive.gui.incubator.allele_pair": "Alleles",
+  "immersive.gui.incubator.increaseTemperature": "+Temperature",
+  "immersive.gui.incubator.decreaseTemperature": "-Temperature",
+  "immersive.gui.incubator.increaseAcidy": "+Acidy",
+  "immersive.gui.incubator.decreaseAcidy": "-Acidy",
+  "immersive.gui.incubator.increaseUltraviolet": "+Ultraviolet",
+  "immersive.gui.incubator.decreaseUltraviolet": "-Ultraviolet",
+
+  "advancements.genetics.root.title": "Genetics",
+  "advancements.genetics.root.description": "Make you perfect!",
+
+  "advancements.genetics.get_blood.title": "Red Gold",
+  "advancements.genetics.get_blood.description": "Get a syringe filled with a Blood Sample",
+
+  "advancements.genetics.get_matrix.title": "Biological Personalisation",
+  "advancements.genetics.get_matrix.description": "Sequence a DNA-Matrix from BloodSamples",
+
+  "advancements.genetics.centrifuge_craft.title": "Servo goes BR-R-R-R-R",
+  "advancements.genetics.centrifuge_craft.description": "Separate Blood Sample into a single Genes",
+
+  "advancements.genetics.cloner.title": "Biological Identity",
+  "advancements.genetics.cloner.description": "Clone DNA-Matrix",
+
+  "advancements.genetics.incubator.title": "Precision Breeding",
+  "advancements.genetics.incubator.description": "Breed two DNA-Matrix",
+
+  "advancements.genetics.blood_tray.title": "Frozen Material",
+  "advancements.genetics.blood_tray.description": "Obtain a Blood Tray",
+
+  "advancements.genetics.cryonic.title": "Icy",
+  "advancements.genetics.cryonic.description": "Obtain a 100% Freeze Time Syringe",
+
+  "advancements.genetics.bio_waste.title": "Bio Waste",
+  "advancements.genetics.bio_waste.description": "Obtain a Syringe with 0% Freshness",
+
+  "advancements.genetics.temperature_damp.title": "Temperature Damp",
+  "advancements.genetics.temperature_damp.description": "Obtain a Syringe with 0% Purity and 100% Freeze Time",
+
+  "advancements.genetics.murderer.title": "Murderer",
+  "advancements.genetics.murderer.description": "Make a DNA-Matrix with 0% purity",
+
+  "advancements.genetics.newlife.title": "Life Maker",
+  "advancements.genetics.newlife.description": "Successfully grow new DNA-Matrix",
+
+  "advancements.genetics.best_parent.title": "Best Researcher",
+  "advancements.genetics.best_parent.description": "Obtain a 100% purity DNA-Matrix",
+
+  "advancements.genetics.trash_vs_garbage.title": "Trash Vs Garbage",
+  "advancements.genetics.trash_vs_garbage.description": "Breed to DNA-Matrix with 0% purity each",
+
+  "advancements.genetics.modifiable.title": "Modifiable",
+  "advancements.genetics.modifiable.description": "Inject a Gene",
+
+  "advancements.genetics.perfect.title": "Biologically Perfect",
+  "advancements.genetics.perfect.description": "Inject a Gene with 100% purity",
+
+  "advancements.genetics.reverser.title": "Reverser",
+  "advancements.genetics.reverser.description": "Remove a Gene from your organism by injecting same Gene with negative purity",
+
+  "advancements.genetics.lab_rat.title": "Lab Rat",
+  "advancements.genetics.lab_rat.description": "Inject a Gene into a silverfish",
+
+  "gene.genetics.anthro.description": "Default effects:\\n  {100} - Regeneration I\\n  {100} - Max Health +20\\n  {100} - Attack Damage +3\\n  {100} - Movement Speed +0.08\\n  {100} - Sneak Speed +0.2\\n  [0-100) - Poison\\n\\nWARNING:\\n  Injecting this gene below 100% purity causes poison.\\n",
+  "gene.genetics.astrachid.description": "Default effects:\\n  {100} - Lethal rejection\\n\\nWARNING:\\n  Causes lethal rejection. This gene is not viable for injection.\\n",
+  "gene.genetics.cat.description": "Default effects:\\n  {0-100} - Rejection; gene is removed and causes damage\\n\\nWARNING:\\n  This gene cannot be injected.\\n",
+  "gene.genetics.conduit_power.description": "Default effects:\\n  {100} - Conduit Power II\\n  [65-100) - Conduit Power I\\n\\nAlleles:\\n  A - No additional effects\\n\\nIncubation:\\n  Ideal: Temperature 7, pH 8, HV 7\\n  Primary: HV (INCREASE)\\n",
+  "gene.genetics.dolphin_grace.description": "Default effects:\\n  {100} - Dolphin's Grace II\\n  [65-100) - Dolphin's Grace I\\n\\nAlleles:\\n  A - No additional effects\\n\\nIncubation:\\n  Ideal: Temperature 7, pH 8, HV 6\\n  Primary: HV (INCREASE)\\n",
+  "gene.genetics.explosion_resistance.description": "Default effects:\\n  [0-100] - Reduces explosion damage by purity%, up to 50%\\n\\nAlleles:\\n  A - Damage reduction capped at 50%\\n  B - Damage reduction capped at 80%\\n\\nIncubation:\\n  Ideal: Temperature 8, pH 5, HV 8\\n  Primary: Temperature (INCREASE)\\n",
+  "gene.genetics.fire_resistance.description": "Default effects:\\n  {100} - Fire Resistance\\n  [0-100] - Reduces burning time by purity%\\n\\nAlleles:\\n  A - No additional effects\\n  B - Better vision in lava + removes the fire overlay\\n\\nIncubation:\\n  Ideal: Temperature 8, pH 4, HV 7\\n  Primary: Temperature (INCREASE)\\n",
+  "gene.genetics.fly.description": "Default effects:\\n  [0-100) - Limited flight time, scaled by purity\\n  {100} - Creative flight\\n\\nAlleles:\\n  A - Basic flight adaptation\\n  B - Improved flight adaptation\\n  C - Advanced flight adaptation\\n\\nIncubation:\\n  Ideal: Temperature 10, pH 7, HV 9\\n  Primary: HV (INCREASE)\\n",
+  "gene.genetics.fox.description": "Default effects:\\n  {0-100} - Rejection; gene is removed and causes damage\\n\\nWARNING:\\n  This gene cannot be injected.\\n",
+  "gene.genetics.haste.description": "Default effects:\\n  [0-100] - Mining Efficiency: purity / 25\\n\\nAlleles:\\n  A - Mining Efficiency ×0.7\\n  B - Mining Efficiency ×1.0\\n  C - Mining Efficiency ×1.3\\n\\nIncubation:\\n  Ideal: Temperature 6, pH 4, HV 1\\n  Primary: Temperature (INCREASE)\\n\\nNOTE:\\n  The bonus applies only when using the correct tool.\\n",
+  "gene.genetics.jump_boost.description": "Default effects:\\n  [0-100] - Jump Strength: up to +0.58\\n  [0-100] - Safe Fall Distance: up to +6 blocks\\n\\nAlleles:\\n  A - Jump Strength\\n  B - Jump Strength + Safe Fall Distance\\n  C - Safe Fall Distance\\n\\nIncubation:\\n  Ideal: Temperature 8, pH 7, HV 5\\n  Primary: Temperature (INCREASE)\\n",
+  "gene.genetics.night_vision.description": "Default effects:\\n  [60-100] - Night Vision\\n  [0-30) - Blindness\\n\\nAlleles:\\n  A - No additional effects\\n\\nIncubation:\\n  Ideal: Temperature 6, pH 7, HV 4\\n  Primary: HV (INCREASE)\\n",
+  "gene.genetics.oxygen_bonus.description": "Default effects:\\n  [0-100] - Increases oxygen supply by purity%, up to 50%\\n\\nAlleles:\\n  A - Oxygen Bonus up to 50%\\n  B - Oxygen Bonus up to 150%\\n\\nIncubation:\\n  Ideal: Temperature 7, pH 8, HV 7\\n  Primary: HV (INCREASE)\\n",
+  "gene.genetics.regeneration.description": "Default effects:\\n  {100} - Regeneration II\\n  [35-100) - Regeneration I\\n  (0-35) - Poison I\\n\\nAlleles:\\n  A - Decreases effect level by 1\\n  B - Applies the effect only after damage is taken\\n  C - Increases effect level by 1 + Hunger\\n  D - Increases effect level by 1\\n\\nIncubation:\\n  Ideal: Temperature 8, pH 7, HV 8\\n  Primary: Temperature (INCREASE)\\n",
+  "gene.genetics.resistance.description": "Default effects:\\n  [0-100] - Armor: up to +8\\n  [0-100] - Armor Toughness: up to +3\\n  [0-100] - Knockback Resistance: up to +20%\\n\\nAlleles:\\n  A - Armor\\n  B - Armor Toughness\\n  C - Knockback Resistance\\n  D - Armor Toughness + Knockback Resistance\\n  E - Armor + Knockback Resistance\\n  F - Armor + Armor Toughness + Knockback Resistance\\n\\nIncubation:\\n  Ideal: Temperature 8, pH 6, HV 9\\n  Primary: Temperature (INCREASE)\\n",
+  "gene.genetics.saturation.description": "Default effects:\\n  [0-100] - Increases food efficiency by purity%\\n\\nAlleles:\\n  A - Reduced food efficiency\\n  B - Standard food efficiency\\n  C - Enhanced food efficiency\\n\\nIncubation:\\n  Ideal: Temperature 6, pH 7, HV 5\\n  Primary: pH (INCREASE)\\n",
+  "gene.genetics.slow_falling.description": "Default effects:\\n  [60-100) - Slow Falling I\\n  {100} - Slow Falling II\\n\\nAlleles:\\n  A - Standard adaptation\\n  B - Enhanced adaptation\\n\\nIncubation:\\n  Ideal: Temperature 7, pH 7, HV 6\\n  Primary: HV (INCREASE)\\n",
+  "gene.genetics.speed.description": "Default effects:\\n  [0-100] - Movement Speed: purity / 2%\\n  [0-100] - Movement Efficiency: purity%\\n\\nAlleles:\\n  A - Movement Speed ×0.7\\n  B - Movement Speed ×1.0\\n  C - Movement Speed ×1.3\\n  D - Movement Speed ×1.3 + Movement Efficiency\\n\\nIncubation:\\n  Ideal: Temperature 8, pH 7, HV 6\\n  Primary: Temperature (INCREASE)\\n",
+  "gene.genetics.strength.description": "Default effects:\\n  [0-100] - Attack Damage: up to +2\\n\\nAlleles:\\n  A - Attack Damage: up to +2\\n  B - Attack Damage: up to +3\\n  C - Attack Damage: up to +4 + Hunger\\n  D - Attack Damage: up to +4\\n\\nIncubation:\\n  Ideal: Temperature 9, pH 6, HV 8\\n  Primary: Temperature (INCREASE)\\n",
+  "gene.genetics.water_speed.description": "Default effects:\\n  [0-100] - Reduces water movement penalty by purity%, up to 70%\\n\\nAlleles:\\n  A - Water Movement Efficiency up to 70%\\n  B - Water Movement Efficiency up to 100%\\n\\nIncubation:\\n  Ideal: Temperature 7, pH 8, HV 6\\n  Primary: HV (INCREASE)\\n",
+  "gene.genetics.wither_resistance.description": "Default effects:\\n  [0-100] - Reduces wither damage by purity%, up to 75%\\n\\nAlleles:\\n  A - Damage reduction capped at 75%\\n  B - Damage reduction capped at 100%\\n\\nIncubation:\\n  Ideal: Temperature 9, pH 4, HV 9\\n  Primary: Temperature (INCREASE)\\n"
 }

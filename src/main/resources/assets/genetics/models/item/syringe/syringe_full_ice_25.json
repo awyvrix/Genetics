@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "genetics:item/syringe/syringe_full",
+    "layer1": "genetics:item/syringe/syringe_blood_mask",
+    "layer2": "genetics:item/syringe/syringe_ice_overlay_25"
+  }
+}

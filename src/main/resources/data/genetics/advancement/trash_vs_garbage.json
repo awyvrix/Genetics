@@ -1,0 +1,26 @@
+{
+  "parent": "genetics:incubator",
+  "display": {
+    "icon": {
+      "id": "genetics:incubator"
+    },
+    "title": {
+      "translate": "advancements.genetics.trash_vs_garbage.title"
+    },
+    "description": {
+      "translate": "advancements.genetics.trash_vs_garbage.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "did_custom_action": {
+      "trigger": "genetics:flag",
+      "conditions": {
+        "flag": "trash_vs_garbage"
+      }
+    }
+  }
+}

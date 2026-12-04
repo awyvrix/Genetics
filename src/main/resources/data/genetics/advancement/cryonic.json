@@ -1,0 +1,51 @@
+{
+  "parent": "genetics:get_blood",
+  "display": {
+    "icon": {
+      "id": "genetics:syringe",
+      "components": {
+        "genetics:blood_sample": {
+          "blood_genes": [
+            {
+              "purity": 15,
+              "allele": {
+                "first": {
+                  "isDominant": false,
+                  "type": "a"
+                },
+                "second": {
+                  "isDominant": false,
+                  "type": "a"
+                }
+              },
+              "type": "SPEED"
+            }
+          ],
+          "freshness": {
+            "freezeTime": 100,
+            "freshness": 100,
+            "frozenAt": -1
+          }
+        }
+      }
+    },
+    "title": {
+      "translate": "advancements.genetics.cryonic.title"
+    },
+    "description": {
+      "translate": "advancements.genetics.cryonic.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "did_custom_action": {
+      "trigger": "genetics:flag",
+      "conditions": {
+        "flag": "cryonic"
+      }
+    }
+  }
+}

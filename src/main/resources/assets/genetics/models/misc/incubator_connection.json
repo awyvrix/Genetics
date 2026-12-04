@@ -1,0 +1,25 @@
+{
+	"format_version": "1.9.0",
+	"credit": "Made with Blockbench by Awyvrix; JAW Open Asset License",
+	"render_type": "minecraft:translucent",
+	"texture_size": [32, 32],
+	"textures": {
+		"0": "genetics:block/tech/incubator",
+		"particle": "genetics:block/tech/incubator"
+	},
+	"elements": [
+		{
+			"from": [6.5, -3, 6.5],
+			"to": [9.5, 3, 9.5],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 0, 8]},
+			"faces": {
+				"north": {"uv": [1, 13, 2.5, 16], "texture": "#0"},
+				"east": {"uv": [1, 13, 2.5, 16], "texture": "#0"},
+				"south": {"uv": [1, 13, 2.5, 16], "texture": "#0"},
+				"west": {"uv": [1, 13, 2.5, 16], "texture": "#0"},
+				"up": {"uv": [1, 11.5, 2.5, 13], "texture": "#0"},
+				"down": {"uv": [1, 11.5, 2.5, 13], "texture": "#0"}
+			}
+		}
+	]
+}

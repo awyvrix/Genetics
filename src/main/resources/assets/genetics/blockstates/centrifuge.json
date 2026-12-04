@@ -1,11 +1,20 @@
 {
   "variants": {
-    "state=empty": {"model":  "genetics:block/centrifuge/centrifuge"},
-    "state=stage1": {"model":  "genetics:block/centrifuge/centrifuge1"},
-    "state=stage2": {"model":  "genetics:block/centrifuge/centrifuge2"},
-    "state=stage3": {"model":  "genetics:block/centrifuge/centrifuge3"},
-    "state=stage4": {"model":  "genetics:block/centrifuge/centrifuge4"},
-    "state=stage5": {"model":  "genetics:block/centrifuge/centrifuge5"},
-    "state=stage6": {"model":  "genetics:block/centrifuge/centrifuge6"}
+    "facing=north": {
+      "model": "genetics:block/tech/centrifuge",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "genetics:block/tech/centrifuge",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "genetics:block/tech/centrifuge",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "genetics:block/tech/centrifuge",
+      "y": 270
+    }
   }
 }

@@ -2,6 +2,8 @@ package net.awyvrix.genetics.content.renderer;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import net.awyvrix.genetics.data.ModDataAttachments;
+import net.awyvrix.genetics.data.custom.GeneType;
 import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.model.geom.EntityModelSet;
 import net.minecraft.client.model.geom.ModelPart;
@@ -14,7 +16,6 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
 
 import static net.awyvrix.genetics.Genetics.MOD_ID;
-import static net.awyvrix.genetics.registry.EffectRegistry.anthros;
 
 public class PlayerLayer extends RenderLayer<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>> {
     private final EarsModel<AbstractClientPlayer> model;
@@ -40,7 +41,7 @@ public class PlayerLayer extends RenderLayer<AbstractClientPlayer, PlayerModel<A
             float netHeadYaw,
             float headPitch
     ) {
-        if (!anthros.contains(player.getUUID())) return;
+        if (!player.getData(ModDataAttachments.GENETICS_DATA).contains(GeneType.ANTHRO, 100)) return;
         poseStack.pushPose();
         this.getParentModel().head.translateAndRotate(poseStack);
 

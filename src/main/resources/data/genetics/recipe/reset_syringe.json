@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "genetics:syringe"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "genetics:syringe"
+  },
+  "show_notification": true
+}
