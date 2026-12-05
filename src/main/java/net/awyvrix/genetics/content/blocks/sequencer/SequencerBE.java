@@ -25,10 +25,12 @@ import net.awyvrix.immersive.elements.SlotElement;
 import net.awyvrix.immersive.geometry.HitRegion;
 import net.awyvrix.immersive.management.PersistenceManager;
 import net.awyvrix.immersive.management.SyncManager;
+import net.awyvrix.immersive.renderer.data.HoverResult;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
@@ -54,24 +56,28 @@ public class SequencerBE extends BlockEntity implements ImmersiveLayoutProvider 
             .add(Elements.button(getId("sequence"))
                     .region(HitRegion.box(6.5, -0.25, 4.75, 9.5, 2.25, 5.25))
                     .onClick(this::sequence)
-                    .render(c -> BasicRenderers.renderOutline(c, this)))
+                    .render(c -> BasicRenderers.renderOutline(c, this))
+                    .hoverInfo(c -> new HoverResult(Component.translatable("immersive.gui.sequencer.sequence"), true)))
 
             .add(Elements.button(getId("desequence"))
                     .region(HitRegion.box(6.5, 3.75, 4.75, 9.5, 6.25, 5.25))
                     .onClick(c -> desequence())
-                    .render(c -> BasicRenderers.renderOutline(c, this)))
+                    .render(c -> BasicRenderers.renderOutline(c, this))
+                    .hoverInfo(c -> new HoverResult(Component.translatable("immersive.gui.sequencer.desequence"), true)))
 
             .add(Elements.<ItemStack>slot(getId("crystal"))
                     .region(HitRegion.box(4.75, 5.75, 6.75, 11.25, 8.25, 9.25))
                     .storage(new SingleItemStorage(getId("crystal"), Items.AMETHYST_SHARD))
                     .handler(SingleItemTransfer.INSTANCE())
-                    .render(c -> BasicRenderers.renderOutline(c, this)))
+                    .render(c -> BasicRenderers.renderOutline(c, this))
+                    .hoverInfo(c -> new HoverResult(Component.translatable("immersive.gui.crystal"), true)))
 
             .add(Elements.<ItemStack>slot(getId("matrix"))
                     .region(HitRegion.box(5.75, 1.75, 5.75, 10.25, 4.25, 10.25))
                     .storage(new SingleItemStorage(getId("matrix"), ModItems.DNA_MATRIX.get()))
                     .handler(SingleItemTransfer.INSTANCE())
-                    .render(c -> BasicRenderers.renderOutline(c, this)))
+                    .render(c -> BasicRenderers.renderOutline(c, this))
+                    .hoverInfo(c -> new HoverResult(Component.translatable("immersive.gui.sequencer.matrix"), true)))
 
             .add(Elements.<BloodSample>slot(getId("blood_sample1"))
                     .region(HitRegion.box(10.9, 1.4, 4.9, 12.6, 4.6, 6.6))

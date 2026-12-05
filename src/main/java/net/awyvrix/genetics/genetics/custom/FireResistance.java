@@ -1,6 +1,5 @@
 package net.awyvrix.genetics.genetics.custom;
 
-import net.awyvrix.genetics.Genetics;
 import net.awyvrix.genetics.content.processing.incubation.IncubationConditions;
 import net.awyvrix.genetics.content.processing.incubation.IncubationDirection;
 import net.awyvrix.genetics.content.processing.incubation.IncubationPrimalValue;
@@ -11,7 +10,6 @@ import net.awyvrix.genetics.data.custom.GeneticsData;
 import net.awyvrix.genetics.genetics.Gene;
 import net.awyvrix.genetics.genetics.GeneticsContext;
 import net.minecraft.client.Minecraft;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -23,12 +21,12 @@ import net.neoforged.neoforge.client.event.ViewportEvent;
 
 import java.util.Map;
 
+import static net.awyvrix.genetics.content.inits.AttributeInit.BURNING_TIME;
+import static net.awyvrix.genetics.content.inits.AttributeInit.FIRE_OVERLAY_ID;
 import static net.awyvrix.genetics.util.AttributeUtil.setModifier;
 import static net.awyvrix.genetics.util.MathUtil.mapValue;
 
 public class FireResistance implements Gene {
-    private static final ResourceLocation FIRE_OVERLAY_ID = ResourceLocation.fromNamespaceAndPath("minecraft", "fire_overlay");
-    private static final ResourceLocation BURNING_TIME = ResourceLocation.fromNamespaceAndPath(Genetics.MOD_ID, "burning_time");
 
     @Override
     public void apply(GeneticsContext ctx) {

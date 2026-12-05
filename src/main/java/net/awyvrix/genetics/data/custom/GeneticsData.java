@@ -58,6 +58,15 @@ public record GeneticsData(Map<GeneType, GeneEntry> dna) {
         return new GeneticsData(dna);
     }
 
+    public GeneticsData resetGenes() {
+        Map<GeneType, GeneEntry> dna = new HashMap<>();
+        for (GeneType type : this.dna.keySet()) {
+            GeneEntry entry = this.dna.get(type);
+            dna.put(type, new GeneEntry(entry.gene(), GeneState.PENDING));
+        }
+        return new GeneticsData(dna);
+    }
+
     public static final Codec<GeneticsData> CODEC =
             RecordCodecBuilder.create(instance ->
                     instance.group(

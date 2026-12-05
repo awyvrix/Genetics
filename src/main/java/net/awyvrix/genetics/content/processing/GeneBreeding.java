@@ -21,8 +21,6 @@ public final class GeneBreeding {
     public static List<MatrixSample> multiBreed(List<MatrixSample> rawGenes, RandomSource random) {
         List<MatrixSample> genes = new ArrayList<>(rawGenes);
 
-        //System.out.println("Candidates size: " + genes.size() + " | Items: " + genes);
-
         if (genes.size() < 2 || genes.size() > 8) return null;
         List<MatrixSample> result = new ArrayList<>();
 
@@ -41,7 +39,6 @@ public final class GeneBreeding {
 
     @Nullable
     public static MatrixSample breed(MatrixSample a, MatrixSample b, RandomSource random) {
-        System.out.println("a: " + a + " b:" + b);
         if (a.isEmpty() || b.isEmpty()) return null;
         int maxSize = Math.max(a.size(), b.size());
         List<GeneValue> result = new ArrayList<>(maxSize);

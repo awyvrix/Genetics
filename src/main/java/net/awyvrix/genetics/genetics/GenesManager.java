@@ -26,6 +26,7 @@ public final class GenesManager {
 
                 if (dna == null || dna.isEmpty()) continue;
                 Map<GeneType, GeneEntry> updatedMap = null;
+
                 for (Map.Entry<GeneType, GeneEntry> entry : dna.entrySet()) {
                     GeneType type = entry.getKey();
                     Gene geneEffect = genesRegistry.get(type);

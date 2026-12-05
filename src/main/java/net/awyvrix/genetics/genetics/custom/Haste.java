@@ -1,22 +1,20 @@
 package net.awyvrix.genetics.genetics.custom;
 
-import net.awyvrix.genetics.Genetics;
 import net.awyvrix.genetics.content.processing.incubation.IncubationConditions;
 import net.awyvrix.genetics.content.processing.incubation.IncubationDirection;
 import net.awyvrix.genetics.content.processing.incubation.IncubationPrimalValue;
 import net.awyvrix.genetics.data.custom.GeneValue;
 import net.awyvrix.genetics.genetics.Gene;
 import net.awyvrix.genetics.genetics.GeneticsContext;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 
 import java.util.Map;
 
+import static net.awyvrix.genetics.content.inits.AttributeInit.MINING_EFFICIENCY;
 import static net.awyvrix.genetics.util.AttributeUtil.setModifier;
 
 public class Haste implements Gene {
-    private static final ResourceLocation MINING_EFFICIENCY = ResourceLocation.fromNamespaceAndPath(Genetics.MOD_ID, "burning_time");
 
     @Override
     public void apply(GeneticsContext ctx) {
@@ -68,6 +66,7 @@ public class Haste implements Gene {
     public IncubationConditions incubationConditions() {
         return new IncubationConditions(6, 4, 1);
     }
+
     @Override
     public IncubationDirection direction() {
         return IncubationDirection.INCREASE;
@@ -77,5 +76,4 @@ public class Haste implements Gene {
     public IncubationPrimalValue incubationPrimalValue() {
         return IncubationPrimalValue.TEMP;
     }
-
 }

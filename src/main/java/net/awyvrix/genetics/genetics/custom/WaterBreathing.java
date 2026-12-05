@@ -1,23 +1,21 @@
 package net.awyvrix.genetics.genetics.custom;
 
-import net.awyvrix.genetics.Genetics;
 import net.awyvrix.genetics.content.processing.incubation.IncubationConditions;
 import net.awyvrix.genetics.content.processing.incubation.IncubationDirection;
 import net.awyvrix.genetics.content.processing.incubation.IncubationPrimalValue;
 import net.awyvrix.genetics.data.custom.GeneValue;
 import net.awyvrix.genetics.genetics.Gene;
 import net.awyvrix.genetics.genetics.GeneticsContext;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 
 import java.util.Map;
 
+import static net.awyvrix.genetics.content.inits.AttributeInit.OXYGEN_BONUS;
 import static net.awyvrix.genetics.util.AttributeUtil.setModifier;
 import static net.awyvrix.genetics.util.MathUtil.mapValue;
 
 public class WaterBreathing implements Gene {
-    private static final ResourceLocation OXYGEN_BONUS = ResourceLocation.fromNamespaceAndPath(Genetics.MOD_ID, "oxygen_bonus");
 
     @Override
     public void apply(GeneticsContext ctx) {
