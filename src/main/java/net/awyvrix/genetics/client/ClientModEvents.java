@@ -141,11 +141,6 @@ public class ClientModEvents {
         });
     }
 
-    private static final int[] BLOOD_COLORS = {
-            0xFFD91414, 0xFFB81111, 0xFF990E0E, 0xFF7D0D0D, 0xFF630D0C,
-            0xFF4F0E0C, 0xFF3D0E0B, 0xFF2E0D0A, 0xFF1F0A08, 0xFF120605
-    };
-
     @SubscribeEvent
     public static void registerItemColors(RegisterColorHandlersEvent.Item event) {
         event.register((stack, tintIndex) -> {

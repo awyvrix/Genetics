@@ -213,7 +213,7 @@ public class IncubatorBE extends BlockEntity implements TickableBE, ImmersiveLay
                 String.valueOf(MathUtil.round(incubation.progress())),
                 String.valueOf(MathUtil.round(incubation.health())),
                 String.valueOf(MathUtil.round(incubation.purity())),
-                String.valueOf(MathUtil.round(incubation.stability())),
+                String.valueOf(MathUtil.round(incubation.stability()*100)),
                 String.valueOf(incubation.alleleFirst()),
                 String.valueOf(incubation.alleleSecond()),
                 String.valueOf(MathUtil.round(incubation.alleleFirstValue())),
@@ -297,8 +297,7 @@ public class IncubatorBE extends BlockEntity implements TickableBE, ImmersiveLay
         return ItemInteractionResult.FAIL;
     }
 
-    public void changeValue(InteractionContext ctx, IncubationPrimalValue value,
-                            double delta, int min, int max) {
+    public void changeValue(InteractionContext ctx, IncubationPrimalValue value, double delta, int min, int max) {
         if (ctx.isClientSide()) return;
         if (ctx.player().isShiftKeyDown()) delta /= 10;
         double current = targetConditions.getPrimalValue(value);

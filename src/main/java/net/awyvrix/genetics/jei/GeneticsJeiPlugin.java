@@ -75,9 +75,7 @@ public class GeneticsJeiPlugin implements IModPlugin {
     @Override
     public void registerRecipes(IRecipeRegistration registration) {
         for (Gene gene : Genetics.genesRegistry.keySet()) {
-            System.out.println(gene.type());
             if (gene.description() == null) continue;
-            System.out.println(gene.description());
             ItemStack stack = createSampleStack(gene.type());
             registration.addIngredientInfo(stack, VanillaTypes.ITEM_STACK, Component.translatable(gene.description()));
         }

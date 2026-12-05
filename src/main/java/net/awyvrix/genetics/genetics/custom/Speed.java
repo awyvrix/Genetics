@@ -1,30 +1,28 @@
 package net.awyvrix.genetics.genetics.custom;
 
-import net.awyvrix.genetics.Genetics;
 import net.awyvrix.genetics.content.processing.incubation.IncubationConditions;
 import net.awyvrix.genetics.content.processing.incubation.IncubationDirection;
 import net.awyvrix.genetics.content.processing.incubation.IncubationPrimalValue;
 import net.awyvrix.genetics.data.custom.GeneValue;
 import net.awyvrix.genetics.genetics.Gene;
 import net.awyvrix.genetics.genetics.GeneticsContext;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 
 import java.util.Map;
 
+import static net.awyvrix.genetics.content.inits.AttributeInit.MOVEMENT_EFFICIENCY;
+import static net.awyvrix.genetics.content.inits.AttributeInit.MOVEMENT_SPEED;
 import static net.awyvrix.genetics.util.AttributeUtil.setModifier;
 
 public class Speed implements Gene {
-    private static final ResourceLocation MOVEMENT_SPEED = ResourceLocation.fromNamespaceAndPath(Genetics.MOD_ID, "movement_speed");
-    private static final ResourceLocation MOVEMENT_EFFICIENCY = ResourceLocation.fromNamespaceAndPath(Genetics.MOD_ID, "movement_efficiency");
-
+    
     @Override
     public void apply(GeneticsContext ctx) {
         LivingEntity entity = ctx.entity();
         GeneValue gene = ctx.gene();
-        double spd = (double) gene.purity() / 200;
-        double efc = (double) gene.purity() / 100;
+        double spd = (double) gene.purity() / 600;
+        double efc = (double) gene.purity() / 200;
 
         if (gene.expressesAllele("a")) {
             setModifier(entity, Attributes.MOVEMENT_SPEED, MOVEMENT_SPEED, spd * 0.7);

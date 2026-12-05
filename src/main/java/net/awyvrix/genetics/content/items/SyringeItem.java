@@ -78,7 +78,6 @@ public class SyringeItem extends Item {
             ModTriggers.FLAG.get().trigger(player, "bio_waste");
         }
         if (sample.freezeTime() >= 98 && entity instanceof ServerPlayer player) {
-            System.out.println("fcr");
             ModTriggers.FLAG.get().trigger(player, "cryonic");
         }
         if (sample.freezeTime() >= 98 && sample.freshness() <= 0 && entity instanceof ServerPlayer player) {
