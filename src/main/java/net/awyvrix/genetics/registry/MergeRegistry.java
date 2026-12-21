@@ -39,4 +39,8 @@ public final class MergeRegistry {
     public void lock() {
         initialised = true;
     }
+
+    public Map<GeneType, Set<GeneType>> map() {
+        return RECIPES;
+    }
 }

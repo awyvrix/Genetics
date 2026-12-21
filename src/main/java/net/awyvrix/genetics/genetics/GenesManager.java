@@ -2,6 +2,7 @@ package net.awyvrix.genetics.genetics;
 
 import net.awyvrix.genetics.data.ModDataAttachments;
 import net.awyvrix.genetics.data.custom.*;
+import net.awyvrix.genetics.registry.DropRegistry;
 import net.awyvrix.genetics.registry.GenesRegistry;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
@@ -31,6 +32,7 @@ public final class GenesManager {
                     GeneType type = entry.getKey();
                     Gene geneEffect = genesRegistry.get(type);
 
+                    for (GeneType target : DropRegistry.get(entity)) if (target.equals(type)) return;
                     if (geneEffect == null) continue;
                     GeneEntry state = entry.getValue();
                     GeneValue gene = state.gene();

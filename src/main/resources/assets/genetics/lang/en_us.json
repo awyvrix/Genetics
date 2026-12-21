@@ -48,8 +48,14 @@
   "gene.genetics.astrachid.chat_message": "Only a worthy creature is capable of possessing this gene",
   "death.attack.genetics.astrachid": "%1$s wasn't able to hold Astrachid",
 
+  "jei.genetics.gene_synthesis": "Gene Synthesis",
+  "jei.genetics.entity_genes": "Mob Genes",
+
   "immersive.gui.process": "Process",
+  "immersive.gui.empty": "Empty",
   "immersive.gui.crystal": "Amethyst Slot",
+  "immersive.gui.blood": "Blood Slot",
+  "immersive.gui.blood_mixed": "Mixed Blood",
   "immersive.gui.cloner.sample": "Sample",
   "immersive.gui.cloner.material": "Material",
   "immersive.gui.centrifuge.input": "Sample (Input)",

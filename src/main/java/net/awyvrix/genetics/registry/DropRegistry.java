@@ -76,7 +76,7 @@ public final class DropRegistry {
         register(EntityType.TURTLE, GeneType.WATER_BREATHING, GeneType.WATER_SPEED);
         register(EntityType.POLAR_BEAR, GeneType.WATER_BREATHING);
 
-        // Hybrid — усиленные характеристики
+        // Hybrid
         register(EntityType.ZOMBIE, GeneType.STRENGTH, GeneType.RESISTANCE);
         register(EntityType.HUSK, GeneType.STRENGTH, GeneType.RESISTANCE);
         register(EntityType.DROWNED, GeneType.STRENGTH, GeneType.RESISTANCE);
@@ -119,6 +119,11 @@ public final class DropRegistry {
     }
 
     public static Set<GeneType> get(LivingEntity entity) {
+        if (entity == null || !GENES.containsKey(entity.getType())) return Set.of();
         return GENES.get(entity.getType());
+    }
+
+    public static Map<EntityType<?>, Set<GeneType>> map() {
+        return GENES;
     }
 }

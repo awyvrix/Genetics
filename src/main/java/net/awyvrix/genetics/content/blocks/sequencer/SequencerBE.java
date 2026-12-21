@@ -9,6 +9,7 @@ import net.awyvrix.genetics.data.ModDataComponents;
 import net.awyvrix.genetics.data.custom.GeneValue;
 import net.awyvrix.genetics.data.samples.BloodSample;
 import net.awyvrix.genetics.data.samples.MatrixSample;
+import net.awyvrix.genetics.util.GuiUtil;
 import net.awyvrix.genetics.util.VisualUtil;
 import net.awyvrix.immersive.BloodSampleStorage;
 import net.awyvrix.immersive.BloodSampleTransfer;
@@ -34,6 +35,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.item.ItemStack;
@@ -83,38 +85,53 @@ public class SequencerBE extends BlockEntity implements ImmersiveLayoutProvider 
                     .region(HitRegion.box(10.9, 1.4, 4.9, 12.6, 4.6, 6.6))
                     .storage(new BloodSampleStorage(getId("blood_sample1")))
                     .handler(BloodSampleTransfer.INSTANCE())
-                    .render(c -> BasicRenderers.renderOutline(c, this)))
+                    .render(c -> BasicRenderers.renderOutline(c, this))
+                    .hoverInfo(c -> formatStorage(getId("blood_sample1"), "")))
 
             .add(Elements.<BloodSample>slot(getId("blood_sample2"))
                     .region(HitRegion.box(10.9, 1.4, 7.15, 12.6, 4.6, 8.85))
                     .storage(new BloodSampleStorage(getId("blood_sample2")))
                     .handler(BloodSampleTransfer.INSTANCE())
-                    .render(c -> BasicRenderers.renderOutline(c, this)))
+                    .render(c -> BasicRenderers.renderOutline(c, this))
+                    .hoverInfo(c -> formatStorage(getId("blood_sample2"), "")))
 
             .add(Elements.<BloodSample>slot(getId("blood_sample3"))
                     .region(HitRegion.box(10.9, 1.4, 9.4, 12.6, 4.6, 11.1))
                     .storage(new BloodSampleStorage(getId("blood_sample3")))
                     .handler(BloodSampleTransfer.INSTANCE())
-                    .render(c -> BasicRenderers.renderOutline(c, this)))
+                    .render(c -> BasicRenderers.renderOutline(c, this))
+                    .hoverInfo(c -> formatStorage(getId("blood_sample3"), "")))
 
             .add(Elements.<BloodSample>slot(getId("blood_sample4"))
                     .region(HitRegion.box(3.4, 1.4, 9.4, 5.1, 4.6, 11.1))
                     .storage(new BloodSampleStorage(getId("blood_sample4")))
                     .handler(BloodSampleTransfer.INSTANCE())
-                    .render(c -> BasicRenderers.renderOutline(c, this)))
+                    .render(c -> BasicRenderers.renderOutline(c, this))
+                    .hoverInfo(c -> formatStorage(getId("blood_sample4"), "")))
 
             .add(Elements.<BloodSample>slot(getId("blood_sample5"))
                     .region(HitRegion.box(3.4, 1.4, 7.15, 5.1, 4.6, 8.85))
                     .storage(new BloodSampleStorage(getId("blood_sample5")))
                     .handler(BloodSampleTransfer.INSTANCE())
-                    .render(c -> BasicRenderers.renderOutline(c, this)))
+                    .render(c -> BasicRenderers.renderOutline(c, this))
+                    .hoverInfo(c -> formatStorage(getId("blood_sample5"), "")))
 
             .add(Elements.<BloodSample>slot(getId("blood_sample6"))
                     .region(HitRegion.box(3.4, 1.4, 4.9, 5.1, 4.6, 6.6))
                     .storage(new BloodSampleStorage(getId("blood_sample6")))
                     .handler(BloodSampleTransfer.INSTANCE())
-                    .render(c -> BasicRenderers.renderOutline(c, this)))
+                    .render(c -> BasicRenderers.renderOutline(c, this))
+                    .hoverInfo(c -> formatStorage(getId("blood_sample6"), "")))
             .build();
+
+    public HoverResult formatStorage(ResourceLocation id, String key) {
+        if (level == null) return new HoverResult(Component.translatable("immersive.gui.blood"), true);
+        BloodSampleStorage storage = layout.getStorage(id, BloodSampleStorage.class);
+
+        if (storage == null) return new HoverResult(Component.translatable("immersive.gui.blood"), true);
+        BloodSample sample = storage.get().update(level.getGameTime());
+        return new HoverResult(Component.translatable(key).append(" ").append(GuiUtil.formatGenes(sample.genes(), false)), true);
+    }
 
     public ItemInteractionResult interact(InteractionContext ctx) {
         for (Element element : layout.elements()) {

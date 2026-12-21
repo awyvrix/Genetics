@@ -596,6 +596,10 @@ public class IncubatorBE extends BlockEntity implements TickableBE, ImmersiveLay
         update();
     }
 
+    public void unlockAll() {
+        lockAll(false);
+    }
+
     public void updateChamber(Direction dir) {
         if (isInvalid(dir) || getNeighbor(dir) == null) return;
         if (chambers.containsKey(dir)) removeChamber(dir);
