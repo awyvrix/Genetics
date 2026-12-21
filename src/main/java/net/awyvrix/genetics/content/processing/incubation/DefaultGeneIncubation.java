@@ -22,7 +22,6 @@ public final class DefaultGeneIncubation implements Incubation {
 
     private double stability = 1.0;
     private double health = 100.0;
-    private double resistance;
 
     private final IncubationDirection direction;
     private final IncubationPrimalValue primalValue;
@@ -118,7 +117,7 @@ public final class DefaultGeneIncubation implements Incubation {
 
     private double mutate(IncubationConditions conditions, double allele, double aggressiveness) {
         double delta = conditions.getPrimalValue(primalValue) - primal;
-        double mutation = Math.clamp(delta / 10, -1.0, 1.0)*resistance;
+        double mutation = Math.clamp(delta / 10, -1.0, 1.0);
 
         if (random.nextIntBetweenInclusive(0, 100) < 35 - mapValue(0, 10, aggressiveness, 30)) return allele;
         return allele + mutation;

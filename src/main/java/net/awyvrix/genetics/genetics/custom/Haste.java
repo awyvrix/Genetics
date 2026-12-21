@@ -76,4 +76,9 @@ public class Haste implements Gene {
     public IncubationPrimalValue incubationPrimalValue() {
         return IncubationPrimalValue.TEMP;
     }
+
+    @Override
+    public String description() {
+        return "gene.genetics.haste.description";
+    }
 }

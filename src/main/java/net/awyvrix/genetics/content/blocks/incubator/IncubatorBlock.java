@@ -72,6 +72,7 @@ public class IncubatorBlock extends Block implements EntityBlock, BlackOutline {
     public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
         BlockEntity be = level.getBlockEntity(pos);
         if (!level.isClientSide() && be instanceof IncubatorBE custom) {
+            custom.unlockAll();
             custom.removeAllChambers();
 
             if (player.isCreative() && !custom.layout().isCompletelyEmpty()) {
